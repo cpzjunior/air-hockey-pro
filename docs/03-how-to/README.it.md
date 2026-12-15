@@ -91,8 +91,9 @@ i risultati sono nel [capitolo 4](../04-career/README.it.md#bilanciamento-per-si
 1. Aggiungi un valore a `RivalPersona` in `Core/Career/Stages.cs`.
 2. Modifica il profilo in `StageCatalog.CreateStyle` (per esempio, più aggressività e una
    distanza di guardia minore).
-3. Traduci `persona.{Nome}`, `line.{Nome}.intro.0`, `line.{Nome}.intro.1`,
-   `line.{Nome}.win` e `line.{Nome}.lose`. I test controllano che esistano.
+3. Traduci `persona.{Nome}` e quattro battute per ogni momento: `line.{Nome}.intro.0` fino a
+   `.3`, `line.{Nome}.win.0` fino a `.3` e `line.{Nome}.lose.0` fino a `.3`. I test
+   controllano che esistano; `CareerText.LinesPerMoment` dice quante sono.
 
 ## Scrivere un nuovo capitolo della storia
 

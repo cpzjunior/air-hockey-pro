@@ -21,10 +21,12 @@ construído assim.
   Profissional, Campeonato Mundial, Torneio Secreto), cada um com suas mesas, regras e um
   campeão com nome. Ganhe **reputação** e títulos para abrir novas etapas; os rivais têm
   estilos e coisas a dizer.
+- **Boost carregável:** as batidas enchem uma barra; cheia, ative-a e a sua próxima batida
+  vira um chute bem acima do limite normal de velocidade.
 - **Mesas especiais:** gols pequenos, disco pesado, mesa escorregadia, dois discos, um
   vórtice no meio e o caos cósmico do chefão final.
 - **Partida rápida:** gols por set, número de sets, vantagem de 2, tamanho do gol e do
-  taco, velocidade do disco, dificuldade da CPU, regra de posse e mesa especial.
+  taco, velocidade do disco, dificuldade da CPU, boost, regra de posse e mesa especial.
 - **Opções:** 5 idiomas (English, Português, Español, Italiano, Deutsch); volumes geral,
   da música e dos efeitos; mouse, teclado ou gamepad; tela cheia; 4 temas de cores; cor do
   taco; e um botão para os efeitos de movimento.
@@ -50,14 +52,16 @@ e gera as fontes.
 | | Mouse | Teclado | Gamepad |
 |---|---|---|---|
 | Mover o taco | Mova o mouse | WASD ou setas | Analógico esquerdo ou direcional |
+| Boost (com a barra cheia) | Clique esquerdo | Espaço | A ou X |
 | Menus | Passar o mouse, clique, rodinha | Setas, Enter, Esc | Direcional, A, B |
 | Pausa | — | Esc ou P | Start |
 | Tela cheia | — | F11 ou Alt+Enter | — |
 
 O mouse é o controle padrão e o mais natural; troque em **Opções**. Acerte o disco com o
 taco em movimento para chutar forte e use as tabelas laterais para chutes de tabela.
-O disco pode ficar no máximo 7 segundos em uma metade; depois disso, ele vai para o outro
-lado.
+Cada batida enche a sua barra de **boost** (chutes fortes enchem mais); cheia, ative-a e a
+sua próxima batida sai mais rápida que qualquer chute normal. O disco pode ficar no máximo
+7 segundos em uma metade; depois disso, ele vai para o outro lado.
 
 Em builds Debug, **F9** vence e **F10** perde a partida atual, útil para explorar os
 capítulos finais ([detalhes](docs/04-career/README.pt-BR.md#modo-debug)). Para começar de

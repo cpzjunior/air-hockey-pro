@@ -24,6 +24,11 @@ public enum MalletCommandMode
 /// <param name="SpeedScale">Fraction of the mallet's max speed to use (CPUs move slower than the limit).</param>
 public readonly record struct MalletCommand(MalletCommandMode Mode, Vector2 Value, float SpeedScale = 1f)
 {
+    /// <summary>
+    /// True on the frame the controller asks to arm the boost. Ignored unless the meter is full.
+    /// </summary>
+    public bool UseBoost { get; init; }
+
     /// <summary>A command with no input.</summary>
     public static MalletCommand Idle => new(MalletCommandMode.Idle, Vector2.Zero);
 

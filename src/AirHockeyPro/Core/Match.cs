@@ -57,6 +57,14 @@ public interface IMatchView
     /// <summary>Returns the mallet of a side.</summary>
     /// <param name="side">Which side.</param>
     Mallet GetMallet(Side side);
+
+    /// <summary>Boost meter of a side, from 0 (empty) to 1 (full).</summary>
+    /// <param name="side">Which side.</param>
+    float BoostMeter(Side side);
+
+    /// <summary>True if the side's next hit will be a boosted shot.</summary>
+    /// <param name="side">Which side.</param>
+    bool IsBoostArmed(Side side);
 }
 
 /// <summary>
@@ -100,6 +108,8 @@ public sealed class Match : IMatchView
     private readonly Side[] _puckHalf;
     private readonly float[] _halfSeconds;
     private readonly float[,] _hitCooldown;
+    private readonly float[] _boostMeter = new float[2];
+    private readonly bool[] _boostArmed = new bool[2];
     private float _phaseTimer;
 
     /// <summary>Creates a match, already in the <see cref="MatchPhase.Serving"/> phase.</summary>
@@ -178,6 +188,12 @@ public sealed class Match : IMatchView
     /// <inheritdoc />
     public Mallet GetMallet(Side side) => side == Side.Left ? _left : _right;
 
+    /// <inheritdoc />
+    public float BoostMeter(Side side) => _boostMeter[(int)side];
+
+    /// <inheritdoc />
+    public bool IsBoostArmed(Side side) => _boostArmed[(int)side];
+
     /// <summary>Advances the match by one time step.</summary>
     /// <param name="deltaSeconds">Duration of the step; the game uses a fixed 1/60 s.</param>
     /// <param name="leftCommand">What the left controller wants this step.</param>
@@ -190,6 +206,8 @@ public sealed class Match : IMatchView
         }
 
         PhaseElapsed += deltaSeconds;
+        TryArmBoost(Side.Left, leftCommand.UseBoost);
+        TryArmBoost(Side.Right, rightCommand.UseBoost);
         var leftMove = _left.PlanStep(leftCommand, deltaSeconds);
         var rightMove = _right.PlanStep(rightCommand, deltaSeconds);
 
@@ -271,6 +289,41 @@ public sealed class Match : IMatchView
         _phaseTimer = timer;
     }
 
+    /// <summary>Arms the boost when the controller asks for it and the meter is full.</summary>
+    private void TryArmBoost(Side side, bool requested)
+    {
+        var index = (int)side;
+        if (!requested || !Rules.BoostEnabled || _boostArmed[index] || _boostMeter[index] < 1f)
+        {
+            return;
+        }
+
+        _boostArmed[index] = true;
+        _boostMeter[index] = 0f;
+        _events.Publish(new BoostArmed(side));
+    }
+
+    /// <summary>
+    /// Fills the meter after a hit: a base amount plus a bonus for strong shots, which rewards
+    /// attacking instead of only blocking.
+    /// </summary>
+    private void ChargeBoost(Side side, float shotSpeed)
+    {
+        if (!Rules.BoostEnabled)
+        {
+            return;
+        }
+
+        var index = (int)side;
+        var before = _boostMeter[index];
+        var strength = Math.Clamp(shotSpeed / Rules.PuckMaxSpeed, 0f, 1f);
+        _boostMeter[index] = MathF.Min(1f, before + Rules.BoostPerHit + strength * Rules.BoostShotBonus);
+        if (before < 1f && _boostMeter[index] >= 1f)
+        {
+            _events.Publish(new BoostReady(side));
+        }
+    }
+
     /// <summary>Mallets go home and the pucks wait on their spots for the next point.</summary>
     private void BeginServe()
     {
@@ -285,6 +338,7 @@ public sealed class Match : IMatchView
             var x = owner == Side.Left ? Table.Width * 0.25f : Table.Width * 0.75f;
             _pucks[i].Position = new Vector2(x, Table.CenterY);
             _pucks[i].Velocity = Vector2.Zero;
+            _pucks[i].ClearBoost();
             _puckHalf[i] = owner;
             _halfSeconds[i] = 0f;
         }
@@ -316,10 +370,21 @@ public sealed class Match : IMatchView
         PushMalletAway(_left, puck);
         PushMalletAway(_right, puck);
 
-        var speed = puck.Velocity.Length();
-        if (speed > Rules.PuckMaxSpeed)
+        if (puck.IsBoosted)
         {
-            puck.Velocity *= Rules.PuckMaxSpeed / speed;
+            puck.BoostTimeLeft -= seconds;
+            if (puck.BoostTimeLeft <= 0f)
+            {
+                puck.ClearBoost();
+            }
+        }
+
+        // A boosted puck may fly faster than the normal limit until its boost ends.
+        var speedLimit = puck.IsBoosted ? Rules.PuckMaxSpeed * Rules.BoostSpeedMultiplier : Rules.PuckMaxSpeed;
+        var speed = puck.Velocity.Length();
+        if (speed > speedLimit)
+        {
+            puck.Velocity *= speedLimit / speed;
         }
         else if (speed < StopSpeed)
         {
@@ -384,12 +449,35 @@ public sealed class Match : IMatchView
         relative -= (1f + Rules.MalletRestitution) * closing * normal;
         puck.Velocity = mallet.Velocity + relative;
 
-        ref var cooldown = ref _hitCooldown[(int)mallet.Side, puckIndex];
-        if (-closing >= MinHitImpact && cooldown <= 0f)
+        // Touching the opponent's boosted puck absorbs the boost.
+        if (puck.BoostedBy is { } booster && booster != mallet.Side)
         {
-            cooldown = HitEventCooldown;
-            _events.Publish(new PuckHitMallet(mallet.Side, MathF.Min(puck.Velocity.Length(), Rules.PuckMaxSpeed), -closing));
+            puck.ClearBoost();
         }
+
+        ref var cooldown = ref _hitCooldown[(int)mallet.Side, puckIndex];
+        if (-closing < MinHitImpact || cooldown > 0f)
+        {
+            return;
+        }
+
+        cooldown = HitEventCooldown;
+        var side = (int)mallet.Side;
+        if (_boostArmed[side])
+        {
+            // The boosted shot: same direction, but at well above the normal speed limit.
+            _boostArmed[side] = false;
+            var direction = puck.Velocity.LengthSquared() > 1f ? Vector2.Normalize(puck.Velocity) : normal;
+            puck.Velocity = direction * Rules.PuckMaxSpeed * Rules.BoostSpeedMultiplier;
+            puck.BoostedBy = mallet.Side;
+            puck.BoostTimeLeft = Rules.BoostSeconds;
+            _events.Publish(new PuckHitMallet(mallet.Side, puck.Speed, -closing, Boosted: true));
+            return;
+        }
+
+        var shotSpeed = MathF.Min(puck.Velocity.Length(), Rules.PuckMaxSpeed);
+        ChargeBoost(mallet.Side, shotSpeed);
+        _events.Publish(new PuckHitMallet(mallet.Side, shotSpeed, -closing));
     }
 
     /// <summary>Bounces the puck on the walls, or reports a goal when it crosses a goal line.</summary>
@@ -524,6 +612,7 @@ public sealed class Match : IMatchView
         foreach (var puck in _pucks)
         {
             puck.Velocity = Vector2.Zero;
+            puck.ClearBoost();
         }
 
         _events.Publish(new PointScored(scorer, outcome, shotSpeed));

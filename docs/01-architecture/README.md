@@ -109,7 +109,7 @@ there are two mallets and one or two pucks, so a few well-named classes are clea
 |---|---|---|
 | Movement | The paddle slides on one axis | The mallet moves freely in 2D on its own half |
 | Collision | Swept test against a flat paddle face | Circle against circle, with physics sub-steps |
-| Shot power | Where the ball hits the paddle, plus the boost | The mallet's speed is transferred to the puck |
+| Shot power | Where the ball hits the paddle, plus the boost | The mallet's speed is transferred to the puck, plus a charged boost |
 | CPU | Predicts where the ball arrives | Chooses a plan: guard the goal, block or attack |
 | Stalling | Impossible: the ball never stops | The 7-second possession rule |
 | Progression | Win a stage to open the next | Reputation, chapters, named champions |

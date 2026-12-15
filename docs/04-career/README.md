@@ -11,7 +11,7 @@ aliens. This chapter explains the design choices and where each one lives in the
 
 | Stage | Rules | Rivals | Arena |
 |---|---|---|---|
-| Playcenter | One set, wide goals (220), slower puck (1100) | Slow, imprecise, never predict bounces | Blinking arcade bulbs |
+| Playcenter | One set, wide goals (220), slower puck (1100) | Slow, imprecise, never predict bounces, never boost | Blinking arcade bulbs |
 | Underground | Best of 3, puck up to 1350 | House rules: small goals and heavy pucks | Plain |
 | Pro Circuit | Official rules | Predict bounces, attack loose pucks | Plain |
 | World Championship | Slick tables (friction 0.2), puck up to 1700, goals 180 | Foreign champions, bank shots | Plain |
@@ -57,7 +57,7 @@ bracket, the reputation, the titles and the saved run in one call.
   the table rule and what the rival says.
 - **Personas.** Every rival has a `RivalPersona`: Wall (defensive), Striker (aggressive),
   Trickster (bank shots) or Speedster (quick but sloppy). It bends the CPU profile and
-  chooses the lines: two intros, one for winning and one for losing.
+  chooses the lines: four intros, four for winning and four for losing.
 - **Champions.** Each stage ends with a named champion (Token Kid, Madame Noir, Victor
   Steele, Ingrid Frost, Xalthor) with their own lines (`boss.{id}.*`), always the strongest
   rival of the bracket.
@@ -65,9 +65,10 @@ bracket, the reputation, the titles and the saved run in one call.
   chapter.
 
 Every text is a translation key, so the story exists in all five languages, and the tests
-check that every key built from game data exists. A rival's intro is chosen from its name
-(the sum of its characters), so the same rival always says the same thing, even after a
-restart. `string.GetHashCode` would not do: it changes between runs.
+check that every key built from game data exists. `CareerText.PickLine` chooses a line at
+random but never the same one twice in a row for the same persona and moment, so a long
+career does not keep repeating itself. Champions keep their fixed lines: they are part of
+the plot.
 
 ## The bracket and the save
 
@@ -79,15 +80,16 @@ seed, matches won" and `Bracket.Restore` rebuilds the exact same bracket.
 ## Balance by simulation
 
 Each stage was tuned by letting the reference CPUs play against its rivals (18 matches
-each: the weakest, a middle one and the champion, six seeds). Wins of the reference CPU:
+each: the weakest, a middle one and the champion, six seeds). The reference CPUs use the
+boost like the rivals (except the rookie). Wins of the reference CPU:
 
 | Stage | Rookie | Challenger | Master |
 |---|---|---|---|
 | Playcenter | 15/18 | 18/18 | 18/18 |
-| Underground | 3/18 | 14/18 | 18/18 |
-| Pro Circuit | 2/18 | 10/18 | 18/18 |
-| World Championship | 0/18 | 3/18 | 17/18 |
-| Secret Tournament | 0/18 | 2/18 | 13/18 |
+| Underground | 1/18 | 14/18 | 18/18 |
+| Pro Circuit | 1/18 | 8/18 | 18/18 |
+| World Championship | 0/18 | 2/18 | 16/18 |
+| Secret Tournament | 0/18 | 3/18 | 11/18 |
 
 The Playcenter is beatable even by the clumsiest reference player, and the secret
 tournament still takes points from the master.

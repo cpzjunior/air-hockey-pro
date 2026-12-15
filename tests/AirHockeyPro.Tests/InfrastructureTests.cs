@@ -91,7 +91,13 @@ public class LocalizationTests
 
         foreach (var persona in Enum.GetValues<RivalPersona>())
         {
-            keys.AddRange(new[] { $"persona.{persona}", $"line.{persona}.intro.0", $"line.{persona}.intro.1", $"line.{persona}.win", $"line.{persona}.lose" });
+            keys.Add($"persona.{persona}");
+
+            // Four lines per moment, so rivals rarely repeat themselves (see CareerText.LinesPerMoment).
+            for (var i = 0; i < 4; i++)
+            {
+                keys.AddRange(new[] { $"line.{persona}.intro.{i}", $"line.{persona}.win.{i}", $"line.{persona}.lose.{i}" });
+            }
         }
 
         foreach (var stage in Enum.GetValues<CareerStage>())
@@ -108,6 +114,7 @@ public class LocalizationTests
         keys.AddRange(Enum.GetValues<CpuDifficulty>().Select(d => $"difficulty.{d}"));
         keys.AddRange(Enum.GetValues<ThemeId>().Select(t => $"theme.{t}"));
         keys.AddRange(Enum.GetValues<MalletColor>().Select(c => $"color.{c}"));
+        keys.AddRange(Enum.GetValues<ControlScheme>().Select(c => $"boost.key.{c.ToString().ToLowerInvariant()}"));
 
         var table = Table(LanguageCatalog.English.Code);
         var missing = keys.Where(key => !table.ContainsKey(key)).ToArray();

@@ -111,7 +111,7 @@ mazos y uno o dos discos, así que unas pocas clases bien nombradas son más cla
 |---|---|---|
 | Movimiento | La paleta se desliza en un eje | El mazo se mueve libre en 2D por su mitad |
 | Colisión | Prueba de barrido contra la cara plana de la paleta | Círculo contra círculo, con subpasos de física |
-| Fuerza del tiro | Dónde golpea la bola en la paleta, más el boost | La velocidad del mazo pasa al disco |
+| Fuerza del tiro | Dónde golpea la bola en la paleta, más el boost | La velocidad del mazo pasa al disco, más un boost cargable |
 | CPU | Predice dónde llega la bola | Elige un plan: proteger la portería, bloquear o atacar |
 | Perder tiempo | Imposible: la bola nunca se detiene | La regla de posesión de 7 segundos |
 | Progresión | Ganar una etapa abre la siguiente | Reputación, capítulos, campeones con nombre |

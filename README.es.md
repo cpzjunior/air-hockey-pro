@@ -22,10 +22,12 @@ construido así.
   Profesional, Campeonato Mundial, Torneo Secreto), cada uno con sus mesas, reglas y un
   campeón con nombre. Gana **reputación** y rangos para abrir nuevas etapas; los rivales
   tienen estilos y cosas que decir.
+- **Boost cargable:** los golpes llenan una barra; cuando está llena, actívala y tu
+  siguiente golpe será un tiro muy por encima del límite normal de velocidad.
 - **Mesas especiales:** porterías pequeñas, disco pesado, mesa resbaladiza, dos discos, un
   vórtice en el centro y el caos cósmico del jefe final.
 - **Partida rápida:** goles por set, número de sets, ventaja de 2, tamaño de portería y de
-  mazo, velocidad del disco, dificultad de la CPU, regla de posesión y mesa especial.
+  mazo, velocidad del disco, dificultad de la CPU, boost, regla de posesión y mesa especial.
 - **Opciones:** 5 idiomas (English, Português, Español, Italiano, Deutsch); volumen
   general, de música y de efectos; ratón, teclado o mando; pantalla completa; 4 temas de
   color; color del mazo; y un interruptor para los efectos de movimiento.
@@ -51,14 +53,16 @@ La primera compilación restaura las herramientas de contenido de MonoGame
 | | Ratón | Teclado | Mando |
 |---|---|---|---|
 | Mover el mazo | Mueve el ratón | WASD o flechas | Stick izquierdo o cruceta |
+| Boost (con la barra llena) | Clic izquierdo | Espacio | A o X |
 | Menús | Pasar el ratón, clic, rueda | Flechas, Enter, Esc | Cruceta, A, B |
 | Pausa | — | Esc o P | Start |
 | Pantalla completa | — | F11 o Alt+Enter | — |
 
 El ratón es el control por defecto y el más natural; cámbialo en **Opciones**. Golpea el
 disco con el mazo en movimiento para tirar fuerte y usa las bandas laterales para tiros de
-rebote. El disco puede quedarse como máximo 7 segundos en una mitad; después, pasa al otro
-lado.
+rebote. Cada golpe llena tu barra de **boost** (los tiros fuertes llenan más); cuando está
+llena, actívala y tu siguiente golpe saldrá más rápido que cualquier tiro normal. El disco
+puede quedarse como máximo 7 segundos en una mitad; después, pasa al otro lado.
 
 En las compilaciones Debug, **F9** gana y **F10** pierde la partida actual, útil para
 explorar los últimos capítulos ([detalles](docs/04-career/README.es.md#modo-debug)). Para

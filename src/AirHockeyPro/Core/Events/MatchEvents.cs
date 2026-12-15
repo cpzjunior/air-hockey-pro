@@ -10,7 +10,16 @@ public sealed record PuckServed(Side Possession);
 /// <param name="Side">Whose mallet.</param>
 /// <param name="Speed">Puck speed after the hit.</param>
 /// <param name="Impact">How hard the contact was (closing speed between mallet and puck).</param>
-public sealed record PuckHitMallet(Side Side, float Speed, float Impact);
+/// <param name="Boosted">True if this hit used the boost.</param>
+public sealed record PuckHitMallet(Side Side, float Speed, float Impact, bool Boosted = false);
+
+/// <summary>A side's boost meter just became full.</summary>
+/// <param name="Side">Whose meter.</param>
+public sealed record BoostReady(Side Side);
+
+/// <summary>A side armed its boost: its next hit will be a boosted shot.</summary>
+/// <param name="Side">Who armed it.</param>
+public sealed record BoostArmed(Side Side);
 
 /// <summary>A puck bounced on a wall.</summary>
 /// <param name="Speed">Speed of the puck at the bounce.</param>

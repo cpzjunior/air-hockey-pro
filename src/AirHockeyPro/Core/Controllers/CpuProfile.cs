@@ -14,6 +14,7 @@ namespace AirHockeyPro.Core.Controllers;
 /// <param name="Aggression">0 to 1: how readily it attacks a puck on its half instead of waiting.</param>
 /// <param name="BankShots">0 to 1: how often it aims at a wall so the puck bounces into the goal.</param>
 /// <param name="GuardDistance">How far in front of its goal it waits when defending.</param>
+/// <param name="UsesBoost">If true, arms its boost when the meter is full and it is about to strike.</param>
 public sealed record CpuProfile(
     string Id,
     float ReactionTime,
@@ -22,10 +23,11 @@ public sealed record CpuProfile(
     bool PredictsBounces,
     float Aggression,
     float BankShots = 0f,
-    float GuardDistance = 110f)
+    float GuardDistance = 110f,
+    bool UsesBoost = true)
 {
-    /// <summary>Beginner: slow, imprecise, rarely attacks. Meant to be beaten by first-time players.</summary>
-    public static CpuProfile Rookie { get; } = new("rookie", 0.34f, 0.42f, 70f, false, 0.35f);
+    /// <summary>Beginner: slow, imprecise, rarely attacks, never boosts. Meant to be beaten by first-time players.</summary>
+    public static CpuProfile Rookie { get; } = new("rookie", 0.34f, 0.42f, 70f, false, 0.35f, UsesBoost: false);
 
     /// <summary>Intermediate: predicts bounces and attacks loose pucks.</summary>
     public static CpuProfile Challenger { get; } = new("challenger", 0.20f, 0.65f, 40f, true, 0.6f, 0.15f);

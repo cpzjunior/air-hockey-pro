@@ -76,6 +76,9 @@ public sealed class QuickMatchSettings
     /// <summary>Opponent skill.</summary>
     public CpuDifficulty Difficulty { get; set; } = CpuDifficulty.Challenger;
 
+    /// <summary>Charged boost on or off.</summary>
+    public bool Boost { get; set; } = true;
+
     /// <summary>The seven-second possession rule on or off.</summary>
     public bool PossessionRule { get; set; } = true;
 
@@ -110,6 +113,7 @@ public sealed class QuickMatchSettings
                 _ => defaults.PuckMaxSpeed,
             },
             PossessionLimitSeconds = PossessionRule ? defaults.PossessionLimitSeconds : 0f,
+            BoostEnabled = Boost,
         };
 
         return TableModifiers.Apply(rules, Modifier);

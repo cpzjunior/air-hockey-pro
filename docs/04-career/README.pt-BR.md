@@ -12,7 +12,7 @@ código.
 
 | Etapa | Regras | Rivais | Arena |
 |---|---|---|---|
-| Playcenter | Um set, gols largos (220), disco mais lento (1100) | Lentos, imprecisos, nunca preveem rebotes | Lâmpadas de fliperama piscando |
+| Playcenter | Um set, gols largos (220), disco mais lento (1100) | Lentos, imprecisos, nunca preveem rebotes nem usam boost | Lâmpadas de fliperama piscando |
 | Underground | Melhor de 3, disco até 1350 | Regras da casa: gols pequenos e discos pesados | Simples |
 | Circuito Profissional | Regras oficiais | Preveem rebotes, atacam discos soltos | Simples |
 | Campeonato Mundial | Mesas lisas (atrito 0,2), disco até 1700, gols de 180 | Campeões estrangeiros, chutes de tabela | Simples |
@@ -58,8 +58,8 @@ chaveamento, a reputação, os títulos e a etapa salva em uma única chamada.
   do rival, a regra da mesa e o que o rival tem a dizer.
 - **Personas.** Todo rival tem uma `RivalPersona`: Wall (defensivo), Striker (agressivo),
   Trickster (chutes de tabela) ou Speedster (rápido, mas desleixado). Ela ajusta o perfil
-  da CPU e escolhe as falas: duas de apresentação, uma para quando vence e outra para quando
-  perde.
+  da CPU e escolhe as falas: quatro de apresentação, quatro para quando vence e quatro para
+  quando perde.
 - **Campeões.** Cada etapa termina com um campeão com nome (Token Kid, Madame Noir, Victor
   Steele, Ingrid Frost, Xalthor), com falas próprias (`boss.{id}.*`), sempre o rival mais
   forte do chaveamento.
@@ -67,10 +67,10 @@ chaveamento, a reputação, os títulos e a etapa salva em uma única chamada.
   capítulo.
 
 Todo texto é uma chave de tradução, então a história existe nos cinco idiomas, e os testes
-conferem se toda chave montada a partir dos dados do jogo existe. A fala de apresentação de
-um rival é escolhida pelo nome (a soma dos seus caracteres), então o mesmo rival sempre diz
-a mesma coisa, mesmo depois de reiniciar o jogo. `string.GetHashCode` não serviria: ele muda
-a cada execução.
+conferem se toda chave montada a partir dos dados do jogo existe. `CareerText.PickLine`
+sorteia uma fala, mas nunca repete a última da mesma persona e do mesmo momento, então uma
+carreira longa não fica repetitiva. Os campeões mantêm falas fixas: elas fazem parte do
+enredo.
 
 ## O chaveamento e o save
 
@@ -82,16 +82,16 @@ semente, partidas vencidas" e `Bracket.Restore` reconstrói exatamente o mesmo c
 ## Balanceamento por simulação
 
 Cada etapa foi ajustada deixando as CPUs de referência jogarem contra os seus rivais (18
-partidas cada: o mais fraco, um do meio e o campeão, seis sementes). Vitórias da CPU de
-referência:
+partidas cada: o mais fraco, um do meio e o campeão, seis sementes). As CPUs de referência
+usam o boost como os rivais (menos a iniciante). Vitórias da CPU de referência:
 
 | Etapa | Rookie | Challenger | Master |
 |---|---|---|---|
 | Playcenter | 15/18 | 18/18 | 18/18 |
-| Underground | 3/18 | 14/18 | 18/18 |
-| Circuito Profissional | 2/18 | 10/18 | 18/18 |
-| Campeonato Mundial | 0/18 | 3/18 | 17/18 |
-| Torneio Secreto | 0/18 | 2/18 | 13/18 |
+| Underground | 1/18 | 14/18 | 18/18 |
+| Circuito Profissional | 1/18 | 8/18 | 18/18 |
+| Campeonato Mundial | 0/18 | 2/18 | 16/18 |
+| Torneio Secreto | 0/18 | 3/18 | 11/18 |
 
 O Playcenter é vencível até pelo jogador de referência mais desajeitado, e o torneio
 secreto ainda tira pontos do mestre.

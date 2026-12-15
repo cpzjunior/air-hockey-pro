@@ -27,6 +27,8 @@ como o alto-falante se move. `ToneGenerator` escreve esses números:
 | `WallHit` | Triangular, 330 → 280 Hz, 40 ms | Uma batida mais grave e baixa |
 | `Goal` | Quadrada, 220 → 90 Hz, 300 ms | O disco caindo na abertura do gol |
 | `Foul` | Quadrada suave, 180 Hz, 350 ms | Uma campainha, não um castigo |
+| `BoostReady` | Triangular suave, 660 → 1320 Hz | "Seu boost está pronto" |
+| `BoostShot` | Quadrada, 220 → 880 Hz, 180 ms | Um zunido que sobe junto com o chute |
 | `Serve`, `SetWon`, `MatchWon` | Tons subindo | Início e comemoração |
 
 A batida fica mais aguda conforme a velocidade do disco, e cada batida sai do lado do taco

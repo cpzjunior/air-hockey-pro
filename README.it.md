@@ -22,11 +22,13 @@ costruito così.
   Campionato Mondiale, Torneo Segreto), ognuno con i suoi tavoli, le sue regole e un
   campione con un nome. Guadagna **reputazione** e gradi per aprire nuove fasi; i rivali
   hanno stili e cose da dire.
+- **Boost caricabile:** i colpi riempiono una barra; quando è piena, attivala e il tuo
+  prossimo colpo diventa un tiro ben oltre il normale limite di velocità.
 - **Tavoli speciali:** porte piccole, disco pesante, tavolo scivoloso, due dischi, un
   vortice al centro e il caos cosmico del boss finale.
 - **Partita veloce:** gol per set, numero di set, scarto di 2, dimensione della porta e
-  della racchetta, velocità del disco, difficoltà della CPU, regola del possesso e tavolo
-  speciale.
+  della racchetta, velocità del disco, difficoltà della CPU, boost, regola del possesso e
+  tavolo speciale.
 - **Opzioni:** 5 lingue (English, Português, Español, Italiano, Deutsch); volume generale,
   della musica e degli effetti; mouse, tastiera o gamepad; schermo intero; 4 temi di
   colore; colore della racchetta; e un interruttore per gli effetti di movimento.
@@ -52,13 +54,16 @@ La prima compilazione ripristina gli strumenti di contenuto di MonoGame
 | | Mouse | Tastiera | Gamepad |
 |---|---|---|---|
 | Muovere la racchetta | Muovi il mouse | WASD o frecce | Levetta sinistra o croce direzionale |
+| Boost (con la barra piena) | Clic sinistro | Spazio | A o X |
 | Menu | Passaggio del mouse, clic, rotella | Frecce, Invio, Esc | Croce, A, B |
 | Pausa | — | Esc o P | Start |
 | Schermo intero | — | F11 o Alt+Invio | — |
 
 Il mouse è il controllo predefinito e il più naturale; cambialo in **Opzioni**. Colpisci il
 disco con la racchetta in movimento per tirare forte e usa le sponde laterali per i tiri di
-sponda. Il disco può restare al massimo 7 secondi in una metà; poi passa all'altra.
+sponda. Ogni colpo riempie la tua barra del **boost** (i tiri forti la riempiono di più);
+quando è piena, attivala e il tuo prossimo colpo sarà più veloce di qualsiasi tiro normale.
+Il disco può restare al massimo 7 secondi in una metà; poi passa all'altra.
 
 Nelle build Debug, **F9** vince e **F10** perde la partita in corso, comodo per esplorare
 gli ultimi capitoli ([dettagli](docs/04-career/README.it.md#modalità-debug)). Per

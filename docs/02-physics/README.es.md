@@ -112,6 +112,16 @@ Dos detalles lo hacen robusto:
 - Si el disco queda atrapado entre una pared y un mazo, el que **cede es el mazo**
   (`PushMalletAway`), porque el disco no tiene adónde ir.
 
+## El boost
+
+Cada golpe que publica un evento `PuckHitMallet` llena la barra de quien golpeó en
+`BoostPerHit`, más un extra que crece con la velocidad del tiro (`BoostShotBonus`): atacar
+rinde más que defender. Con la barra llena, `MalletCommand.UseBoost` arma el boost y el
+siguiente golpe lanza el disco a `PuckMaxSpeed × BoostSpeedMultiplier` (1,4 veces el límite
+normal). Mientras `Puck.IsBoosted`, el límite de velocidad sube; el boost termina cuando el
+mazo rival toca el disco, después de `BoostSeconds` (2,5) o con un gol. El disco se vuelve
+dorado, el mazo armado brilla y suena un sonido distinto, así nadie se lleva una sorpresa.
+
 ## La regla de posesión
 
 Un disco que pasa más de `PossessionLimitSeconds` (7) en una mitad es **falta**: no hay
@@ -134,7 +144,8 @@ lo largo del círculo (tangente) y un poco hacia el centro, que se desvanece has
 | Evento | Reacción |
 |---|---|
 | `PuckServed` | Pitido de saque |
-| `PuckHitMallet` | "Clac" cuyo tono sube con la velocidad, destello del mazo, temblor en los tiros fuertes |
+| `PuckHitMallet` | "Clac" cuyo tono sube con la velocidad, destello del mazo, temblor en los tiros fuertes; un golpe con boost tiene su propio sonido |
+| `BoostReady` / `BoostArmed` | Aviso sonoro para el jugador; la barra late y el mazo brilla |
 | `PuckHitWall` | Golpe más grave y suave |
 | `PossessionFoul` | Zumbador y un mensaje |
 | `PointScored` | "¡GOL!", sonido de gol y un temblor fuerte |

@@ -85,15 +85,16 @@ public static class StageCatalog
         (float Weak, float Strong) AimError,
         float PredictsFrom,
         (float Weak, float Strong) Aggression,
-        (float Weak, float Strong) BankShots);
+        (float Weak, float Strong) BankShots,
+        bool UsesBoost = true);
 
     /// <summary>A named champion: fixed name, origin and personality.</summary>
     private sealed record Champion(string Id, string Name, string? Origin, RivalPersona Persona);
 
     private static readonly Dictionary<CareerStage, SkillBand> Bands = new()
     {
-        // Never predicts bounces (PredictsFrom above 1) and never banks shots.
-        [CareerStage.Playcenter] = new((0.46f, 0.36f), (0.24f, 0.36f), (95f, 75f), 1.1f, (0.20f, 0.40f), (0f, 0f)),
+        // Never predicts bounces (PredictsFrom above 1), never banks shots, never boosts.
+        [CareerStage.Playcenter] = new((0.46f, 0.36f), (0.24f, 0.36f), (95f, 75f), 1.1f, (0.20f, 0.40f), (0f, 0f), UsesBoost: false),
         [CareerStage.Underground] = new((0.30f, 0.22f), (0.42f, 0.56f), (62f, 46f), 0.5f, (0.40f, 0.65f), (0f, 0.25f)),
         [CareerStage.ProCircuit] = new((0.23f, 0.16f), (0.55f, 0.70f), (46f, 34f), 0f, (0.50f, 0.75f), (0.10f, 0.30f)),
         [CareerStage.WorldChampionship] = new((0.17f, 0.11f), (0.68f, 0.84f), (34f, 24f), 0f, (0.60f, 0.85f), (0.15f, 0.40f)),
@@ -262,7 +263,8 @@ public static class StageCatalog
             Lerp(band.AimError, skill),
             skill >= band.PredictsFrom,
             Lerp(band.Aggression, skill),
-            Lerp(band.BankShots, skill));
+            Lerp(band.BankShots, skill),
+            UsesBoost: band.UsesBoost);
 
         return persona switch
         {

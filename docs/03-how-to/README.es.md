@@ -92,8 +92,9 @@ los resultados están en el [capítulo 4](../04-career/README.es.md#equilibrio-p
 1. Añade un valor a `RivalPersona` en `Core/Career/Stages.cs`.
 2. Ajusta el perfil en `StageCatalog.CreateStyle` (por ejemplo, más agresividad y una
    distancia de guardia menor).
-3. Traduce `persona.{Nombre}`, `line.{Nombre}.intro.0`, `line.{Nombre}.intro.1`,
-   `line.{Nombre}.win` y `line.{Nombre}.lose`. Las pruebas comprueban que existan.
+3. Traduce `persona.{Nombre}` y cuatro frases para cada momento: `line.{Nombre}.intro.0` a
+   `.3`, `line.{Nombre}.win.0` a `.3` y `line.{Nombre}.lose.0` a `.3`. Las pruebas comprueban
+   que existan; `CareerText.LinesPerMoment` indica cuántas son.
 
 ## Escribir un capítulo nuevo de la historia
 

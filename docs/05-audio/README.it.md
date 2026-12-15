@@ -27,6 +27,8 @@ come si muove l'altoparlante. `ToneGenerator` scrive quei numeri:
 | `WallHit` | Triangolare, 330 → 280 Hz, 40 ms | Un colpo più grave e più piano |
 | `Goal` | Quadra, 220 → 90 Hz, 300 ms | Il disco che cade nella fessura |
 | `Foul` | Quadra morbida, 180 Hz, 350 ms | Un cicalino, non una punizione |
+| `BoostReady` | Triangolare morbida, 660 → 1320 Hz | "Il tuo boost è pronto" |
+| `BoostShot` | Quadra, 220 → 880 Hz, 180 ms | Un sibilo che sale con il tiro |
 | `Serve`, `SetWon`, `MatchWon` | Toni ascendenti | Inizio e festa |
 
 Il tono del colpo sale con la velocità del disco, e ogni colpo arriva dal lato della

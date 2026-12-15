@@ -89,8 +89,9 @@ in [chapter 4](../04-career/README.md#balance-by-simulation).
 1. Add a value to `RivalPersona` in `Core/Career/Stages.cs`.
 2. Bend the profile in `StageCatalog.CreateStyle` (for example, more aggression and a
    shorter guard distance).
-3. Translate `persona.{Name}`, `line.{Name}.intro.0`, `line.{Name}.intro.1`,
-   `line.{Name}.win` and `line.{Name}.lose`. The tests check that they exist.
+3. Translate `persona.{Name}` and four lines for each moment: `line.{Name}.intro.0` to `.3`,
+   `line.{Name}.win.0` to `.3` and `line.{Name}.lose.0` to `.3`. The tests check that they
+   exist; `CareerText.LinesPerMoment` says how many there are.
 
 ## Write a new chapter of the story
 

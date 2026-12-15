@@ -19,6 +19,7 @@ public sealed class QuickMatchScene : Scene
     private readonly Menu _menu;
     private readonly MenuItem _winByTwoItem;
     private readonly MenuItem _possessionItem;
+    private readonly MenuItem _boostItem;
     private readonly MenuItem _modifierItem;
 
     /// <summary>Builds the setup menu.</summary>
@@ -31,11 +32,12 @@ public sealed class QuickMatchScene : Scene
         var quick = services.Settings.QuickMatch;
 
         _winByTwoItem = Choice("quick.winByTwo", OnOff, () => quick.WinByTwo, v => quick.WinByTwo = v, OnOffText);
+        _boostItem = Choice("quick.boost", OnOff, () => quick.Boost, v => quick.Boost = v, OnOffText);
         _possessionItem = Choice("quick.possession", OnOff, () => quick.PossessionRule, v => quick.PossessionRule = v, OnOffText);
         _modifierItem = Choice("quick.modifier", Enum.GetValues<TableModifier>(), () => quick.Modifier, v => quick.Modifier = v,
             v => Text.Get($"modifier.{v}"));
 
-        _menu = new Menu { Top = 100f, Width = 820f, RowHeight = 42f, TextScale = 0.9f, OnBack = GoBack }
+        _menu = new Menu { Top = 92f, Width = 820f, RowHeight = 40f, TextScale = 0.88f, OnBack = GoBack }
             .Add(new ButtonItem(() => Text.Get("quick.start"), Start))
             .Add(new SliderItem(
                 () => Text.Get("quick.pointsPerSet"),
@@ -55,6 +57,7 @@ public sealed class QuickMatchScene : Scene
                 v => Text.Get($"speed.{v}")))
             .Add(Choice("quick.difficulty", Enum.GetValues<CpuDifficulty>(), () => quick.Difficulty, v => quick.Difficulty = v,
                 v => Text.Get($"difficulty.{v}")))
+            .Add(_boostItem)
             .Add(_possessionItem)
             .Add(_modifierItem)
             .Add(new ButtonItem(() => Text.Get("quick.back"), GoBack));
@@ -71,11 +74,12 @@ public sealed class QuickMatchScene : Scene
     public override void Draw(Renderer renderer)
     {
         Services.Backdrop.Draw(renderer);
-        ScreenDrawing.DrawTitle(renderer, Text.Get("quick.title"), 20f);
+        ScreenDrawing.DrawTitle(renderer, Text.Get("quick.title"), 14f);
         _menu.Draw(renderer);
 
         var help = _menu.Selected == _winByTwoItem ? Text.Get("quick.winByTwo.help")
             : _menu.Selected == _possessionItem ? Text.Get("quick.possession.help")
+            : _menu.Selected == _boostItem ? Text.Get("quick.boost.help")
             : _menu.Selected == _modifierItem ? Text.Get($"modifier.{Services.Settings.QuickMatch.Modifier}.help")
             : null;
         if (help is not null)

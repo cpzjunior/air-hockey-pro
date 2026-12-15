@@ -16,6 +16,7 @@ public sealed class VersusScene : Scene
 
     private readonly Rival _rival;
     private readonly string _roundName;
+    private readonly string _introKey;
     private readonly Menu _menu;
     private float _time;
 
@@ -30,6 +31,9 @@ public sealed class VersusScene : Scene
     {
         _rival = rival;
         _roundName = roundName;
+
+        // Drawn once: picking in Draw would show a different line every frame.
+        _introKey = CareerText.PickIntroKey(rival);
         _menu = new Menu { Top = 560f, Width = 520f, RowHeight = 50f, OnBack = () => Services.Scenes.Switch(back) }
             .Add(new ButtonItem(() => Text.Get("versus.play"), () => Services.Scenes.Switch(match)))
             .Add(new ButtonItem(() => Text.Get("bracket.back"), () => Services.Scenes.Switch(back)));
@@ -72,7 +76,7 @@ public sealed class VersusScene : Scene
 
         renderer.DrawText(renderer.UiFont, details, new Vector2(640f, 340f), _rival.IsBoss ? Gold : theme.Text, TextAlign.Center, 0.8f);
 
-        var quote = $"\"{CareerText.IntroLine(Text, _rival)}\"";
+        var quote = $"\"{Text.Get(_introKey)}\"";
         renderer.DrawWrapped(renderer.UiFont, quote, 640f, 400f, 940f, theme.Text, 0.85f);
 
         if (_rival.Modifier != TableModifier.None)

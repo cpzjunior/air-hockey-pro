@@ -25,6 +25,7 @@ public sealed class MatchScene : Scene
     private const int TrailLength = 8;
     private const int StarCount = 140;
     private const int BulbCount = 32;
+    private const float BoostBarWidth = 140f;
 
     private readonly MatchSetup _setup;
     private readonly EventBus _events = new();
@@ -85,6 +86,13 @@ public sealed class MatchScene : Scene
         _subscriptions.Add(_events.Subscribe<PointScored>(OnPointScored));
         _subscriptions.Add(_events.Subscribe<SetWon>(_ => Services.Audio.Play(SoundCue.SetWon)));
         _subscriptions.Add(_events.Subscribe<MatchWon>(OnMatchWon));
+        _subscriptions.Add(_events.Subscribe<BoostReady>(ready =>
+        {
+            if (ready.Side == Side.Left)
+            {
+                Services.Audio.Play(SoundCue.BoostReady);
+            }
+        }));
     }
 
     /// <inheritdoc />
@@ -159,6 +167,8 @@ public sealed class MatchScene : Scene
         TableDrawing.DrawTable(renderer, _match.Table, _match.Rules, shake);
         TableDrawing.DrawVortex(renderer, _match.Table, _match.Rules, _time, shake);
         DrawPucks(renderer, shake);
+        DrawBoostGlow(renderer, Side.Left, shake);
+        DrawBoostGlow(renderer, Side.Right, shake);
         TableDrawing.DrawMallet(renderer, _match.GetMallet(Side.Left), Services.PlayerColor, _leftFlash, shake);
         TableDrawing.DrawMallet(renderer, _match.GetMallet(Side.Right), renderer.Theme.Opponent, _rightFlash, shake);
         DrawPossessionWarning(renderer);
@@ -182,7 +192,15 @@ public sealed class MatchScene : Scene
     {
         var intensity = Math.Clamp(hit.Speed / _match.Rules.PuckMaxSpeed, 0f, 1f);
         var pan = hit.Side == Side.Left ? -0.5f : 0.5f;
-        Services.Audio.Play(SoundCue.MalletHit, pitch: intensity * 0.6f - 0.2f, pan: pan);
+        if (hit.Boosted)
+        {
+            Services.Audio.Play(SoundCue.BoostShot, pan: pan);
+            Shake(8f);
+        }
+        else
+        {
+            Services.Audio.Play(SoundCue.MalletHit, pitch: intensity * 0.6f - 0.2f, pan: pan);
+        }
 
         if (hit.Side == Side.Left)
         {
@@ -289,10 +307,66 @@ public sealed class MatchScene : Scene
         DrawSetPips(renderer, Side.Left, new Vector2(70f, 80f), 1f, playerColor);
         DrawSetPips(renderer, Side.Right, new Vector2(1210f, 80f), -1f, theme.Opponent);
 
+        if (_match.Rules.BoostEnabled)
+        {
+            DrawBoostMeter(renderer, Side.Left, 60f, playerColor);
+            DrawBoostMeter(renderer, Side.Right, 1220f - BoostBarWidth, theme.Opponent);
+        }
+
         var maxSets = _match.Rules.SetsToWin * 2 - 1;
         var setLabel = Text.Format("match.set", Math.Min(score.CurrentSetNumber, maxSets));
         var caption = _setup.Caption is null ? setLabel : $"{_setup.Caption}  ·  {setLabel}";
         renderer.DrawText(renderer.UiFont, caption, new Vector2(640f, 95f), theme.TextDim, TextAlign.Center, 0.6f);
+    }
+
+    /// <summary>
+    /// Boost bar under the set pips. Full: it pulses and, for the player, a hint shows which
+    /// input arms it. Armed: "BOOST!" until the next hit.
+    /// </summary>
+    private void DrawBoostMeter(Renderer renderer, Side side, float x, Color color)
+    {
+        const float y = 100f;
+        var theme = renderer.Theme;
+        var meter = _match.BoostMeter(side);
+        var armed = _match.IsBoostArmed(side);
+        var full = meter >= 1f || armed;
+
+        renderer.FillRect(x, y, BoostBarWidth, 8f, theme.TableLine);
+        var pulse = full ? 0.75f + 0.25f * MathF.Sin(_time * 10f) : 1f;
+        var fill = full ? Color.Lerp(color, theme.Accent, 0.5f) * pulse : color * 0.8f;
+        renderer.FillRect(x, y, BoostBarWidth * (armed ? 1f : meter), 8f, fill);
+
+        var label = armed ? Text.Get("match.boostArmed")
+            : meter >= 1f && side == Side.Left ? Text.Format("match.boostReady", Text.Get(BoostKeyHint()))
+            : null;
+        if (label is not null)
+        {
+            var labelX = side == Side.Left ? x + BoostBarWidth + 10f : x - 10f;
+            var align = side == Side.Left ? TextAlign.Left : TextAlign.Right;
+            renderer.DrawText(renderer.UiFont, label, new Vector2(labelX, y - 7f), theme.Accent, align, 0.5f);
+        }
+    }
+
+    /// <summary>Translation key of the input that arms the boost for the current control scheme.</summary>
+    private string BoostKeyHint() => Services.Settings.Control switch
+    {
+        ControlScheme.Keyboard => "boost.key.keyboard",
+        ControlScheme.Gamepad => "boost.key.gamepad",
+        _ => "boost.key.mouse",
+    };
+
+    /// <summary>A pulsing ring around a mallet whose boost is armed.</summary>
+    private void DrawBoostGlow(Renderer renderer, Side side, Vector2 offset)
+    {
+        if (!_match.IsBoostArmed(side))
+        {
+            return;
+        }
+
+        var mallet = _match.GetMallet(side);
+        var center = TableLayout.ToScreen(mallet.Position) + offset;
+        var glow = 0.45f + 0.3f * MathF.Sin(_time * 12f);
+        renderer.FillCircle(center, mallet.Radius + 9f, renderer.Theme.Accent * glow);
     }
 
     /// <summary>One circle per set needed to win; filled for each set already won.</summary>
@@ -317,10 +391,12 @@ public sealed class MatchScene : Scene
             return;
         }
 
-        var color = renderer.Theme.Puck;
         for (var i = 0; i < _match.Pucks.Count; i++)
         {
             var puck = _match.Pucks[i];
+
+            // A boosted puck glows in the accent color, so everyone sees the danger coming.
+            var color = puck.IsBoosted ? renderer.Theme.Accent : renderer.Theme.Puck;
             var trail = _trails[i];
             var index = 0;
             foreach (var position in trail)

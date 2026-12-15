@@ -20,10 +20,12 @@ this way.
 - **Career with a story:** five chapters (Playcenter, Underground, Pro Circuit, World
   Championship, Secret Tournament), each with its own tables, rules and named champion.
   Earn **reputation** and ranks to open new stages; rivals have styles and things to say.
+- **Charged boost:** hits fill a meter; when it is full, arm it and your next hit becomes a
+  shot well above the normal speed limit.
 - **Special tables:** small goals, heavy puck, slippery table, two pucks, a vortex in the
   middle and the final boss's cosmic chaos.
 - **Quick match:** goals per set, number of sets, win by 2, goal and mallet size, puck
-  speed, CPU difficulty, possession rule and special table.
+  speed, CPU difficulty, boost, possession rule and special table.
 - **Options:** 5 languages (English, Português, Español, Italiano, Deutsch); master, music
   and effects volumes; mouse, keyboard or gamepad; fullscreen; 4 color themes; mallet
   color; and a switch for motion effects.
@@ -49,13 +51,16 @@ builds the fonts.
 | | Mouse | Keyboard | Gamepad |
 |---|---|---|---|
 | Move the mallet | Move the mouse | WASD or arrows | Left stick or D-pad |
+| Boost (when the bar is full) | Left click | Space | A or X |
 | Menus | Hover, click, wheel | Arrows, Enter, Esc | D-pad, A, B |
 | Pause | — | Esc or P | Start |
 | Fullscreen | — | F11 or Alt+Enter | — |
 
 The mouse is the default and the most natural control; change it in **Options**. Hit the
 puck while your mallet is moving to shoot hard, and use the side walls for bank shots.
-A puck may stay on one half for 7 seconds at most: after that, it goes to the other side.
+Every hit charges your **boost** bar (strong shots charge more); when it is full, arm it and
+your next hit flies faster than any normal shot. A puck may stay on one half for 7 seconds
+at most: after that, it goes to the other side.
 
 In Debug builds, **F9** wins and **F10** loses the current match, handy for exploring the
 later chapters ([details](docs/04-career/README.md#debug-mode)). To start over, use

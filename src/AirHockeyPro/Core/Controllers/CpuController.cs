@@ -28,6 +28,7 @@ public sealed class CpuController : IMalletController
     private float _blockError;
     private float _aimOffset;
     private int _bankWall;
+    private bool _striking;
 
     /// <summary>Creates a CPU with a given personality.</summary>
     /// <param name="profile">Its style and skill.</param>
@@ -76,6 +77,7 @@ public sealed class CpuController : IMalletController
             _plan = Plan.Guard;
         }
 
+        _striking = false;
         var target = _plan switch
         {
             Plan.Attack => AttackPoint(match, side, mallet, puck),
@@ -83,7 +85,9 @@ public sealed class CpuController : IMalletController
             _ => GuardPoint(match, side, puck),
         };
 
-        return MalletCommand.MoveTo(target, _profile.SpeedScale);
+        // Arms the boost right before a strike, so it is not wasted on a defensive touch.
+        var useBoost = _striking && _profile.UsesBoost && match.BoostMeter(side) >= 1f && !match.IsBoostArmed(side);
+        return MalletCommand.MoveTo(target, _profile.SpeedScale) with { UseBoost = useBoost };
     }
 
     /// <summary>Chooses which puck to watch and what to do about it, and rolls new errors.</summary>
@@ -195,6 +199,7 @@ public sealed class CpuController : IMalletController
         if (along < -contact * 0.5f && MathF.Abs(lateral) < puck.Radius * 0.8f)
         {
             // Lined up behind the puck: strike through it.
+            _striking = true;
             target = puckSoon + shot * FollowThrough;
         }
         else if (along > -puck.Radius * 0.3f)

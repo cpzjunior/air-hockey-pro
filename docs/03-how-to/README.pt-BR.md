@@ -90,8 +90,9 @@ estão no [capítulo 4](../04-career/README.pt-BR.md#balanceamento-por-simulaç�
 1. Adicione um valor em `RivalPersona`, em `Core/Career/Stages.cs`.
 2. Ajuste o perfil em `StageCatalog.CreateStyle` (por exemplo, mais agressividade e uma
    distância de guarda menor).
-3. Traduza `persona.{Nome}`, `line.{Nome}.intro.0`, `line.{Nome}.intro.1`,
-   `line.{Nome}.win` e `line.{Nome}.lose`. Os testes conferem se elas existem.
+3. Traduza `persona.{Nome}` e quatro falas para cada momento: `line.{Nome}.intro.0` a `.3`,
+   `line.{Nome}.win.0` a `.3` e `line.{Nome}.lose.0` a `.3`. Os testes conferem se elas
+   existem; `CareerText.LinesPerMoment` diz quantas são.
 
 ## Escrever um capítulo novo da história
 

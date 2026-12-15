@@ -112,7 +112,7 @@ due racchette e uno o due dischi, quindi poche classi con nomi chiari sono più 
 |---|---|---|
 | Movimento | La racchetta scorre su un asse | La racchetta si muove libera in 2D nella sua metà |
 | Collisione | Test di spazzata contro la faccia piatta della racchetta | Cerchio contro cerchio, con sotto-passi di fisica |
-| Forza del tiro | Dove la palla colpisce la racchetta, più il boost | La velocità della racchetta passa al disco |
+| Forza del tiro | Dove la palla colpisce la racchetta, più il boost | La velocità della racchetta passa al disco, più un boost caricabile |
 | CPU | Prevede dove arriva la palla | Sceglie un piano: proteggere la porta, bloccare o attaccare |
 | Perdere tempo | Impossibile: la palla non si ferma mai | La regola del possesso di 7 secondi |
 | Progressione | Vincere una fase apre la successiva | Reputazione, capitoli, campioni con un nome |

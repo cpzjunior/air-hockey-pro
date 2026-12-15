@@ -112,6 +112,17 @@ Due dettagli lo rendono robusto:
 - Se il disco resta intrappolato tra una parete e una racchetta, è la **racchetta a
   cedere** (`PushMalletAway`), perché il disco non ha dove andare.
 
+## Il boost
+
+Ogni colpo che pubblica un evento `PuckHitMallet` riempie la barra di chi ha colpito di
+`BoostPerHit`, più un bonus che cresce con la velocità del tiro (`BoostShotBonus`):
+attaccare rende più che difendere. Con la barra piena, `MalletCommand.UseBoost` arma il
+boost e il colpo successivo lancia il disco a `PuckMaxSpeed × BoostSpeedMultiplier` (1,4
+volte il limite normale). Finché `Puck.IsBoosted`, il limite di velocità sale; il boost
+finisce quando la racchetta avversaria tocca il disco, dopo `BoostSeconds` (2,5) o con un
+gol. Il disco diventa dorato, la racchetta armata si illumina e suona un effetto diverso,
+così nessuno viene colto di sorpresa.
+
 ## La regola del possesso
 
 Un disco che resta più di `PossessionLimitSeconds` (7) in una metà è **fallo**: niente gol,
@@ -134,7 +145,8 @@ reagisce:
 | Evento | Reazione |
 |---|---|
 | `PuckServed` | Bip di servizio |
-| `PuckHitMallet` | "Clac" che sale di tono con la velocità, lampo della racchetta, tremolio sui tiri forti |
+| `PuckHitMallet` | "Clac" che sale di tono con la velocità, lampo della racchetta, tremolio sui tiri forti; un colpo con boost ha un suono suo |
+| `BoostReady` / `BoostArmed` | Avviso sonoro per il giocatore; la barra pulsa e la racchetta si illumina |
 | `PuckHitWall` | Colpo più grave e più piano |
 | `PossessionFoul` | Cicalino e un messaggio |
 | `PointScored` | "GOL!", suono del gol e un tremolio forte |

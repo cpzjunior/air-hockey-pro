@@ -108,6 +108,16 @@ Two details make it robust:
 - If the puck is trapped between a wall and a mallet, the **mallet yields** instead
   (`PushMalletAway`), because the puck has nowhere to go.
 
+## The boost
+
+Every hit that publishes a `PuckHitMallet` event fills the hitter's meter by
+`BoostPerHit`, plus a bonus that grows with the shot speed (`BoostShotBonus`): attacking
+pays more than blocking. With a full meter, `MalletCommand.UseBoost` arms the boost and the
+next hit sends the puck at `PuckMaxSpeed × BoostSpeedMultiplier` (1.4 times the normal
+limit). While `Puck.IsBoosted`, the speed limit is raised; the boost ends when the
+opponent's mallet touches the puck, after `BoostSeconds` (2.5) or at a goal. The puck turns
+gold, the armed mallet glows and a different sound plays, so nobody is caught by surprise.
+
 ## The possession rule
 
 A puck that stays on one half for more than `PossessionLimitSeconds` (7) is a **foul**:
@@ -130,7 +140,8 @@ reacts:
 | Event | Reaction |
 |---|---|
 | `PuckServed` | Serve beep |
-| `PuckHitMallet` | "Clack" whose pitch rises with the speed, mallet flash, shake on hard shots |
+| `PuckHitMallet` | "Clack" whose pitch rises with the speed, mallet flash, shake on hard shots; a boosted hit has its own sound |
+| `BoostReady` / `BoostArmed` | Chime for the player; the bar pulses and the mallet glows |
 | `PuckHitWall` | Lower, quieter bounce |
 | `PossessionFoul` | Buzzer and a message |
 | `PointScored` | "GOAL!", goal sound and a strong shake |

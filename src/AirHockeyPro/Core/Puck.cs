@@ -23,4 +23,20 @@ public sealed class Puck
 
     /// <summary>Current speed (length of <see cref="Velocity"/>).</summary>
     public float Speed => Velocity.Length();
+
+    /// <summary>True while the puck flies with the extra speed of a boosted shot.</summary>
+    public bool IsBoosted => BoostedBy is not null;
+
+    /// <summary>Side whose boosted shot the puck is carrying, or null.</summary>
+    public Side? BoostedBy { get; internal set; }
+
+    /// <summary>Seconds left before the boost wears off.</summary>
+    internal float BoostTimeLeft { get; set; }
+
+    /// <summary>Ends the boost: the normal speed limit applies again.</summary>
+    internal void ClearBoost()
+    {
+        BoostedBy = null;
+        BoostTimeLeft = 0f;
+    }
 }

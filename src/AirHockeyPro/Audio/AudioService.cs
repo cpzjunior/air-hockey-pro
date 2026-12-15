@@ -23,6 +23,12 @@ public enum SoundCue
     /// <summary>Possession foul: the puck changes sides.</summary>
     Foul,
 
+    /// <summary>A boost meter is full.</summary>
+    BoostReady,
+
+    /// <summary>A boosted shot.</summary>
+    BoostShot,
+
     /// <summary>A set is won.</summary>
     SetWon,
 
@@ -58,6 +64,8 @@ public sealed class AudioService : IDisposable
             Add(SoundCue.Serve, ToneGenerator.Generate(330f, 390f, 0.05f, Waveform.Triangle, 0.35f));
             Add(SoundCue.Goal, ToneGenerator.Generate(220f, 90f, 0.3f));
             Add(SoundCue.Foul, ToneGenerator.Generate(180f, 170f, 0.35f, Waveform.Square, 0.18f));
+            Add(SoundCue.BoostReady, ToneGenerator.Generate(660f, 1320f, 0.15f, Waveform.Triangle, 0.3f));
+            Add(SoundCue.BoostShot, ToneGenerator.Generate(220f, 880f, 0.18f));
             Add(SoundCue.SetWon, ToneGenerator.Generate(523f, 1046f, 0.35f));
             Add(SoundCue.MatchWon, ToneGenerator.Generate(392f, 1175f, 0.6f));
             Add(SoundCue.MenuMove, ToneGenerator.Generate(520f, 520f, 0.03f, Waveform.Triangle, 0.35f));

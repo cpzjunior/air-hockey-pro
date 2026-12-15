@@ -12,7 +12,7 @@ trova ciascuna nel codice.
 
 | Fase | Regole | Rivali | Arena |
 |---|---|---|---|
-| Playcenter | Un set, porte larghe (220), disco più lento (1100) | Lenti, imprecisi, non prevedono mai i rimbalzi | Lampadine da sala giochi lampeggianti |
+| Playcenter | Un set, porte larghe (220), disco più lento (1100) | Lenti, imprecisi, non prevedono mai i rimbalzi né usano il boost | Lampadine da sala giochi lampeggianti |
 | Underground | Al meglio dei 3, disco fino a 1350 | Regole della casa: porte piccole e dischi pesanti | Semplice |
 | Circuito Pro | Regole ufficiali | Prevedono i rimbalzi, attaccano i dischi liberi | Semplice |
 | Campionato Mondiale | Tavoli lisci (attrito 0,2), disco fino a 1700, porte da 180 | Campioni stranieri, tiri di sponda | Semplice |
@@ -59,8 +59,8 @@ il tabellone, la reputazione, i titoli e la fase salvata con una sola chiamata.
   del rivale, la regola del tavolo e quello che il rivale ha da dire.
 - **Personas.** Ogni rivale ha una `RivalPersona`: Wall (difensivo), Striker
   (aggressivo), Trickster (tiri di sponda) o Speedster (veloce ma impreciso). Modifica il
-  profilo della CPU e sceglie le battute: due di presentazione, una per quando vince e una
-  per quando perde.
+  profilo della CPU e sceglie le battute: quattro di presentazione, quattro per quando vince
+  e quattro per quando perde.
 - **Campioni.** Ogni fase finisce con un campione con un nome (Token Kid, Madame Noir,
   Victor Steele, Ingrid Frost, Xalthor) con battute proprie (`boss.{id}.*`), sempre il
   rivale più forte del tabellone.
@@ -68,10 +68,10 @@ il tabellone, la reputazione, i titoli e la fase salvata con una sola chiamata.
   successivo.
 
 Ogni testo è una chiave di traduzione, quindi la storia esiste in tutte e cinque le lingue,
-e i test controllano che esista ogni chiave costruita dai dati del gioco. La battuta di
-presentazione di un rivale viene scelta in base al nome (la somma dei suoi caratteri),
-quindi lo stesso rivale dice sempre la stessa cosa, anche dopo un riavvio.
-`string.GetHashCode` non andrebbe bene: cambia a ogni esecuzione.
+e i test controllano che esista ogni chiave costruita dai dati del gioco.
+`CareerText.PickLine` sceglie una battuta a caso, ma non ripete mai l'ultima della stessa
+persona e dello stesso momento, così una carriera lunga non diventa ripetitiva. I campioni
+mantengono battute fisse: fanno parte della trama.
 
 ## Il tabellone e il salvataggio
 
@@ -84,16 +84,17 @@ esattamente lo stesso tabellone.
 ## Bilanciamento per simulazione
 
 Ogni fase è stata regolata facendo giocare le CPU di riferimento contro i suoi rivali (18
-partite ciascuna: il più debole, uno intermedio e il campione, sei semi). Vittorie della
-CPU di riferimento:
+partite ciascuna: il più debole, uno intermedio e il campione, sei semi). Le CPU di
+riferimento usano il boost come i rivali (tranne la principiante). Vittorie della CPU di
+riferimento:
 
 | Fase | Rookie | Challenger | Master |
 |---|---|---|---|
 | Playcenter | 15/18 | 18/18 | 18/18 |
-| Underground | 3/18 | 14/18 | 18/18 |
-| Circuito Pro | 2/18 | 10/18 | 18/18 |
-| Campionato Mondiale | 0/18 | 3/18 | 17/18 |
-| Torneo Segreto | 0/18 | 2/18 | 13/18 |
+| Underground | 1/18 | 14/18 | 18/18 |
+| Circuito Pro | 1/18 | 8/18 | 18/18 |
+| Campionato Mondiale | 0/18 | 2/18 | 16/18 |
+| Torneo Segreto | 0/18 | 3/18 | 11/18 |
 
 Il Playcenter lo vince anche il giocatore di riferimento più impacciato, e il torneo
 segreto toglie ancora punti al maestro.

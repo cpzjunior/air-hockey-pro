@@ -27,6 +27,8 @@ speaker moves. `ToneGenerator` writes those numbers:
 | `WallHit` | Triangle, 330 → 280 Hz, 40 ms | A lower, quieter knock |
 | `Goal` | Square, 220 → 90 Hz, 300 ms | The puck dropping into the slot |
 | `Foul` | Soft square, 180 Hz, 350 ms | A buzzer, not a punishment |
+| `BoostReady` | Soft triangle, 660 → 1320 Hz | "Your boost is ready" |
+| `BoostShot` | Square, 220 → 880 Hz, 180 ms | A whoosh that rises with the shot |
 | `Serve`, `SetWon`, `MatchWon` | Rising tones | Start and celebration |
 
 The hit's pitch rises with the puck speed, and each hit is panned to the side of the

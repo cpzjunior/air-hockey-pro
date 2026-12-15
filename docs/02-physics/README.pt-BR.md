@@ -110,6 +110,16 @@ Dois detalhes deixam isso robusto:
 - Se o disco fica preso entre uma parede e um taco, quem **cede é o taco**
   (`PushMalletAway`), porque o disco não tem para onde ir.
 
+## O boost
+
+Cada batida que publica um evento `PuckHitMallet` enche a barra de quem bateu em
+`BoostPerHit`, mais um bônus que cresce com a velocidade do chute (`BoostShotBonus`): atacar
+rende mais que defender. Com a barra cheia, `MalletCommand.UseBoost` arma o boost e a
+próxima batida manda o disco a `PuckMaxSpeed × BoostSpeedMultiplier` (1,4 vez o limite
+normal). Enquanto `Puck.IsBoosted`, o limite de velocidade sobe; o boost acaba quando o taco
+adversário toca no disco, depois de `BoostSeconds` (2,5) ou num gol. O disco fica dourado, o
+taco armado brilha e toca um som diferente, então ninguém é pego de surpresa.
+
 ## A regra de posse
 
 Um disco que fica mais de `PossessionLimitSeconds` (7) em uma metade é **falta**: não há
@@ -131,7 +141,8 @@ longo do círculo (tangente) e um pouco em direção ao centro, sumindo até zer
 | Evento | Reação |
 |---|---|
 | `PuckServed` | Bipe de saque |
-| `PuckHitMallet` | "Clack" que fica mais agudo com a velocidade, brilho no taco, tremor nos chutes fortes |
+| `PuckHitMallet` | "Clack" que fica mais agudo com a velocidade, brilho no taco, tremor nos chutes fortes; uma batida com boost tem som próprio |
+| `BoostReady` / `BoostArmed` | Aviso sonoro para o jogador; a barra pulsa e o taco brilha |
 | `PuckHitWall` | Batida mais grave e baixa |
 | `PossessionFoul` | Campainha e uma mensagem |
 | `PointScored` | "GOL!", som de gol e um tremor forte |

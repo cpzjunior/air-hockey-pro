@@ -71,6 +71,24 @@ public sealed record MatchRules
     /// </summary>
     public float PossessionLimitSeconds { get; init; } = 7f;
 
+    /// <summary>If true, hits charge a boost meter; a full meter powers up one shot.</summary>
+    public bool BoostEnabled { get; init; } = true;
+
+    /// <summary>Meter gained per hit (the meter goes from 0 to 1).</summary>
+    public float BoostPerHit { get; init; } = 0.12f;
+
+    /// <summary>Extra meter for strong shots, scaled by how close the shot is to the speed limit.</summary>
+    public float BoostShotBonus { get; init; } = 0.08f;
+
+    /// <summary>
+    /// How much faster than <see cref="PuckMaxSpeed"/> a boosted shot flies. The boosted puck
+    /// may exceed the normal speed limit until the opponent touches it or the boost wears off.
+    /// </summary>
+    public float BoostSpeedMultiplier { get; init; } = 1.4f;
+
+    /// <summary>Seconds a boosted puck keeps its extra speed if nobody touches it.</summary>
+    public float BoostSeconds { get; init; } = 2.5f;
+
     /// <summary>Seconds the puck waits before each point starts.</summary>
     public float ServeDelaySeconds { get; init; } = 0.8f;
 

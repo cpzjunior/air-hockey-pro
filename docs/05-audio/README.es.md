@@ -27,6 +27,8 @@ cómo se mueve el altavoz. `ToneGenerator` escribe esos números:
 | `WallHit` | Triangular, 330 → 280 Hz, 40 ms | Un golpe más grave y suave |
 | `Goal` | Cuadrada, 220 → 90 Hz, 300 ms | El disco cayendo en la ranura |
 | `Foul` | Cuadrada suave, 180 Hz, 350 ms | Un zumbador, no un castigo |
+| `BoostReady` | Triangular suave, 660 → 1320 Hz | "Tu boost está listo" |
+| `BoostShot` | Cuadrada, 220 → 880 Hz, 180 ms | Un zumbido que sube con el tiro |
 | `Serve`, `SetWon`, `MatchWon` | Tonos ascendentes | Inicio y celebración |
 
 El tono del golpe sube con la velocidad del disco, y cada golpe suena del lado del mazo que

@@ -24,7 +24,7 @@ public static class MalletControllerFactory
 
 /// <summary>
 /// The mallet chases the cursor, still limited by the mallet's max speed (no teleporting).
-/// Moving the mouse quickly through the puck is a strong shot.
+/// Moving the mouse quickly through the puck is a strong shot; a left click arms the boost.
 /// </summary>
 public sealed class MouseMalletController : IMalletController
 {
@@ -39,10 +39,13 @@ public sealed class MouseMalletController : IMalletController
 
     /// <inheritdoc />
     public MalletCommand GetCommand(IMatchView match, Side side, float deltaSeconds) =>
-        MalletCommand.MoveTo(TableLayout.ToTable(_input.MousePosition));
+        MalletCommand.MoveTo(TableLayout.ToTable(_input.MousePosition)) with { UseBoost = _input.LeftClicked };
 }
 
-/// <summary>WASD or arrow keys push the mallet in eight directions, with smooth acceleration.</summary>
+/// <summary>
+/// WASD or arrow keys push the mallet in eight directions, with smooth acceleration; Space
+/// arms the boost.
+/// </summary>
 public sealed class KeyboardMalletController : IMalletController
 {
     private readonly InputState _input;
@@ -79,11 +82,15 @@ public sealed class KeyboardMalletController : IMalletController
         }
 
         // Diagonals would otherwise be ~41% faster than straight moves.
-        return direction == NVector2.Zero ? MalletCommand.Idle : MalletCommand.Move(NVector2.Normalize(direction));
+        var command = direction == NVector2.Zero ? MalletCommand.Idle : MalletCommand.Move(NVector2.Normalize(direction));
+        return command with { UseBoost = _input.Pressed(Keys.Space) };
     }
 }
 
-/// <summary>The left stick moves the mallet proportionally to how far it is pushed; the D-pad at full speed.</summary>
+/// <summary>
+/// The left stick moves the mallet proportionally to how far it is pushed; the D-pad at full
+/// speed; A or X arms the boost.
+/// </summary>
 public sealed class GamePadMalletController : IMalletController
 {
     private const float DeadZone = 0.2f;
@@ -97,7 +104,11 @@ public sealed class GamePadMalletController : IMalletController
     }
 
     /// <inheritdoc />
-    public MalletCommand GetCommand(IMatchView match, Side side, float deltaSeconds)
+    public MalletCommand GetCommand(IMatchView match, Side side, float deltaSeconds) =>
+        Movement() with { UseBoost = _input.Pressed(Buttons.A) || _input.Pressed(Buttons.X) };
+
+    /// <summary>Mallet movement from the D-pad or the left stick.</summary>
+    private MalletCommand Movement()
     {
         var dpad = NVector2.Zero;
         if (_input.IsDown(Buttons.DPadUp))

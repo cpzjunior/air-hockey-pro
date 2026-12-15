@@ -110,7 +110,7 @@ dois tacos e um ou dois discos, então poucas classes bem nomeadas são mais cla
 |---|---|---|
 | Movimento | A raquete desliza em um eixo | O taco se move livre em 2D na sua metade |
 | Colisão | Teste de varredura contra a face reta da raquete | Círculo contra círculo, com sub-passos de física |
-| Força do chute | Onde a bola bate na raquete, mais o boost | A velocidade do taco passa para o disco |
+| Força do chute | Onde a bola bate na raquete, mais o boost | A velocidade do taco passa para o disco, mais um boost carregável |
 | CPU | Prevê onde a bola chega | Escolhe um plano: guardar o gol, bloquear ou atacar |
 | Enrolação | Impossível: a bola nunca para | A regra de posse de 7 segundos |
 | Progressão | Vencer uma etapa abre a próxima | Reputação, capítulos, campeões com nome |

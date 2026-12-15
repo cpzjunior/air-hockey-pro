@@ -6,7 +6,7 @@ Machine-oriented semantic index for retrieval agents.
 
 Air Hockey Pro is a single-player air hockey arcade game written in C# with MonoGame (DesktopGL, .NET 10). It is the second project of a didactic series of games, after Paddle Grand Master (https://github.com/cpzjunior/paddle-grand-master), so its code is fully documented and its documentation explains design decisions, not only usage.
 
-The game has a five-chapter career with a story (Playcenter, Underground, Pro Circuit, World Championship, Secret Tournament), a reputation system that opens stages, named champions and rival dialogue; a customizable quick match; table modifiers (small goals, heavy puck, slippery table, two pucks, vortex, chaos); options for language, audio, controls, display and color themes; and sound effects and menu music synthesized in code instead of audio files.
+The game has a five-chapter career with a story (Playcenter, Underground, Pro Circuit, World Championship, Secret Tournament), a reputation system that opens stages, named champions and rival dialogue; a charged boost; a customizable quick match; table modifiers (small goals, heavy puck, slippery table, two pucks, vortex, chaos); options for language, audio, controls, display and color themes; and sound effects and menu music synthesized in code instead of audio files.
 
 The game implements the concept "Air Hockey Pro: The Path to Glory" from the project-ideas repository: https://github.com/cpzjunior/project-ideas/tree/main/game-concepts/beginner/air-hockey-pro-the-path-to-glory
 
@@ -18,6 +18,8 @@ The game implements the concept "Air Hockey Pro: The Path to Glory" from the pro
 * Layer rule: `Core/` is pure C# (System.Numerics) and never references MonoGame. Other folders (Scenes, UI, Rendering, Input, Audio, Localization, Settings) may depend on Core.
 * Coordinates: Core uses table units with (0,0) at the top-left of the surface (default table 1160x560); `Rendering/TableLayout.cs` converts between table and the 1280x720 virtual screen.
 * Physics: `Match.Update` runs 4 sub-steps per 1/60 s step; mallets are infinitely heavy and transfer their velocity to the puck; exponential friction; wall restitution; goal openings of `MatchRules.GoalWidth`; 7-second possession rule.
+* Boost: mallet hits charge a per-side meter (`MatchRules.BoostPerHit` plus a bonus for strong shots); a full meter is armed with `MalletCommand.UseBoost` (Space, left click, A/X) and the next hit sends the puck at `PuckMaxSpeed * BoostSpeedMultiplier`; the boost ends when the opponent touches the puck, after `BoostSeconds` or at a goal. CPUs use it before strikes when `CpuProfile.UsesBoost` (not Rookie, not Playcenter rivals).
+* Rival lines: 4 per persona and moment (intro, win, lose), picked at random without immediate repeats (`CareerText.PickLine`).
 * Code, comments and XML documentation are written in English. Human documentation exists in en, es, it and pt-BR, following the `README.{locale}.md` naming pattern.
 * Game texts live in `src/AirHockeyPro/Content/Lang/{en,pt-BR,es,it,de}.json`; every language must have the same keys, every key built from enums must exist, and only Latin-1 characters are allowed (enforced by tests).
 * Debug builds enable F9 (win match) and F10 (lose match) for testing the career.
