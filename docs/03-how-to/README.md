@@ -1,0 +1,133 @@
+| 🇺🇸 [en](README.md) | 🇪🇸 [es](README.es.md) | 🇮🇹 [it](README.it.md) | 🇧🇷 [pt-BR](README.pt-BR.md) | 🤖 [ai](README.ai.md) |
+|---|---|---|---|---|
+
+# 3. How-to recipes
+
+Step-by-step guides for the most common changes, with the files each one touches.
+Code comments stay in English, like the rest of the project.
+
+## Add a screen (scene)
+
+1. Create `Scenes/MyScene.cs`, deriving from `Scene`.
+2. Build a `Menu` in the constructor and receive the scene to return to.
+3. Implement `Update` (calling `_menu.Update(Input, Services.Audio)`) and `Draw`.
+4. Open it from another scene: `Services.Scenes.Switch(new MyScene(Services, this));`
+
+```csharp
+/// <summary>Example screen with a single button.</summary>
+public sealed class MyScene : Scene
+{
+    private readonly Menu _menu;
+
+    /// <summary>Builds the menu.</summary>
+    public MyScene(GameServices services, IScene back)
+        : base(services)
+    {
+        _menu = new Menu { OnBack = () => Services.Scenes.Switch(back) }
+            .Add(new ButtonItem(() => Text.Get("options.back"), () => Services.Scenes.Switch(back)));
+    }
+
+    /// <inheritdoc />
+    public override void Update(float deltaSeconds) => _menu.Update(Input, Services.Audio);
+
+    /// <inheritdoc />
+    public override void Draw(Renderer renderer) => _menu.Draw(renderer);
+}
+```
+
+## Add a translated text
+
+1. Add the key to **every** file in `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
+2. Use it: `Text.Get("my.key")`, or `Text.Format("my.key", value)` for `{0}` placeholders.
+3. Run `dotnet test`. It fails if a language misses a key, if a key built from game data
+   is missing (for example `stage.{stage}` for a new stage) or if a text uses a character
+   the fonts cannot draw (only Latin-1 is included).
+4. Keep texts short: menu rows have a fixed width. Long texts (chapters, quotes, help
+   lines) are drawn with `Renderer.DrawWrapped`, which breaks them into lines.
+
+## Add a language
+
+1. Copy `Content/Lang/en.json` to `Content/Lang/{code}.json` and translate the values.
+2. Register it in `Localization/LanguageCatalog.cs` (`All` and, optionally, `FromCulture`).
+3. If the language needs characters beyond Latin-1, add a `CharacterRegion` to the
+   `.spritefont` files in `Content/Fonts/` and use a font that contains them.
+
+## Add an option
+
+1. Add the property to `Settings/GameSettings.cs` and clamp it in `Sanitize`.
+2. Add a method to `Scenes/GameServices.cs` that changes, applies and saves it.
+3. Add a row to `Scenes/OptionsScene.cs` (`ChoiceItem`, `SliderItem` or `ButtonItem`).
+4. Add the label to the translation files.
+
+## Add a table modifier
+
+1. Add a value to `TableModifier` in `Core/TableModifier.cs`.
+2. Turn it into numbers in `TableModifiers.Apply`. If no existing rule fits, add one to
+   `MatchRules` and use it in `Core/Match.cs`.
+3. Translate `modifier.{Name}` and `modifier.{Name}.help`. The quick match screen lists it
+   automatically.
+4. To use it in the career, put it in `UndergroundRules` or `AlienTables` in
+   `Core/Career/Stages.cs`.
+5. Add a case to `TableModifierTests.Every_modifier_produces_a_playable_match`.
+
+## Tune the difficulty of a stage
+
+Everything lives in `Core/Career/Stages.cs`:
+
+- `StageCatalog.Get` defines each stage's **rules**: sets, goal width, puck speed limit,
+  friction.
+- `Bands` defines the **rivals' skill** from weakest to strongest: reaction time, mallet
+  speed, aim error, bounce prediction, aggression and bank shots.
+
+Do not tune by feeling alone. Because `Match` is plain C#, a tiny console program can play
+hundreds of matches between a reference CPU (`CpuProfile.Rookie`, `Challenger`, `Master`)
+and a stage's rivals in seconds. The current values were chosen that way; the results are
+in [chapter 4](../04-career/README.md#balance-by-simulation).
+
+## Create a rival persona
+
+1. Add a value to `RivalPersona` in `Core/Career/Stages.cs`.
+2. Bend the profile in `StageCatalog.CreateStyle` (for example, more aggression and a
+   shorter guard distance).
+3. Translate `persona.{Name}`, `line.{Name}.intro.0`, `line.{Name}.intro.1`,
+   `line.{Name}.win` and `line.{Name}.lose`. The tests check that they exist.
+
+## Write a new chapter of the story
+
+The story is data. A stage's champion is declared in `Champions` (identifier, name,
+origin, persona); its lines are `boss.{id}.intro`, `.win` and `.lose`. The chapter page
+uses `chapter.{Stage}.title` and `.text`, and the trophy ceremony shows
+`epilogue.{Stage}`. A new stage needs these keys, an entry in `Bands`, its rules in
+`StageCatalog.Get` and its reputation multiplier in `Reputation.Multiplier`.
+
+## Add a sound effect
+
+1. Add a value to `SoundCue` in `Audio/AudioService.cs`.
+2. Synthesize it in the `AudioService` constructor with `ToneGenerator.Generate`.
+3. Play it where it makes sense, usually in a match event handler:
+   `Services.Audio.Play(SoundCue.MyCue);`
+
+## Change the music
+
+`Audio/Music/MenuTheme.cs` is the score: chords, melody, bass and drums as lists of
+notes. Change the notes, run the game and listen. `MusicTests` protect the comfort rules
+(nothing above G5, melody on the D minor pentatonic scale, a complete 16-bar loop).
+
+## Publish a release
+
+`scripts/publish.ps1` builds the packages players download. It runs on PowerShell 7
+(Windows, Linux or macOS):
+
+1. Change the version in **two** places: `<Version>` in `AirHockeyPro.csproj` and
+   `GameInfo.Version` (shown on the menu). The script stops if they disagree.
+2. Run `./scripts/publish.ps1` from the repository root. It runs the tests, publishes a
+   self-contained Release build per system (players do not need .NET) and zips each one into
+   `artifacts/release/<version>/`.
+3. Create the `v<version>` tag on GitHub and attach the zips to the release.
+
+Default systems are `win-x64` and `linux-x64`; choose others with
+`-Runtimes win-x64, linux-x64, osx-arm64`. Release builds do not include the debug keys
+(F9/F10). Zips made on Windows lose the Unix execute bit, so Linux players run
+`chmod +x AirHockeyPro` once.
+
+Previous: [2. The life of a frame and the physics](../02-physics/README.md) · Next: [4. Career design](../04-career/README.md)

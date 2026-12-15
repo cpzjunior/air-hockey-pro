@@ -1,0 +1,137 @@
+| 🇺🇸 [en](README.md) | 🇪🇸 [es](README.es.md) | 🇮🇹 [it](README.it.md) | 🇧🇷 [pt-BR](README.pt-BR.md) | 🤖 [ai](README.ai.md) |
+|---|---|---|---|---|
+
+# 3. Ricette
+
+Guide passo passo per le modifiche più comuni, con i file coinvolti in ciascuna.
+I commenti del codice restano in inglese, come il resto del progetto.
+
+## Aggiungere una schermata (scena)
+
+1. Crea `Scenes/MyScene.cs`, che eredita da `Scene`.
+2. Costruisci un `Menu` nel costruttore e ricevi la scena a cui tornare.
+3. Implementa `Update` (chiamando `_menu.Update(Input, Services.Audio)`) e `Draw`.
+4. Aprila da un'altra scena: `Services.Scenes.Switch(new MyScene(Services, this));`
+
+```csharp
+/// <summary>Example screen with a single button.</summary>
+public sealed class MyScene : Scene
+{
+    private readonly Menu _menu;
+
+    /// <summary>Builds the menu.</summary>
+    public MyScene(GameServices services, IScene back)
+        : base(services)
+    {
+        _menu = new Menu { OnBack = () => Services.Scenes.Switch(back) }
+            .Add(new ButtonItem(() => Text.Get("options.back"), () => Services.Scenes.Switch(back)));
+    }
+
+    /// <inheritdoc />
+    public override void Update(float deltaSeconds) => _menu.Update(Input, Services.Audio);
+
+    /// <inheritdoc />
+    public override void Draw(Renderer renderer) => _menu.Draw(renderer);
+}
+```
+
+## Aggiungere un testo tradotto
+
+1. Aggiungi la chiave a **tutti** i file di `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
+2. Usala: `Text.Get("my.key")`, oppure `Text.Format("my.key", valore)` per i segnaposto `{0}`.
+3. Esegui `dotnet test`. Fallisce se a una lingua manca una chiave, se manca una chiave
+   costruita dai dati del gioco (per esempio `stage.{stage}` per una fase nuova) o se un
+   testo usa un carattere che i font non sanno disegnare (è incluso solo il Latin-1).
+4. Tieni i testi brevi: le righe dei menu hanno una larghezza fissa. I testi lunghi
+   (capitoli, battute, aiuti) vengono disegnati con `Renderer.DrawWrapped`, che li spezza
+   in righe.
+
+## Aggiungere una lingua
+
+1. Copia `Content/Lang/en.json` in `Content/Lang/{codice}.json` e traduci i valori.
+2. Registrala in `Localization/LanguageCatalog.cs` (`All` e, se vuoi, `FromCulture`).
+3. Se la lingua ha bisogno di caratteri oltre il Latin-1, aggiungi un `CharacterRegion` ai
+   file `.spritefont` di `Content/Fonts/` e usa un font che li contenga.
+
+## Aggiungere un'opzione
+
+1. Aggiungi la proprietà a `Settings/GameSettings.cs` e limitala in `Sanitize`.
+2. Aggiungi un metodo a `Scenes/GameServices.cs` che la cambia, la applica e la salva.
+3. Aggiungi una riga a `Scenes/OptionsScene.cs` (`ChoiceItem`, `SliderItem` o `ButtonItem`).
+4. Aggiungi l'etichetta ai file di traduzione.
+
+## Aggiungere un modificatore di tavolo
+
+1. Aggiungi un valore a `TableModifier` in `Core/TableModifier.cs`.
+2. Trasformalo in numeri in `TableModifiers.Apply`. Se nessuna regola esistente va bene,
+   aggiungine una a `MatchRules` e usala in `Core/Match.cs`.
+3. Traduci `modifier.{Nome}` e `modifier.{Nome}.help`. La schermata della partita veloce lo
+   elenca automaticamente.
+4. Per usarlo nella carriera, mettilo in `UndergroundRules` o `AlienTables`, in
+   `Core/Career/Stages.cs`.
+5. Aggiungi un caso a `TableModifierTests.Every_modifier_produces_a_playable_match`.
+
+## Regolare la difficoltà di una fase
+
+Tutto si trova in `Core/Career/Stages.cs`:
+
+- `StageCatalog.Get` definisce le **regole** di ogni fase: set, larghezza della porta,
+  limite di velocità del disco, attrito.
+- `Bands` definisce l'**abilità dei rivali**, dal più debole al più forte: tempo di
+  reazione, velocità della racchetta, errore di mira, previsione dei rimbalzi, aggressività
+  e tiri di sponda.
+
+Non regolare solo a sensazione. Poiché `Match` è C# puro, un piccolo programma da console
+gioca centinaia di partite tra una CPU di riferimento (`CpuProfile.Rookie`, `Challenger`,
+`Master`) e i rivali di una fase in pochi secondi. I valori attuali sono stati scelti così;
+i risultati sono nel [capitolo 4](../04-career/README.it.md#bilanciamento-per-simulazione).
+
+## Creare una persona di rivale
+
+1. Aggiungi un valore a `RivalPersona` in `Core/Career/Stages.cs`.
+2. Modifica il profilo in `StageCatalog.CreateStyle` (per esempio, più aggressività e una
+   distanza di guardia minore).
+3. Traduci `persona.{Nome}`, `line.{Nome}.intro.0`, `line.{Nome}.intro.1`,
+   `line.{Nome}.win` e `line.{Nome}.lose`. I test controllano che esistano.
+
+## Scrivere un nuovo capitolo della storia
+
+La storia è fatta di dati. Il campione di una fase è dichiarato in `Champions`
+(identificatore, nome, origine, persona); le sue battute sono `boss.{id}.intro`, `.win` e
+`.lose`. La pagina del capitolo usa `chapter.{Fase}.title` e `.text`, e la cerimonia del
+trofeo mostra `epilogue.{Fase}`. Una fase nuova ha bisogno di queste chiavi, di una voce in
+`Bands`, delle sue regole in `StageCatalog.Get` e del moltiplicatore di reputazione in
+`Reputation.Multiplier`.
+
+## Aggiungere un effetto sonoro
+
+1. Aggiungi un valore a `SoundCue` in `Audio/AudioService.cs`.
+2. Sintetizzalo nel costruttore di `AudioService` con `ToneGenerator.Generate`.
+3. Riproducilo dove ha senso, di solito in un gestore di eventi della partita:
+   `Services.Audio.Play(SoundCue.MyCue);`
+
+## Cambiare la musica
+
+`Audio/Music/MenuTheme.cs` è lo spartito: accordi, melodia, basso e batteria come liste di
+note. Cambia le note, avvia il gioco e ascolta. I `MusicTests` proteggono le regole di
+comfort (niente sopra G5, melodia sulla scala pentatonica di re minore, un loop completo di
+16 battute).
+
+## Pubblicare una release
+
+`scripts/publish.ps1` crea i pacchetti che i giocatori scaricano. Funziona con PowerShell 7
+(Windows, Linux o macOS):
+
+1. Cambia la versione in **due** punti: `<Version>` in `AirHockeyPro.csproj` e
+   `GameInfo.Version` (mostrata nel menu). Lo script si ferma se non coincidono.
+2. Esegui `./scripts/publish.ps1` dalla radice del repository. Esegue i test, pubblica una
+   build Release autonoma per ogni sistema (il giocatore non ha bisogno di .NET) e comprime
+   ciascuna in `artifacts/release/<versione>/`.
+3. Crea il tag `v<versione>` su GitHub e allega gli zip alla release.
+
+I sistemi predefiniti sono `win-x64` e `linux-x64`; scegline altri con
+`-Runtimes win-x64, linux-x64, osx-arm64`. Le build Release non includono i tasti di debug
+(F9/F10). Gli zip creati su Windows perdono il permesso di esecuzione Unix, quindi su Linux
+si esegue `chmod +x AirHockeyPro` una volta.
+
+Precedente: [2. La vita di un frame e la fisica](../02-physics/README.it.md) · Successivo: [4. Design della carriera](../04-career/README.it.md)

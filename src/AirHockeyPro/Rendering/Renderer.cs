@@ -1,0 +1,330 @@
+using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+
+namespace AirHockeyPro.Rendering;
+
+/// <summary>Horizontal alignment of text relative to the given position.</summary>
+public enum TextAlign
+{
+    /// <summary>The position is the left edge of the text.</summary>
+    Left,
+
+    /// <summary>The position is the center of the text.</summary>
+    Center,
+
+    /// <summary>The position is the right edge of the text.</summary>
+    Right,
+}
+
+/// <summary>
+/// Draws primitives and text on a fixed 1280x720 virtual screen, then scales it to the
+/// window with letterboxing (black bars). Scenes never deal with the real window size.
+/// </summary>
+/// <remarks>
+/// Each frame: <see cref="BeginFrame"/> → scenes draw → <see cref="EndFrame"/>.
+/// Internally everything is drawn into a <see cref="RenderTarget2D"/> (an off-screen image)
+/// that is finally stretched onto the window.
+/// </remarks>
+public sealed class Renderer : IDisposable
+{
+    private const int CircleTextureSize = 64;
+
+    private readonly GraphicsDevice _device;
+    private readonly SpriteBatch _batch;
+    private readonly RenderTarget2D _target;
+    private readonly Texture2D _pixel;
+    private readonly Texture2D _circle;
+    private Rectangle _destination;
+
+    /// <summary>Creates the renderer and loads the fonts.</summary>
+    /// <param name="device">MonoGame graphics device.</param>
+    /// <param name="content">Content manager used to load the compiled fonts.</param>
+    /// <param name="virtualWidth">Width of the virtual screen.</param>
+    /// <param name="virtualHeight">Height of the virtual screen.</param>
+    /// <param name="theme">Initial colors.</param>
+    public Renderer(GraphicsDevice device, ContentManager content, int virtualWidth, int virtualHeight, Theme theme)
+    {
+        _device = device;
+        Width = virtualWidth;
+        Height = virtualHeight;
+        Theme = theme;
+
+        _batch = new SpriteBatch(device);
+        _target = new RenderTarget2D(device, virtualWidth, virtualHeight);
+
+        // A 1x1 white texture can be stretched and tinted into any rectangle.
+        _pixel = new Texture2D(device, 1, 1);
+        _pixel.SetData(new[] { Color.White });
+        _circle = CreateCircleTexture(device, CircleTextureSize);
+
+        TitleFont = content.Load<SpriteFont>("Fonts/Title");
+        UiFont = content.Load<SpriteFont>("Fonts/Ui");
+        ScoreFont = content.Load<SpriteFont>("Fonts/Score");
+
+        UpdateDestination();
+    }
+
+    /// <summary>Virtual screen width.</summary>
+    public int Width { get; }
+
+    /// <summary>Virtual screen height.</summary>
+    public int Height { get; }
+
+    /// <summary>Center of the virtual screen.</summary>
+    public Vector2 Center => new(Width / 2f, Height / 2f);
+
+    /// <summary>Current colors; changed by the Options screen.</summary>
+    public Theme Theme { get; set; }
+
+    /// <summary>Big bold font for titles.</summary>
+    public SpriteFont TitleFont { get; }
+
+    /// <summary>Regular font for menus and labels.</summary>
+    public SpriteFont UiFont { get; }
+
+    /// <summary>Huge font for the score digits.</summary>
+    public SpriteFont ScoreFont { get; }
+
+    /// <summary>Starts drawing a frame on the virtual screen.</summary>
+    public void BeginFrame()
+    {
+        _device.SetRenderTarget(_target);
+        _device.Clear(Theme.Background);
+        _batch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+    }
+
+    /// <summary>Finishes the frame and copies the virtual screen to the window.</summary>
+    public void EndFrame()
+    {
+        _batch.End();
+
+        _device.SetRenderTarget(null);
+        _device.Clear(Color.Black);
+        UpdateDestination();
+
+        _batch.Begin(SpriteSortMode.Deferred, BlendState.Opaque, SamplerState.LinearClamp);
+        _batch.Draw(_target, _destination, Color.White);
+        _batch.End();
+    }
+
+    /// <summary>Converts a window position (e.g. the mouse) to virtual-screen coordinates.</summary>
+    /// <param name="screen">Position in window pixels.</param>
+    public Vector2 ScreenToVirtual(Point screen)
+    {
+        if (_destination.Width == 0 || _destination.Height == 0)
+        {
+            return Vector2.Zero;
+        }
+
+        return new Vector2(
+            (screen.X - _destination.X) * Width / (float)_destination.Width,
+            (screen.Y - _destination.Y) * Height / (float)_destination.Height);
+    }
+
+    /// <summary>Fills a rectangle given by position and size.</summary>
+    /// <param name="x">Left edge.</param>
+    /// <param name="y">Top edge.</param>
+    /// <param name="width">Width.</param>
+    /// <param name="height">Height.</param>
+    /// <param name="color">Fill color.</param>
+    public void FillRect(float x, float y, float width, float height, Color color) =>
+        _batch.Draw(_pixel, new Vector2(x, y), null, color, 0f, Vector2.Zero, new Vector2(width, height), SpriteEffects.None, 0f);
+
+    /// <summary>Fills a rectangle.</summary>
+    /// <param name="rectangle">Area to fill.</param>
+    /// <param name="color">Fill color.</param>
+    public void FillRect(Rectangle rectangle, Color color) =>
+        _batch.Draw(_pixel, rectangle, color);
+
+    /// <summary>Draws the outline of a rectangle.</summary>
+    /// <param name="rectangle">Area to outline.</param>
+    /// <param name="color">Line color.</param>
+    /// <param name="thickness">Line thickness.</param>
+    public void DrawRectOutline(Rectangle rectangle, Color color, int thickness = 2)
+    {
+        FillRect(rectangle.X, rectangle.Y, rectangle.Width, thickness, color);
+        FillRect(rectangle.X, rectangle.Bottom - thickness, rectangle.Width, thickness, color);
+        FillRect(rectangle.X, rectangle.Y, thickness, rectangle.Height, color);
+        FillRect(rectangle.Right - thickness, rectangle.Y, thickness, rectangle.Height, color);
+    }
+
+    /// <summary>Fills a circle.</summary>
+    /// <param name="center">Center of the circle.</param>
+    /// <param name="radius">Radius.</param>
+    /// <param name="color">Fill color.</param>
+    public void FillCircle(Vector2 center, float radius, Color color)
+    {
+        var scale = radius * 2f / CircleTextureSize;
+        var origin = new Vector2(CircleTextureSize / 2f);
+        _batch.Draw(_circle, center, null, color, 0f, origin, scale, SpriteEffects.None, 0f);
+    }
+
+    /// <summary>
+    /// Fills half of a circle: the right half (facing +X) or the left half. Used for the
+    /// goal creases, which are half circles in front of each goal.
+    /// </summary>
+    /// <param name="center">Center of the full circle.</param>
+    /// <param name="radius">Radius.</param>
+    /// <param name="color">Fill color.</param>
+    /// <param name="rightHalf">True for the half on the right of the center, false for the left one.</param>
+    public void FillHalfCircle(Vector2 center, float radius, Color color, bool rightHalf)
+    {
+        const int half = CircleTextureSize / 2;
+        var scale = radius * 2f / CircleTextureSize;
+        var source = new Rectangle(rightHalf ? half : 0, 0, half, CircleTextureSize);
+        var origin = new Vector2(rightHalf ? 0f : half, half);
+        _batch.Draw(_circle, center, source, color, 0f, origin, scale, SpriteEffects.None, 0f);
+    }
+
+    /// <summary>
+    /// Draws text split into lines no wider than <paramref name="maxWidth"/>, centered on
+    /// <paramref name="centerX"/>. Translations have different lengths, so long texts
+    /// (chapters, rival quotes) must wrap instead of overflowing.
+    /// </summary>
+    /// <param name="font">Font to use.</param>
+    /// <param name="text">Text to draw; words are separated by spaces.</param>
+    /// <param name="centerX">Horizontal center of every line.</param>
+    /// <param name="top">Top of the first line.</param>
+    /// <param name="maxWidth">Widest a line may be.</param>
+    /// <param name="color">Text color.</param>
+    /// <param name="scale">Size multiplier.</param>
+    /// <returns>Total height of the drawn block.</returns>
+    public float DrawWrapped(SpriteFont font, string text, float centerX, float top, float maxWidth, Color color, float scale = 1f)
+    {
+        var lineHeight = font.LineSpacing * scale;
+        var y = top;
+        foreach (var line in WrapLines(font, text, maxWidth, scale))
+        {
+            DrawText(font, line, new Vector2(centerX, y), color, TextAlign.Center, scale);
+            y += lineHeight;
+        }
+
+        return y - top;
+    }
+
+    /// <summary>Splits a text into lines that fit a width, breaking only between words.</summary>
+    /// <param name="font">Font to measure with.</param>
+    /// <param name="text">Text to split.</param>
+    /// <param name="maxWidth">Widest a line may be.</param>
+    /// <param name="scale">Size multiplier.</param>
+    public static List<string> WrapLines(SpriteFont font, string text, float maxWidth, float scale = 1f)
+    {
+        var lines = new List<string>();
+        var current = string.Empty;
+        foreach (var word in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var candidate = current.Length == 0 ? word : current + " " + word;
+            if (current.Length > 0 && font.MeasureString(candidate).X * scale > maxWidth)
+            {
+                lines.Add(current);
+                current = word;
+            }
+            else
+            {
+                current = candidate;
+            }
+        }
+
+        if (current.Length > 0)
+        {
+            lines.Add(current);
+        }
+
+        return lines;
+    }
+
+    /// <summary>Draws text with its top edge at <paramref name="position"/>.Y.</summary>
+    /// <param name="font">Font to use.</param>
+    /// <param name="text">Text to draw.</param>
+    /// <param name="position">Anchor point (see <paramref name="align"/>).</param>
+    /// <param name="color">Text color.</param>
+    /// <param name="align">Which part of the text sits at the anchor.</param>
+    /// <param name="scale">Size multiplier.</param>
+    public void DrawText(SpriteFont font, string text, Vector2 position, Color color, TextAlign align = TextAlign.Left, float scale = 1f)
+    {
+        var width = font.MeasureString(text).X * scale;
+        var x = align switch
+        {
+            TextAlign.Center => position.X - width / 2f,
+            TextAlign.Right => position.X - width,
+            _ => position.X,
+        };
+
+        // Whole pixels keep text crisp.
+        var drawPosition = new Vector2(MathF.Round(x), MathF.Round(position.Y));
+        _batch.DrawString(font, text, drawPosition, color, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+    }
+
+    /// <summary>Draws text centered both horizontally and vertically on a point.</summary>
+    /// <param name="font">Font to use.</param>
+    /// <param name="text">Text to draw.</param>
+    /// <param name="center">Center of the text.</param>
+    /// <param name="color">Text color.</param>
+    /// <param name="scale">Size multiplier.</param>
+    public void DrawTextCentered(SpriteFont font, string text, Vector2 center, Color color, float scale = 1f)
+    {
+        var top = center.Y - font.LineSpacing * scale / 2f;
+        DrawText(font, text, new Vector2(center.X, top), color, TextAlign.Center, scale);
+    }
+
+    /// <summary>Width of a text, in virtual pixels.</summary>
+    /// <param name="font">Font to use.</param>
+    /// <param name="text">Text to measure.</param>
+    /// <param name="scale">Size multiplier.</param>
+    public float MeasureWidth(SpriteFont font, string text, float scale = 1f) => font.MeasureString(text).X * scale;
+
+    /// <summary>Releases the GPU resources.</summary>
+    public void Dispose()
+    {
+        _circle.Dispose();
+        _pixel.Dispose();
+        _target.Dispose();
+        _batch.Dispose();
+    }
+
+    /// <summary>Computes the largest area with the virtual aspect ratio that fits the window.</summary>
+    private void UpdateDestination()
+    {
+        var parameters = _device.PresentationParameters;
+        var backWidth = parameters.BackBufferWidth;
+        var backHeight = parameters.BackBufferHeight;
+
+        var scale = MathF.Min(backWidth / (float)Width, backHeight / (float)Height);
+        if (scale <= 0f)
+        {
+            scale = 1f;
+        }
+
+        var width = (int)(Width * scale);
+        var height = (int)(Height * scale);
+        _destination = new Rectangle((backWidth - width) / 2, (backHeight - height) / 2, width, height);
+    }
+
+    /// <summary>Generates a white disc texture with a soft (antialiased) edge.</summary>
+    private static Texture2D CreateCircleTexture(GraphicsDevice device, int size)
+    {
+        var data = new Color[size * size];
+        var radius = size / 2f;
+
+        for (var y = 0; y < size; y++)
+        {
+            for (var x = 0; x < size; x++)
+            {
+                var dx = x + 0.5f - radius;
+                var dy = y + 0.5f - radius;
+                var distance = MathF.Sqrt(dx * dx + dy * dy);
+
+                // Soft 1-pixel edge; premultiplied alpha, which is what SpriteBatch expects.
+                var alpha = Math.Clamp(radius - distance, 0f, 1f);
+                data[y * size + x] = Color.White * alpha;
+            }
+        }
+
+        var texture = new Texture2D(device, size, size);
+        texture.SetData(data);
+        return texture;
+    }
+}

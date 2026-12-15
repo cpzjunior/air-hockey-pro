@@ -1,0 +1,109 @@
+| 🇺🇸 [en](README.md) | 🇪🇸 [es](README.es.md) | 🇮🇹 [it](README.it.md) | 🇧🇷 [pt-BR](README.pt-BR.md) | 🤖 [ai](README.ai.md) |
+|---|---|---|---|---|
+
+# 4. Diseño de la carrera
+
+La carrera convierte un juego deportivo en una historia: un aficionado de los recreativos
+del centro comercial sube al circuito profesional, al escenario mundial y, por último, a un
+torneo secreto contra alienígenas. Este capítulo explica las decisiones de diseño y dónde
+vive cada una en el código.
+
+## Cinco capítulos, cinco tipos de mesa
+
+| Etapa | Reglas | Rivales | Arena |
+|---|---|---|---|
+| Playcenter | Un set, porterías anchas (220), disco más lento (1100) | Lentos, imprecisos, nunca predicen rebotes | Bombillas de recreativo parpadeando |
+| Underground | Al mejor de 3, disco hasta 1350 | Reglas de la casa: porterías pequeñas y discos pesados | Sencilla |
+| Circuito Profesional | Reglas oficiales | Predicen rebotes, atacan discos sueltos | Sencilla |
+| Campeonato Mundial | Mesas pulidas (fricción 0,2), disco hasta 1700, porterías de 180 | Campeones extranjeros, tiros de rebote | Sencilla |
+| Torneo Secreto | Como el Mundial, más la física de cada alienígena | Mesa resbaladiza, vórtice, dos discos, caos | Estrellas |
+
+Una etapa tiene que sentirse como un **nivel nuevo**, no solo como rivales más fuertes. Por
+eso también cambian las reglas (`StageCatalog.Get`), y los rivales del underground y los
+alienígenas traen sus propios **modificadores de mesa** (`UndergroundRules`,
+`AlienTables`). En el torneo secreto el jugador se enfrenta a un alienígena más débil en
+cuartos y a uno más fuerte en la final, así cada ronda trae una física distinta y termina
+con el caos del campeón.
+
+## Reputación en lugar de un desbloqueo en fila
+
+En Paddle Grand Master, ganar una etapa abría la siguiente. Aquí el progreso se mide con la
+**reputación**, que solo crece:
+
+| Resultado | Reputación (× multiplicador de la etapa) |
+|---|---|
+| Partida ganada | 10 en cuartos, 15 en semifinal, 20 en la final |
+| Set ganado sin encajar gol | +5 cada uno |
+| Título de la etapa | +25 |
+| Partida perdida | +2 ("garra") |
+
+Multiplicadores: Playcenter ×1, Underground ×2, Circuito Profesional ×3, Mundial ×5,
+Secreto ×8. Las etapas se abren con 0, 60, 180 y 400 de reputación; el torneo secreto
+además necesita una **invitación**: el título mundial. Quien se atasque en una etapa puede
+seguir progresando con las anteriores, y las victorias contundentes tienen premio. Ganar el
+Playcenter una vez (10 + 15 + 20 + 25 = 70) basta para el Underground.
+
+La reputación también da **rangos** (`CareerRank`): Desconocido, Héroe del Arcade (50),
+Leyenda Callejera (150), Profesional (350), Clase Mundial (700) y Leyenda (1200). La
+pantalla de resultado explica cada punto ganado (`ReputationGain`) y anuncia los ascensos.
+
+Las reglas están en `Core/Career/Reputation.cs`; `CareerProgress.RecordMatch` actualiza el
+cuadro, la reputación, los títulos y la etapa guardada en una sola llamada.
+
+## La historia son datos
+
+- **Capítulos.** La primera vez que se abre una etapa, `ChapterScene` cuenta su capítulo
+  con efecto de máquina de escribir (`chapter.{Etapa}.title` y `.text`).
+  `CareerProgress.SeenChapters` recuerda cuáles ya se mostraron.
+- **Presentación.** Antes de cada partida, `VersusScene` muestra a los dos jugadores, el
+  estilo del rival, la regla de la mesa y lo que el rival tiene que decir.
+- **Personas.** Cada rival tiene una `RivalPersona`: Wall (defensivo), Striker (agresivo),
+  Trickster (tiros de rebote) o Speedster (rápido pero descuidado). Ajusta el perfil de la
+  CPU y elige las frases: dos de presentación, una para cuando gana y otra para cuando
+  pierde.
+- **Campeones.** Cada etapa termina con un campeón con nombre (Token Kid, Madame Noir,
+  Victor Steele, Ingrid Frost, Xalthor) con frases propias (`boss.{id}.*`), siempre el
+  rival más fuerte del cuadro.
+- **Epílogos.** La ceremonia del trofeo muestra `epilogue.{Etapa}`, que lleva al siguiente
+  capítulo.
+
+Cada texto es una clave de traducción, así que la historia existe en los cinco idiomas, y
+las pruebas comprueban que exista toda clave construida a partir de los datos del juego. La
+frase de presentación de un rival se elige por su nombre (la suma de sus caracteres), así
+el mismo rival siempre dice lo mismo, incluso después de reiniciar. `string.GetHashCode` no
+serviría: cambia en cada ejecución.
+
+## El cuadro y la partida guardada
+
+Los cuadros de 8 son de eliminación directa; el jugador es el primer cabeza de serie y solo
+se cruza con el rival más fuerte en la final. Las partidas entre dos CPU se deciden por su
+`Rating`, sin jugarse. Todo lo aleatorio sale de una **semilla**, así la partida guardada
+solo almacena "etapa, semilla, partidas ganadas" y `Bracket.Restore` reconstruye
+exactamente el mismo cuadro.
+
+## Equilibrio por simulación
+
+Cada etapa se ajustó dejando que las CPU de referencia jugaran contra sus rivales (18
+partidas cada una: el más débil, uno intermedio y el campeón, seis semillas). Victorias de
+la CPU de referencia:
+
+| Etapa | Rookie | Challenger | Master |
+|---|---|---|---|
+| Playcenter | 15/18 | 18/18 | 18/18 |
+| Underground | 3/18 | 14/18 | 18/18 |
+| Circuito Profesional | 2/18 | 10/18 | 18/18 |
+| Campeonato Mundial | 0/18 | 3/18 | 17/18 |
+| Torneo Secreto | 0/18 | 2/18 | 13/18 |
+
+El Playcenter lo gana incluso el jugador de referencia más torpe, y el torneo secreto
+todavía le quita puntos al maestro.
+
+## Modo debug
+
+En las compilaciones Debug (`dotnet run`), **F9** gana y **F10** pierde la partida actual a
+través de los eventos normales, así el cuadro, la reputación y el trofeo reaccionan
+exactamente como en una partida real. Las compilaciones Release nunca incluyen estas teclas
+(`GameInfo.IsDebugBuild`). **Reiniciar carrera**, en la pantalla de la carrera, borra
+reputación, títulos y capítulos, y conserva el perfil.
+
+Anterior: [3. Recetas](../03-how-to/README.es.md) · Siguiente: [5. Audio](../05-audio/README.es.md)

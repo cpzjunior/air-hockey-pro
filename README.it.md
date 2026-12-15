@@ -1,0 +1,97 @@
+| 🇺🇸 [en](README.md) | 🇪🇸 [es](README.es.md) | 🇮🇹 [it](README.it.md) | 🇧🇷 [pt-BR](README.pt-BR.md) | 🤖 [ai](README.ai.md) |
+|---|---|---|---|---|
+
+# Air Hockey Pro
+
+Un gioco arcade di air hockey realizzato con MonoGame (C#/.NET). Parti dalla sala giochi
+del centro commerciale e arriva al circuito professionistico, al palco mondiale e a un
+torneo segreto contro gli alieni, oppure prepara una partita veloce esattamente come vuoi.
+
+È il **secondo progetto di una serie didattica** di giochi, dopo
+[Paddle Grand Master](https://github.com/cpzjunior/paddle-grand-master): il codice è
+interamente documentato e la [documentazione](#impara-dal-codice) spiega come e perché è
+costruito così.
+
+## Caratteristiche
+
+- **Vera fisica da air hockey:** la racchetta si muove liberamente nella tua metà e la sua
+  velocità passa al disco, quindi attraversare il disco con la racchetta in movimento è un
+  tiro forte. Attrito, rimbalzi sulle sponde, porte come aperture nella parete e la regola
+  dei 7 secondi.
+- **Carriera con una storia:** cinque capitoli (Playcenter, Underground, Circuito Pro,
+  Campionato Mondiale, Torneo Segreto), ognuno con i suoi tavoli, le sue regole e un
+  campione con un nome. Guadagna **reputazione** e gradi per aprire nuove fasi; i rivali
+  hanno stili e cose da dire.
+- **Tavoli speciali:** porte piccole, disco pesante, tavolo scivoloso, due dischi, un
+  vortice al centro e il caos cosmico del boss finale.
+- **Partita veloce:** gol per set, numero di set, scarto di 2, dimensione della porta e
+  della racchetta, velocità del disco, difficoltà della CPU, regola del possesso e tavolo
+  speciale.
+- **Opzioni:** 5 lingue (English, Português, Español, Italiano, Deutsch); volume generale,
+  della musica e degli effetti; mouse, tastiera o gamepad; schermo intero; 4 temi di
+  colore; colore della racchetta; e un interruttore per gli effetti di movimento.
+- **Nessun file audio:** effetti e musica del menu sono sintetizzati nel codice.
+
+## Requisiti
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- Windows, Linux o macOS (MonoGame DesktopGL)
+
+## Esecuzione
+
+```bash
+dotnet run --project src/AirHockeyPro
+dotnet test
+```
+
+La prima compilazione ripristina gli strumenti di contenuto di MonoGame
+(`.config/dotnet-tools.json`) e genera i font.
+
+## Come si gioca
+
+| | Mouse | Tastiera | Gamepad |
+|---|---|---|---|
+| Muovere la racchetta | Muovi il mouse | WASD o frecce | Levetta sinistra o croce direzionale |
+| Menu | Passaggio del mouse, clic, rotella | Frecce, Invio, Esc | Croce, A, B |
+| Pausa | — | Esc o P | Start |
+| Schermo intero | — | F11 o Alt+Invio | — |
+
+Il mouse è il controllo predefinito e il più naturale; cambialo in **Opzioni**. Colpisci il
+disco con la racchetta in movimento per tirare forte e usa le sponde laterali per i tiri di
+sponda. Il disco può restare al massimo 7 secondi in una metà; poi passa all'altra.
+
+Nelle build Debug, **F9** vince e **F10** perde la partita in corso, comodo per esplorare
+gli ultimi capitoli ([dettagli](docs/04-career/README.it.md#modalità-debug)). Per
+ricominciare, usa **Azzera carriera** nella schermata della carriera.
+
+## Impara dal codice
+
+| Capitolo | Cosa imparerai |
+|---|---|
+| [1. Architettura](docs/01-architecture/README.it.md) | Livelli, la regola "il Core non conosce MonoGame", pattern, cosa è cambiato dal primo gioco |
+| [2. La vita di un frame e la fisica](docs/02-physics/README.it.md) | Game loop, comandi, sotto-passi, attrito, collisioni tra cerchi, velocità della racchetta nel disco |
+| [3. Ricette](docs/03-how-to/README.it.md) | Aggiungere una schermata, un testo, una lingua, un'opzione, un tavolo, una persona, un capitolo, un suono |
+| [4. Design della carriera](docs/04-career/README.it.md) | Fasi, reputazione, storia come dati, campioni, tabellone, bilanciamento per simulazione |
+| [5. Audio](docs/05-audio/README.it.md) | Come si sintetizzano suoni e musica senza file |
+
+Regole garantite dalla compilazione: i warning sono errori, niente implicit usings,
+nullable reference types e **documentazione XML obbligatoria** per ogni membro pubblico.
+
+## Release
+
+`scripts/publish.ps1` esegue i test e genera uno zip autonomo per sistema in
+`artifacts/release/<versione>/` ([dettagli](docs/03-how-to/README.it.md#pubblicare-una-release)).
+
+## Contributi e licenza
+
+I contributi sono benvenuti: vedi il [CONTRIBUTING](CONTRIBUTING.it.md). Il codice è sotto
+la [licenza MIT](LICENSE).
+
+## Crediti
+
+Concept originale: [Air Hockey Pro: The Path to Glory](https://github.com/cpzjunior/project-ideas/tree/main/game-concepts/beginner/air-hockey-pro-the-path-to-glory), dal
+repository [project-ideas](https://github.com/cpzjunior/project-ideas).
+
+Font: [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) e Anonymous Pro
+(Mark Simonson), entrambi sotto la SIL Open Font License (vedi `src/AirHockeyPro/Content/Fonts`).
+Musica ed effetti sonori: originali, generati dal codice del gioco.
