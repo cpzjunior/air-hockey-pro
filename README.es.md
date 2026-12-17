@@ -7,8 +7,8 @@ Un juego de air hockey estilo arcade hecho con MonoGame (C#/.NET). Sube desde lo
 recreativos del centro comercial hasta el circuito profesional, el escenario mundial y un
 torneo secreto contra alienígenas, o arma una partida rápida exactamente a tu gusto.
 
-Es el **segundo proyecto de una serie didáctica** de juegos, después de
-[Paddle Grand Master](https://github.com/cpzjunior/paddle-grand-master): el código está
+Es un **juego didáctico**, hecho con la skill
+[create-didactic-monogame](https://github.com/cpzjunior/skills/tree/main/game-development/create-didactic-monogame): el código está
 totalmente documentado y la [documentación](#aprende-del-código) explica cómo y por qué está
 construido así.
 

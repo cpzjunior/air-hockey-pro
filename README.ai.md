@@ -4,7 +4,7 @@ Machine-oriented semantic index for retrieval agents.
 
 ## About the Project
 
-Air Hockey Pro is a single-player air hockey arcade game written in C# with MonoGame (DesktopGL, .NET 10). It is the second project of a didactic series of games, after Paddle Grand Master (https://github.com/cpzjunior/paddle-grand-master), so its code is fully documented and its documentation explains design decisions, not only usage.
+Air Hockey Pro is a single-player air hockey arcade game written in C# with MonoGame (DesktopGL, .NET 10). It is a didactic game built with the skill create-didactic-monogame (https://github.com/cpzjunior/skills/tree/main/game-development/create-didactic-monogame), so its code is fully documented and its documentation explains design decisions, not only usage.
 
 The game has a five-chapter career with a story (Playcenter, Underground, Pro Circuit, World Championship, Secret Tournament), a reputation system that opens stages, named champions and rival dialogue; a charged boost; a customizable quick match; table modifiers (small goals, heavy puck, slippery table, two pucks, vortex, chaos); options for language, audio, controls, display and color themes; and sound effects and menu music synthesized in code instead of audio files.
 
