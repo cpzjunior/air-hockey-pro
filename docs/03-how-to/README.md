@@ -114,6 +114,34 @@ uses `chapter.{Stage}.title` and `.text`, and the trophy ceremony shows
 notes. Change the notes, run the game and listen. `MusicTests` protect the comfort rules
 (nothing above G5, melody on the D minor pentatonic scale, a complete 16-bar loop).
 
+## Capture screenshots and video
+
+Both work in Debug and Release builds. Screenshots go to `Pictures/Air Hockey Pro/` and
+videos to `Videos/Air Hockey Pro/`.
+
+- **F2** saves a PNG of the 1280x720 virtual screen, without the letterbox bars, whatever
+  the window size.
+- **F3** starts and stops an MP4 recording (H.264, 60 fps). A blinking red dot shows on the
+  window while recording; it is not in the video.
+
+A short message at the bottom of the window confirms that each capture was saved, or
+explains a failure (ffmpeg not found, file not saved). Like the red dot, it is drawn on the
+window only and never appears in screenshots or videos.
+
+Recording needs [ffmpeg](https://ffmpeg.org) on the `PATH` (on Windows:
+`winget install Gyan.FFmpeg`, then reopen the terminal). Without it, F3 does nothing.
+
+How it works (`Rendering/FrameCapture.cs`): after `Renderer.EndFrame`, the frame still sits
+in the renderer's `RenderTarget2D`. The screenshot calls `SaveAsPng` on it; the recorder
+copies it with `GetData` and writes the raw pixels to the standard input of an `ffmpeg`
+process, which encodes them. Things to know:
+
+- The video is silent: MonoGame does not expose the mixed audio. Use OBS Studio when a
+  trailer needs sound.
+- Reading the GPU every frame costs a few milliseconds, and the game waits if ffmpeg falls
+  behind. Frames are never dropped, but a slow machine plays slower while recording.
+- Closing the game stops the recording and still leaves a playable file.
+
 ## Publish a release
 
 `scripts/publish.ps1` builds the packages players download. It runs on PowerShell 7

@@ -118,6 +118,35 @@ notas. Cambia las notas, ejecuta el juego y escucha. Los `MusicTests` protegen l
 de comodidad (nada por encima de G5, melodía en la escala pentatónica de re menor, un bucle
 completo de 16 compases).
 
+## Capturar pantallas y vídeo
+
+Ambos funcionan en builds Debug y Release. Las capturas van a `Imágenes/Air Hockey Pro/`
+y los vídeos a `Vídeos/Air Hockey Pro/`.
+
+- **F2** guarda un PNG de la pantalla virtual de 1280x720, sin las barras negras, sea cual
+  sea el tamaño de la ventana.
+- **F3** inicia y detiene una grabación MP4 (H.264, 60 fps). Un punto rojo parpadeante
+  aparece en la ventana mientras se graba; no sale en el vídeo.
+
+Un mensaje corto en la parte inferior de la ventana confirma que cada captura se guardó, o
+explica un fallo (ffmpeg no encontrado, archivo no guardado). Igual que el punto
+rojo, se dibuja solo en la ventana y nunca sale en las capturas ni en los vídeos.
+
+La grabación necesita [ffmpeg](https://ffmpeg.org) en el `PATH` (en Windows:
+`winget install Gyan.FFmpeg` y vuelve a abrir la terminal). Sin él, F3 no hace nada.
+
+Cómo funciona (`Rendering/FrameCapture.cs`): después de `Renderer.EndFrame`, el frame sigue
+en el `RenderTarget2D` del renderer. La captura llama a `SaveAsPng` sobre él; el grabador lo
+copia con `GetData` y escribe los píxeles en bruto en la entrada estándar de un proceso
+`ffmpeg`, que los codifica. A tener en cuenta:
+
+- El vídeo no tiene sonido: MonoGame no expone la mezcla de audio. Usa OBS Studio cuando un
+  tráiler necesite sonido.
+- Leer la GPU en cada frame cuesta unos milisegundos, y el juego espera si ffmpeg se
+  retrasa. No se pierde ningún frame, pero en una máquina lenta el juego va más lento
+  mientras graba.
+- Cerrar el juego detiene la grabación y deja igualmente un archivo reproducible.
+
 ## Publicar una release
 
 `scripts/publish.ps1` genera los paquetes que descargan los jugadores. Funciona con

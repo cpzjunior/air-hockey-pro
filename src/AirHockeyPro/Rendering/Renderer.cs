@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -107,6 +108,81 @@ public sealed class Renderer : IDisposable
 
         _batch.Begin(SpriteSortMode.Deferred, BlendState.Opaque, SamplerState.LinearClamp);
         _batch.Draw(_target, _destination, Color.White);
+        _batch.End();
+    }
+
+    /// <summary>
+    /// Copies the last finished frame of the virtual screen into <paramref name="destination"/>,
+    /// one <see cref="Color"/> per pixel, top row first. Call it after <see cref="EndFrame"/>.
+    /// </summary>
+    /// <param name="destination">Buffer of exactly <see cref="Width"/> x <see cref="Height"/> pixels.</param>
+    /// <remarks>
+    /// Reading from the GPU makes the CPU wait for it to finish the frame, so this costs a few
+    /// milliseconds. Fine for captures, too slow to call every frame without a reason.
+    /// </remarks>
+    public void CopyFrame(Color[] destination) => _target.GetData(destination);
+
+    /// <summary>Saves the last finished frame of the virtual screen as PNG. Call it after <see cref="EndFrame"/>.</summary>
+    /// <param name="stream">Where the PNG bytes are written.</param>
+    public void SaveFramePng(Stream stream) => _target.SaveAsPng(stream, Width, Height);
+
+    /// <summary>
+    /// Draws a red dot in the top-left corner of the window to show that a video is being
+    /// recorded. It goes straight to the window, after <see cref="EndFrame"/>, so it never
+    /// appears in the recorded frames.
+    /// </summary>
+    /// <param name="visible">False on the "off" half of the blink.</param>
+    public void DrawRecordingIndicator(bool visible)
+    {
+        if (!visible)
+        {
+            return;
+        }
+
+        // Scales with the window, like the game image, but never shrinks below a readable size.
+        var radius = MathF.Max(6f, 10f * _destination.Height / Height);
+        var center = new Vector2(_destination.X + radius * 2f, _destination.Y + radius * 2f);
+
+        _batch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        FillCircle(center, radius, new Color(220, 40, 40));
+        _batch.End();
+    }
+
+    /// <summary>
+    /// Draws a short message at the bottom of the window, such as "Screenshot saved". Like the
+    /// recording dot, it goes straight to the window after <see cref="EndFrame"/>, so captures
+    /// never contain it.
+    /// </summary>
+    /// <param name="text">Message to show.</param>
+    /// <param name="opacity">From 0 (invisible) to 1, used to fade the message out.</param>
+    public void DrawToast(string text, float opacity)
+    {
+        // Same scale as the game image, so the message keeps its size relative to the game.
+        var scale = _destination.Height / (float)Height;
+        if (opacity <= 0f || text.Length == 0 || scale <= 0f)
+        {
+            return;
+        }
+
+        var textScale = scale;
+        var textWidth = UiFont.MeasureString(text).X * textScale;
+        var maxWidth = _destination.Width * 0.9f;
+        if (textWidth > maxWidth)
+        {
+            // Long file names shrink instead of spilling out of small windows.
+            textScale *= maxWidth / textWidth;
+            textWidth = maxWidth;
+        }
+
+        var padding = 12f * scale;
+        var boxWidth = textWidth + padding * 2f;
+        var boxHeight = UiFont.LineSpacing * textScale + padding * 2f;
+        var x = _destination.X + (_destination.Width - boxWidth) / 2f;
+        var y = _destination.Bottom - boxHeight - 24f * scale;
+
+        _batch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.LinearClamp);
+        FillRect(x, y, boxWidth, boxHeight, Theme.Panel * (0.9f * opacity));
+        DrawText(UiFont, text, new Vector2(x + padding, y + padding), Theme.Text * opacity, TextAlign.Left, textScale);
         _batch.End();
     }
 

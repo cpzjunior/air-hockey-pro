@@ -271,5 +271,10 @@
   "country.PT": "Portugal",
   "country.SE": "Sweden",
   "country.US": "United States",
-  "country.ZA": "South Africa"
+  "country.ZA": "South Africa",
+  "capture.screenshotSaved": "Screenshot saved",
+  "capture.recordingStarted": "Recording... F3 to stop",
+  "capture.videoSaved": "Video saved",
+  "capture.ffmpegMissing": "ffmpeg not found: install it to record",
+  "capture.failed": "Capture failed"
 }

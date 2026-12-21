@@ -25,6 +25,9 @@ public sealed class AirHockeyGame : Game
 {
     private readonly GraphicsDeviceManager _graphics;
     private readonly InputState _input = new();
+    private readonly VideoRecorder _recorder = new(GameInfo.VirtualWidth, GameInfo.VirtualHeight, FramesPerSecond);
+    private readonly string _screenshotFolder = CaptureFiles.ScreenshotFolder();
+    private readonly string _videoFolder = CaptureFiles.VideoFolder();
     private GameServices _services = null!;
     private SceneManager _scenes = null!;
     private Renderer _renderer = null!;
@@ -32,6 +35,21 @@ public sealed class AirHockeyGame : Game
     private MusicService _music = null!;
     private Point _windowedSize = new(GameInfo.VirtualWidth, GameInfo.VirtualHeight);
     private bool _applyingGraphicsChanges;
+    private bool _screenshotRequested;
+    private string _toastText = string.Empty;
+    private float _toastSeconds;
+
+    /// <summary>Logic and drawing rate; also the frame rate of recorded videos.</summary>
+    private const int FramesPerSecond = 60;
+
+    /// <summary>MonoGame's default pause between frames while the window is in the background.</summary>
+    private static readonly TimeSpan DefaultInactiveSleepTime = TimeSpan.FromMilliseconds(20);
+
+    /// <summary>How long a capture message stays on screen, in seconds.</summary>
+    private const float ToastSeconds = 2.5f;
+
+    /// <summary>Last part of <see cref="ToastSeconds"/> during which the message fades out.</summary>
+    private const float ToastFadeSeconds = 0.5f;
 
     /// <summary>Configures the window and the game loop. No graphics resources exist yet.</summary>
     public AirHockeyGame()
@@ -48,7 +66,7 @@ public sealed class AirHockeyGame : Game
 
         // Fixed 60 Hz logic step: keeps the puck physics deterministic.
         IsFixedTimeStep = true;
-        TargetElapsedTime = TimeSpan.FromSeconds(1d / 60d);
+        TargetElapsedTime = TimeSpan.FromSeconds(1d / FramesPerSecond);
 
         Window.Title = "Air Hockey Pro";
         Window.AllowUserResizing = true;
@@ -127,6 +145,8 @@ public sealed class AirHockeyGame : Game
     /// <summary>Releases what LoadContent created.</summary>
     protected override void UnloadContent()
     {
+        // First, so a recording in progress is finished while the renderer still exists.
+        _recorder.Dispose();
         _renderer.Dispose();
         _music.Dispose();
         _audio.Dispose();
@@ -145,6 +165,18 @@ public sealed class AirHockeyGame : Game
             _services.SetFullscreen(!_services.Settings.Fullscreen);
         }
 
+        // The frame is only complete after Draw, so the screenshot is taken there.
+        if (_input.Screenshot)
+        {
+            _screenshotRequested = true;
+        }
+
+        if (_input.ToggleRecording)
+        {
+            ToggleRecording();
+        }
+
+        _toastSeconds = MathF.Max(0f, _toastSeconds - deltaSeconds);
         _scenes.Update(deltaSeconds);
         _music.Update(deltaSeconds, _scenes.Current?.PlaysMenuMusic ?? true);
         base.Update(gameTime);
@@ -157,7 +189,74 @@ public sealed class AirHockeyGame : Game
         _renderer.BeginFrame();
         _scenes.Draw(_renderer);
         _renderer.EndFrame();
+
+        if (_screenshotRequested)
+        {
+            _screenshotRequested = false;
+            var path = Screenshot.Save(_renderer, _screenshotFolder);
+            ShowToast(path is null
+                ? _services.Localizer.Get("capture.failed")
+                : _services.Localizer.Get("capture.screenshotSaved"));
+        }
+
+        if (_recorder.IsRecording)
+        {
+            if (_recorder.WriteFrame(_renderer))
+            {
+                // Blinks once per second of video.
+                _renderer.DrawRecordingIndicator(_recorder.Elapsed.TotalSeconds % 1d < 0.5d);
+            }
+            else
+            {
+                InactiveSleepTime = DefaultInactiveSleepTime;
+                ShowToast(_services.Localizer.Get("capture.failed"));
+            }
+        }
+
+        if (_toastSeconds > 0f)
+        {
+            _renderer.DrawToast(_toastText, MathF.Min(1f, _toastSeconds / ToastFadeSeconds));
+        }
+
         base.Draw(gameTime);
+    }
+
+    /// <summary>Starts or stops the video recording (F3).</summary>
+    private void ToggleRecording()
+    {
+        var text = _services.Localizer;
+
+        if (_recorder.IsRecording)
+        {
+            var saved = _recorder.Stop();
+            InactiveSleepTime = DefaultInactiveSleepTime;
+            ShowToast(text.Get(saved ? "capture.videoSaved" : "capture.failed"));
+            return;
+        }
+
+        switch (_recorder.TryStart(_videoFolder))
+        {
+            case RecordingStart.Started:
+                // MonoGame sleeps between frames while the window is in the background, which would
+                // drop frames and make the video play too fast. Recording keeps the full rate.
+                InactiveSleepTime = TimeSpan.Zero;
+                ShowToast(text.Get("capture.recordingStarted"));
+                break;
+            case RecordingStart.FfmpegNotFound:
+                ShowToast(text.Get("capture.ffmpegMissing"));
+                break;
+            default:
+                ShowToast(text.Get("capture.failed"));
+                break;
+        }
+    }
+
+    /// <summary>Shows a capture message at the bottom of the window for <see cref="ToastSeconds"/>.</summary>
+    /// <param name="message">Already translated text.</param>
+    private void ShowToast(string message)
+    {
+        _toastText = message;
+        _toastSeconds = ToastSeconds;
     }
 
     /// <summary>Keeps the back buffer the same size as the window when the player resizes it.</summary>

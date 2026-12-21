@@ -118,6 +118,35 @@ note. Cambia le note, avvia il gioco e ascolta. I `MusicTests` proteggono le reg
 comfort (niente sopra G5, melodia sulla scala pentatonica di re minore, un loop completo di
 16 battute).
 
+## Catturare screenshot e video
+
+Entrambi funzionano nelle build Debug e Release. Gli screenshot vanno in `Immagini/Air Hockey Pro/`
+e i video in `Video/Air Hockey Pro/`.
+
+- **F2** salva un PNG dello schermo virtuale 1280x720, senza le bande nere, qualunque sia la
+  dimensione della finestra.
+- **F3** avvia e ferma una registrazione MP4 (H.264, 60 fps). Un punto rosso lampeggiante
+  appare sulla finestra durante la registrazione; non finisce nel video.
+
+Un breve messaggio in fondo alla finestra conferma che ogni cattura è stata salvata, o
+spiega un errore (ffmpeg non trovato, file non salvato). Come il punto rosso, viene disegnato
+solo sulla finestra e non compare mai negli screenshot o nei video.
+
+La registrazione richiede [ffmpeg](https://ffmpeg.org) nel `PATH` (su Windows:
+`winget install Gyan.FFmpeg`, poi riapri il terminale). Senza, F3 non fa nulla.
+
+Come funziona (`Rendering/FrameCapture.cs`): dopo `Renderer.EndFrame`, il frame resta nel
+`RenderTarget2D` del renderer. Lo screenshot chiama `SaveAsPng` su di esso; il registratore
+lo copia con `GetData` e scrive i pixel grezzi sullo standard input di un processo `ffmpeg`,
+che li codifica. Da sapere:
+
+- Il video è muto: MonoGame non espone il mix audio. Usa OBS Studio quando un trailer ha
+  bisogno del suono.
+- Leggere la GPU a ogni frame costa qualche millisecondo, e il gioco aspetta se ffmpeg resta
+  indietro. Nessun frame va perso, ma su una macchina lenta il gioco rallenta durante la
+  registrazione.
+- Chiudere il gioco ferma la registrazione e lascia comunque un file riproducibile.
+
 ## Pubblicare una release
 
 `scripts/publish.ps1` crea i pacchetti che i giocatori scaricano. Funziona con PowerShell 7

@@ -83,6 +83,12 @@ public sealed class InputState
     /// <summary>Debug only: lose the current match (F10).</summary>
     public bool DebugForceLoss => Pressed(Keys.F10);
 
+    /// <summary>Save a screenshot of the game screen: F2.</summary>
+    public bool Screenshot => Pressed(Keys.F2);
+
+    /// <summary>Start or stop recording a video of the game screen: F3.</summary>
+    public bool ToggleRecording => Pressed(Keys.F3);
+
     /// <summary>Toggle fullscreen: F11 or Alt+Enter.</summary>
     public bool FullscreenToggle =>
         Pressed(Keys.F11) || ((IsDown(Keys.LeftAlt) || IsDown(Keys.RightAlt)) && Pressed(Keys.Enter));
