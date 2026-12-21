@@ -35,6 +35,12 @@ public sealed class MyScene : Scene
 }
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081827.png" alt="Menu di pausa"><br><sub>Menu di pausa</sub></td>
+</tr>
+</table>
+
 ## Aggiungere un testo tradotto
 
 1. Aggiungi la chiave a **tutti** i file di `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -60,6 +66,12 @@ public sealed class MyScene : Scene
 3. Aggiungi una riga a `Scenes/OptionsScene.cs` (`ChoiceItem`, `SliderItem` o `ButtonItem`).
 4. Aggiungi l'etichetta ai file di traduzione.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081103.png" alt="Opzioni"><br><sub>Opzioni</sub></td>
+</tr>
+</table>
+
 ## Aggiungere un modificatore di tavolo
 
 1. Aggiungi un valore a `TableModifier` in `Core/TableModifier.cs`.
@@ -70,6 +82,12 @@ public sealed class MyScene : Scene
 4. Per usarlo nella carriera, mettilo in `UndergroundRules` o `AlienTables`, in
    `Core/Career/Stages.cs`.
 5. Aggiungi un caso a `TableModifierTests.Every_modifier_produces_a_playable_match`.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081128.png" alt="Partita rapida personalizzabile"><br><sub>Partita rapida personalizzabile</sub></td>
+</tr>
+</table>
 
 ## Regolare la difficoltà di una fase
 
@@ -146,6 +164,15 @@ che li codifica. Da sapere:
   indietro. Nessun frame va perso, ma su una macchina lenta il gioco rallenta durante la
   registrazione.
 - Chiudere il gioco ferma la registrazione e lascia comunque un file riproducibile.
+
+> **Nota:** i video non hanno audio. MonoGame non espone il mix audio, quindi il registratore del gioco (F3) cattura solo l'immagine.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081045.png" alt="Menu principale"><br><sub>Menu principale</sub></td>
+<td align="center"><a href="../media/videos/video-20261221-081849.mp4"><img src="../media/images/screenshot-20261221-081443.png" alt="Finale del Playcenter contro Token Kid"></a><br><sub>▶ Finale del Playcenter contro Token Kid</sub></td>
+</tr>
+</table>
 
 ## Pubblicare una release
 

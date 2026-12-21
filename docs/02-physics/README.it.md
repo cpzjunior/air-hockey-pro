@@ -78,6 +78,12 @@ Usare un esponenziale (invece di sottrarre una quantità fissa) dà lo stesso ri
 che il secondo sia diviso in 60 passi sia in 240 sotto-passi. Sotto le 3 unità al secondo
 il disco semplicemente si ferma, per evitare uno scivolamento invisibile senza fine.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082224.png" alt="Rivale alieno con tavolo scivoloso"><br><sub>Rivale alieno con tavolo scivoloso</sub></td>
+</tr>
+</table>
+
 ## Sponde e porte
 
 Ogni parete riflette la componente della velocità che punta verso di essa e ne conserva
@@ -123,6 +129,12 @@ finisce quando la racchetta avversaria tocca il disco, dopo `BoostSeconds` (2,5)
 gol. Il disco diventa dorato, la racchetta armata si illumina e suona un effetto diverso,
 così nessuno viene colto di sorpresa.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081147.png" alt="Disco con boost (dorato)"><br><sub>Disco con boost (dorato)</sub></td>
+</tr>
+</table>
+
 ## La regola del possesso
 
 Un disco che resta più di `PossessionLimitSeconds` (7) in una metà è **fallo**: niente gol,
@@ -130,12 +142,24 @@ ma il disco passa dall'altra parte. È la regola del gioco reale contro le perdi
 e garantisce anche che un disco fermo dove nessuno arriva non blocchi mai la partita.
 `Match.Warning` espone il conto alla rovescia, mostrato negli ultimi 3 secondi.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081135.png" alt="Avviso della regola del possesso (ultimi 3 secondi)"><br><sub>Avviso della regola del possesso (ultimi 3 secondi)</sub></td>
+</tr>
+</table>
+
 ## Il vortice
 
 Il modificatore vortice aggiunge un'accelerazione attorno al centro del tavolo, soprattutto
 lungo il cerchio (tangente) e un po' verso il centro, che svanisce fino a zero a
 `VortexRadius`. Ogni tiro che attraversa il centro si curva; il mulinello di puntini
 disegnato da `TableDrawing.DrawVortex` gira nello stesso verso della forza.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082306.png" alt="Tavolo con vortice"><br><sub>Tavolo con vortice</sub></td>
+</tr>
+</table>
 
 ## Eventi e reazioni
 
@@ -163,5 +187,11 @@ dopo ogni evento di colpo.
 sponde, superficie, fori dell'aria, linee, aperture delle porte), il vortice, le scie e i
 dischi, le racchette e infine i messaggi. Tutto è disegnato su uno schermo virtuale di
 1280x720 che `Renderer.EndFrame` adatta alla finestra con bande nere.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081140.png" alt="Disco con la scia"><br><sub>Disco con la scia</sub></td>
+</tr>
+</table>
 
 Precedente: [1. Architettura](../01-architecture/README.it.md) · Successivo: [3. Ricette](../03-how-to/README.it.md)

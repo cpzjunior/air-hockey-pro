@@ -31,6 +31,42 @@ this way.
   color; and a switch for motion effects.
 - **No sound files:** effects and menu music are synthesized in code.
 
+## Screenshots
+
+> The captures show the game in Portuguese; switch the language in **Options**.
+
+<table>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081045.png" alt="Main menu"><br><sub>Main menu</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081140.png" alt="Puck with its trail"><br><sub>Puck with its trail</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081147.png" alt="Boosted puck (gold)"><br><sub>Boosted puck (gold)</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-082306.png" alt="Vortex table"><br><sub>Vortex table</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081337.png" alt="End of a set"><br><sub>End of a set</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081352.png" alt="Match result"><br><sub>Match result</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081417.png" alt="Career screen"><br><sub>Career screen</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-082338.png" alt="Completed career (Legend rank)"><br><sub>Completed career (Legend rank)</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-082330.png" alt="Secret Tournament champion"><br><sub>Secret Tournament champion</sub></td>
+</tr>
+</table>
+
+## Videos
+
+> **Note:** the videos have no sound. MonoGame does not expose the mixed audio output, so the game's recorder (F3) captures only the picture.
+
+Click an image to open the video.
+
+<table>
+<tr>
+<td align="center"><a href="docs/media/videos/video-20261221-081849.mp4"><img src="docs/media/images/screenshot-20261221-081443.png" alt="Playcenter final against Token Kid"></a><br><sub>▶ Playcenter final against Token Kid</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-082356.mp4"><img src="docs/media/images/screenshot-20261221-082224.png" alt="Slippery table: Secret Tournament quarterfinal"></a><br><sub>▶ Slippery table: Secret Tournament quarterfinal</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-082443.mp4"><img src="docs/media/images/screenshot-20261221-082306.png" alt="Vortex: Secret Tournament semifinal"></a><br><sub>▶ Vortex: Secret Tournament semifinal</sub></td>
+</tr>
+</table>
+
 ## Requirements
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)

@@ -35,6 +35,12 @@ public sealed class MyScene : Scene
 }
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081827.png" alt="Menú de pausa"><br><sub>Menú de pausa</sub></td>
+</tr>
+</table>
+
 ## Añadir un texto traducido
 
 1. Añade la clave a **todos** los archivos de `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -61,6 +67,12 @@ public sealed class MyScene : Scene
 3. Añade una fila a `Scenes/OptionsScene.cs` (`ChoiceItem`, `SliderItem` o `ButtonItem`).
 4. Añade la etiqueta a los archivos de traducción.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081103.png" alt="Opciones"><br><sub>Opciones</sub></td>
+</tr>
+</table>
+
 ## Añadir un modificador de mesa
 
 1. Añade un valor a `TableModifier` en `Core/TableModifier.cs`.
@@ -71,6 +83,12 @@ public sealed class MyScene : Scene
 4. Para usarlo en la carrera, ponlo en `UndergroundRules` o `AlienTables`, en
    `Core/Career/Stages.cs`.
 5. Añade un caso a `TableModifierTests.Every_modifier_produces_a_playable_match`.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081128.png" alt="Partida rápida configurable"><br><sub>Partida rápida configurable</sub></td>
+</tr>
+</table>
 
 ## Ajustar la dificultad de una etapa
 
@@ -146,6 +164,15 @@ copia con `GetData` y escribe los píxeles en bruto en la entrada estándar de u
   retrasa. No se pierde ningún frame, pero en una máquina lenta el juego va más lento
   mientras graba.
 - Cerrar el juego detiene la grabación y deja igualmente un archivo reproducible.
+
+> **Nota:** los vídeos no tienen sonido. MonoGame no expone la mezcla de audio, así que el grabador del juego (F3) captura solo la imagen.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081045.png" alt="Menú principal"><br><sub>Menú principal</sub></td>
+<td align="center"><a href="../media/videos/video-20261221-081849.mp4"><img src="../media/images/screenshot-20261221-081443.png" alt="Final del Playcenter contra Token Kid"></a><br><sub>▶ Final del Playcenter contra Token Kid</sub></td>
+</tr>
+</table>
 
 ## Publicar una release
 

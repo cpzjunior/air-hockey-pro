@@ -24,6 +24,18 @@ trazem seus próprios **modificadores de mesa** (`UndergroundRules`, `AlienTable
 torneio secreto, o jogador pega um alienígena mais fraco nas quartas e um mais forte na
 final, então cada rodada traz uma física diferente, terminando no caos do campeão.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081423.png" alt="Capítulo 1: o Playcenter"><br><sub>Capítulo 1: o Playcenter</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082010.png" alt="Capítulo 2: o Underground"><br><sub>Capítulo 2: o Underground</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082051.png" alt="Capítulo 3: o Circuito"><br><sub>Capítulo 3: o Circuito</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082131.png" alt="Capítulo 4: o Palco Mundial"><br><sub>Capítulo 4: o Palco Mundial</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082216.png" alt="Capítulo 5: além das estrelas"><br><sub>Capítulo 5: além das estrelas</sub></td>
+</tr>
+</table>
+
 ## Reputação em vez de liberação em fila
 
 No Paddle Grand Master, vencer uma etapa abria a próxima. Aqui o progresso é medido pela
@@ -49,6 +61,14 @@ resultado explica cada ponto ganho (`ReputationGain`) e anuncia as promoções.
 As regras ficam em `Core/Career/Reputation.cs`; `CareerProgress.RecordMatch` atualiza o
 chaveamento, a reputação, os títulos e a etapa salva em uma única chamada.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081417.png" alt="Tela da carreira"><br><sub>Tela da carreira</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-081954.png" alt="Vitória com reputação e novo título"><br><sub>Vitória com reputação e novo título</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082338.png" alt="Carreira completa (título Lenda)"><br><sub>Carreira completa (título Lenda)</sub></td>
+</tr>
+</table>
+
 ## A história é feita de dados
 
 - **Capítulos.** Na primeira vez que uma etapa abre, `ChapterScene` conta o capítulo com
@@ -72,12 +92,36 @@ sorteia uma fala, mas nunca repete a última da mesma persona e do mesmo momento
 carreira longa não fica repetitiva. Os campeões mantêm falas fixas: elas fazem parte do
 enredo.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081434.png" alt="Apresentação do rival"><br><sub>Apresentação do rival</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082203.png" alt="Vitória no Campeonato Mundial"><br><sub>Vitória no Campeonato Mundial</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-081959.png" alt="Campeão do Playcenter"><br><sub>Campeão do Playcenter</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082043.png" alt="Campeão do Underground"><br><sub>Campeão do Underground</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082127.png" alt="Campeão do Circuito Profissional"><br><sub>Campeão do Circuito Profissional</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082208.png" alt="Campeão do Campeonato Mundial"><br><sub>Campeão do Campeonato Mundial</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082330.png" alt="Campeão do Torneio Secreto"><br><sub>Campeão do Torneio Secreto</sub></td>
+</tr>
+</table>
+
 ## O chaveamento e o save
 
 Os chaveamentos de 8 são eliminatórios; o jogador é o cabeça de chave e só encontra o rival
 mais forte na final. As partidas entre duas CPUs são decididas pelo `Rating` delas, sem
 serem jogadas. Tudo o que é aleatório vem de uma **semente**, então o save guarda só "etapa,
 semente, partidas vencidas" e `Bracket.Restore` reconstrói exatamente o mesmo chaveamento.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081429.png" alt="Chaveamento do Playcenter"><br><sub>Chaveamento do Playcenter</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082258.png" alt="Chaveamento do Torneio Secreto"><br><sub>Chaveamento do Torneio Secreto</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-081443.png" alt="Partida da carreira"><br><sub>Partida da carreira</sub></td>
+</tr>
+</table>
 
 ## Balanceamento por simulação
 

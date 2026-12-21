@@ -35,6 +35,12 @@ public sealed class MyScene : Scene
 }
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081827.png" alt="Menu de pausa"><br><sub>Menu de pausa</sub></td>
+</tr>
+</table>
+
 ## Adicionar um texto traduzido
 
 1. Adicione a chave em **todos** os arquivos de `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -60,6 +66,12 @@ public sealed class MyScene : Scene
 3. Adicione uma linha em `Scenes/OptionsScene.cs` (`ChoiceItem`, `SliderItem` ou `ButtonItem`).
 4. Coloque o rótulo nos arquivos de tradução.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081103.png" alt="Opções"><br><sub>Opções</sub></td>
+</tr>
+</table>
+
 ## Adicionar um modificador de mesa
 
 1. Adicione um valor em `TableModifier`, no arquivo `Core/TableModifier.cs`.
@@ -70,6 +82,12 @@ public sealed class MyScene : Scene
 4. Para usá-lo na carreira, coloque-o em `UndergroundRules` ou `AlienTables`, em
    `Core/Career/Stages.cs`.
 5. Adicione um caso em `TableModifierTests.Every_modifier_produces_a_playable_match`.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081128.png" alt="Partida rápida configurável"><br><sub>Partida rápida configurável</sub></td>
+</tr>
+</table>
 
 ## Ajustar a dificuldade de uma etapa
 
@@ -144,6 +162,15 @@ codifica. Pontos importantes:
 - Ler a GPU a cada frame custa alguns milissegundos, e o jogo espera se o ffmpeg atrasar.
   Nenhum frame é perdido, mas numa máquina lenta o jogo fica mais lento durante a gravação.
 - Fechar o jogo encerra a gravação e ainda deixa um arquivo que toca normalmente.
+
+> **Nota:** os vídeos não têm som. O MonoGame não expõe a mixagem de áudio, então o gravador do jogo (F3) captura só a imagem.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081045.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
+<td align="center"><a href="../media/videos/video-20261221-081849.mp4"><img src="../media/images/screenshot-20261221-081443.png" alt="Final do Playcenter contra Token Kid"></a><br><sub>▶ Final do Playcenter contra Token Kid</sub></td>
+</tr>
+</table>
 
 ## Publicar uma release
 

@@ -79,6 +79,12 @@ Usar una exponencial (en lugar de restar una cantidad fija) da el mismo resultad
 segundo se divide en 60 pasos o en 240 subpasos. Por debajo de 3 unidades por segundo el
 disco simplemente se detiene, para evitar un deslizamiento invisible sin fin.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082224.png" alt="Rival alienígena con mesa resbaladiza"><br><sub>Rival alienígena con mesa resbaladiza</sub></td>
+</tr>
+</table>
+
 ## Bandas y porterías
 
 Cada pared refleja la componente de la velocidad que apunta hacia ella y conserva
@@ -122,6 +128,12 @@ normal). Mientras `Puck.IsBoosted`, el límite de velocidad sube; el boost termi
 mazo rival toca el disco, después de `BoostSeconds` (2,5) o con un gol. El disco se vuelve
 dorado, el mazo armado brilla y suena un sonido distinto, así nadie se lleva una sorpresa.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081147.png" alt="Disco con boost (dorado)"><br><sub>Disco con boost (dorado)</sub></td>
+</tr>
+</table>
+
 ## La regla de posesión
 
 Un disco que pasa más de `PossessionLimitSeconds` (7) en una mitad es **falta**: no hay
@@ -129,12 +141,24 @@ gol, pero el disco pasa al otro lado. Es la regla del juego real contra perder t
 además garantiza que un disco quieto donde nadie llega nunca congele la partida.
 `Match.Warning` expone la cuenta atrás, que se muestra en los últimos 3 segundos.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081135.png" alt="Aviso de la regla de posesión (últimos 3 segundos)"><br><sub>Aviso de la regla de posesión (últimos 3 segundos)</sub></td>
+</tr>
+</table>
+
 ## El vórtice
 
 El modificador vórtice añade una aceleración alrededor del centro de la mesa, sobre todo a
 lo largo del círculo (tangente) y un poco hacia el centro, que se desvanece hasta cero en
 `VortexRadius`. Todo tiro que cruza el centro se curva; el remolino de puntos que dibuja
 `TableDrawing.DrawVortex` gira en el mismo sentido que la fuerza.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082306.png" alt="Mesa con vórtice"><br><sub>Mesa con vórtice</sub></td>
+</tr>
+</table>
 
 ## Eventos y reacciones
 
@@ -162,5 +186,11 @@ recreativo o estrellas), el marcador, la mesa (`TableDrawing.DrawTable`: bandas,
 superficie, agujeros de aire, marcas, aberturas de las porterías), el vórtice, las estelas
 y los discos, los mazos y, por último, los mensajes. Todo se dibuja en una pantalla virtual
 de 1280x720 que `Renderer.EndFrame` escala a la ventana con franjas negras.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081140.png" alt="Disco con su estela"><br><sub>Disco con su estela</sub></td>
+</tr>
+</table>
 
 Anterior: [1. Arquitectura](../01-architecture/README.es.md) · Siguiente: [3. Recetas](../03-how-to/README.es.md)

@@ -33,6 +33,42 @@ construido así.
   color; color del mazo; y un interruptor para los efectos de movimiento.
 - **Sin archivos de sonido:** los efectos y la música del menú se sintetizan en el código.
 
+## Capturas de pantalla
+
+> Las capturas muestran el juego en portugués; cambia el idioma en **Opciones**.
+
+<table>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081045.png" alt="Menú principal"><br><sub>Menú principal</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081140.png" alt="Disco con su estela"><br><sub>Disco con su estela</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081147.png" alt="Disco con boost (dorado)"><br><sub>Disco con boost (dorado)</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-082306.png" alt="Mesa con vórtice"><br><sub>Mesa con vórtice</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081337.png" alt="Fin de un set"><br><sub>Fin de un set</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081352.png" alt="Resultado del partido"><br><sub>Resultado del partido</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/images/screenshot-20261221-081417.png" alt="Pantalla de la carrera"><br><sub>Pantalla de la carrera</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-082338.png" alt="Carrera completa (título Leyenda)"><br><sub>Carrera completa (título Leyenda)</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-082330.png" alt="Campeón del Torneo Secreto"><br><sub>Campeón del Torneo Secreto</sub></td>
+</tr>
+</table>
+
+## Vídeos
+
+> **Nota:** los vídeos no tienen sonido. MonoGame no expone la mezcla de audio, así que el grabador del juego (F3) captura solo la imagen.
+
+Haz clic en una imagen para abrir el vídeo.
+
+<table>
+<tr>
+<td align="center"><a href="docs/media/videos/video-20261221-081849.mp4"><img src="docs/media/images/screenshot-20261221-081443.png" alt="Final del Playcenter contra Token Kid"></a><br><sub>▶ Final del Playcenter contra Token Kid</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-082356.mp4"><img src="docs/media/images/screenshot-20261221-082224.png" alt="Mesa resbaladiza: cuartos del Torneo Secreto"></a><br><sub>▶ Mesa resbaladiza: cuartos del Torneo Secreto</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-082443.mp4"><img src="docs/media/images/screenshot-20261221-082306.png" alt="Vórtice: semifinal del Torneo Secreto"></a><br><sub>▶ Vórtice: semifinal del Torneo Secreto</sub></td>
+</tr>
+</table>
+
 ## Requisitos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)

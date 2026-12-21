@@ -35,6 +35,12 @@ public sealed class MyScene : Scene
 }
 ```
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081827.png" alt="Pause menu"><br><sub>Pause menu</sub></td>
+</tr>
+</table>
+
 ## Add a translated text
 
 1. Add the key to **every** file in `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -59,6 +65,12 @@ public sealed class MyScene : Scene
 3. Add a row to `Scenes/OptionsScene.cs` (`ChoiceItem`, `SliderItem` or `ButtonItem`).
 4. Add the label to the translation files.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081103.png" alt="Options"><br><sub>Options</sub></td>
+</tr>
+</table>
+
 ## Add a table modifier
 
 1. Add a value to `TableModifier` in `Core/TableModifier.cs`.
@@ -69,6 +81,12 @@ public sealed class MyScene : Scene
 4. To use it in the career, put it in `UndergroundRules` or `AlienTables` in
    `Core/Career/Stages.cs`.
 5. Add a case to `TableModifierTests.Every_modifier_produces_a_playable_match`.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081128.png" alt="Customizable quick match"><br><sub>Customizable quick match</sub></td>
+</tr>
+</table>
 
 ## Tune the difficulty of a stage
 
@@ -141,6 +159,15 @@ process, which encodes them. Things to know:
 - Reading the GPU every frame costs a few milliseconds, and the game waits if ffmpeg falls
   behind. Frames are never dropped, but a slow machine plays slower while recording.
 - Closing the game stops the recording and still leaves a playable file.
+
+> **Note:** the videos have no sound. MonoGame does not expose the mixed audio output, so the game's recorder (F3) captures only the picture.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081045.png" alt="Main menu"><br><sub>Main menu</sub></td>
+<td align="center"><a href="../media/videos/video-20261221-081849.mp4"><img src="../media/images/screenshot-20261221-081443.png" alt="Playcenter final against Token Kid"></a><br><sub>▶ Playcenter final against Token Kid</sub></td>
+</tr>
+</table>
 
 ## Publish a release
 

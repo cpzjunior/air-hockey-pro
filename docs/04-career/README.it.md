@@ -24,6 +24,18 @@ portano i propri **modificatori di tavolo** (`UndergroundRules`, `AlienTables`).
 segreto il giocatore incontra un alieno più debole ai quarti e uno più forte in finale,
 così ogni turno porta una fisica diversa, fino al caos del campione.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081423.png" alt="Capitolo 1: il Playcenter"><br><sub>Capitolo 1: il Playcenter</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082010.png" alt="Capitolo 2: l'Underground"><br><sub>Capitolo 2: l'Underground</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082051.png" alt="Capitolo 3: il Circuito"><br><sub>Capitolo 3: il Circuito</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082131.png" alt="Capitolo 4: il palcoscenico mondiale"><br><sub>Capitolo 4: il palcoscenico mondiale</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082216.png" alt="Capitolo 5: oltre le stelle"><br><sub>Capitolo 5: oltre le stelle</sub></td>
+</tr>
+</table>
+
 ## La reputazione al posto di uno sblocco in fila
 
 In Paddle Grand Master, vincere una fase apriva la successiva. Qui il progresso si misura
@@ -50,6 +62,14 @@ annuncia le promozioni.
 Le regole si trovano in `Core/Career/Reputation.cs`; `CareerProgress.RecordMatch` aggiorna
 il tabellone, la reputazione, i titoli e la fase salvata con una sola chiamata.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081417.png" alt="Schermata della carriera"><br><sub>Schermata della carriera</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-081954.png" alt="Vittoria con reputazione e nuovo titolo"><br><sub>Vittoria con reputazione e nuovo titolo</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082338.png" alt="Carriera completata (titolo Leggenda)"><br><sub>Carriera completata (titolo Leggenda)</sub></td>
+</tr>
+</table>
+
 ## La storia è fatta di dati
 
 - **Capitoli.** La prima volta che una fase si apre, `ChapterScene` racconta il suo
@@ -73,6 +93,22 @@ e i test controllano che esista ogni chiave costruita dai dati del gioco.
 persona e dello stesso momento, così una carriera lunga non diventa ripetitiva. I campioni
 mantengono battute fisse: fanno parte della trama.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081434.png" alt="Presentazione del rivale"><br><sub>Presentazione del rivale</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082203.png" alt="Vittoria nel Campionato Mondiale"><br><sub>Vittoria nel Campionato Mondiale</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-081959.png" alt="Campione del Playcenter"><br><sub>Campione del Playcenter</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082043.png" alt="Campione dell'Underground"><br><sub>Campione dell'Underground</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082127.png" alt="Campione del Circuito Pro"><br><sub>Campione del Circuito Pro</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082208.png" alt="Campione del Campionato Mondiale"><br><sub>Campione del Campionato Mondiale</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082330.png" alt="Campione del Torneo Segreto"><br><sub>Campione del Torneo Segreto</sub></td>
+</tr>
+</table>
+
 ## Il tabellone e il salvataggio
 
 I tabelloni da 8 sono a eliminazione diretta; il giocatore è la prima testa di serie e
@@ -80,6 +116,14 @@ incontra il rivale più forte solo in finale. Le partite tra due CPU sono decise
 `Rating`, senza essere giocate. Tutto ciò che è casuale viene da un **seme**, quindi il
 salvataggio conserva solo "fase, seme, partite vinte" e `Bracket.Restore` ricostruisce
 esattamente lo stesso tabellone.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081429.png" alt="Tabellone del Playcenter"><br><sub>Tabellone del Playcenter</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-082258.png" alt="Tabellone del Torneo Segreto"><br><sub>Tabellone del Torneo Segreto</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-081443.png" alt="Partita della carriera"><br><sub>Partita della carriera</sub></td>
+</tr>
+</table>
 
 ## Bilanciamento per simulazione
 

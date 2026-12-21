@@ -76,6 +76,12 @@ an exponential (instead of subtracting a fixed amount) gives the same result whe
 second is split into 60 steps or 240 sub-steps. Below 3 units per second the puck simply
 stops, to avoid endless invisible drift.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082224.png" alt="Alien rival with a slippery table"><br><sub>Alien rival with a slippery table</sub></td>
+</tr>
+</table>
+
 ## Walls and goals
 
 Each wall reflects the velocity component that points into it and keeps
@@ -118,6 +124,12 @@ limit). While `Puck.IsBoosted`, the speed limit is raised; the boost ends when t
 opponent's mallet touches the puck, after `BoostSeconds` (2.5) or at a goal. The puck turns
 gold, the armed mallet glows and a different sound plays, so nobody is caught by surprise.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081147.png" alt="Boosted puck (gold)"><br><sub>Boosted puck (gold)</sub></td>
+</tr>
+</table>
+
 ## The possession rule
 
 A puck that stays on one half for more than `PossessionLimitSeconds` (7) is a **foul**:
@@ -125,12 +137,24 @@ no goal, but the puck goes to the other side. It is the real game's rule against
 stalling, and it also guarantees that a puck resting where nobody can reach it never
 freezes the match. `Match.Warning` exposes the countdown, shown for the last 3 seconds.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081135.png" alt="Possession rule warning (last 3 seconds)"><br><sub>Possession rule warning (last 3 seconds)</sub></td>
+</tr>
+</table>
+
 ## The vortex
 
 The vortex modifier adds an acceleration around the center of the table, mostly along the
 circle (tangent) and a little toward the center, fading to zero at `VortexRadius`. Every
 shot that crosses the middle is bent; the swirl of dots drawn by `TableDrawing.DrawVortex`
 turns the same way as the force.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082306.png" alt="Vortex table"><br><sub>Vortex table</sub></td>
+</tr>
+</table>
 
 ## Events and feedback
 
@@ -156,5 +180,11 @@ like one hit, the same mallet and puck stay quiet for 0.08 s after each hit even
 the table (`TableDrawing.DrawTable`: rails, surface, air holes, markings, goal slots), the
 vortex, puck trails and pucks, mallets, and finally messages. Everything is drawn on a
 1280x720 virtual screen that `Renderer.EndFrame` scales to the window with black bars.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081140.png" alt="Puck with its trail"><br><sub>Puck with its trail</sub></td>
+</tr>
+</table>
 
 Previous: [1. Architecture](../01-architecture/README.md) · Next: [3. How-to recipes](../03-how-to/README.md)

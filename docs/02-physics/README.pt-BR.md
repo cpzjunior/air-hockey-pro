@@ -77,6 +77,12 @@ uma exponencial (em vez de subtrair um valor fixo) dá o mesmo resultado com o s
 dividido em 60 passos ou em 240 sub-passos. Abaixo de 3 unidades por segundo o disco
 simplesmente para, para evitar um deslizamento invisível sem fim.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082224.png" alt="Rival alienígena com mesa escorregadia"><br><sub>Rival alienígena com mesa escorregadia</sub></td>
+</tr>
+</table>
+
 ## Tabelas e gols
 
 Cada parede reflete a componente da velocidade que aponta para ela e mantém
@@ -120,6 +126,12 @@ normal). Enquanto `Puck.IsBoosted`, o limite de velocidade sobe; o boost acaba q
 adversário toca no disco, depois de `BoostSeconds` (2,5) ou num gol. O disco fica dourado, o
 taco armado brilha e toca um som diferente, então ninguém é pego de surpresa.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081147.png" alt="Disco com boost (dourado)"><br><sub>Disco com boost (dourado)</sub></td>
+</tr>
+</table>
+
 ## A regra de posse
 
 Um disco que fica mais de `PossessionLimitSeconds` (7) em uma metade é **falta**: não há
@@ -127,12 +139,24 @@ gol, mas o disco vai para o outro lado. É a regra do jogo real contra a enrola�
 também garante que um disco parado onde ninguém alcança nunca congela a partida.
 `Match.Warning` expõe a contagem regressiva, mostrada nos últimos 3 segundos.
 
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081135.png" alt="Aviso da regra de posse (últimos 3 segundos)"><br><sub>Aviso da regra de posse (últimos 3 segundos)</sub></td>
+</tr>
+</table>
+
 ## O vórtice
 
 O modificador vórtice soma uma aceleração em volta do centro da mesa, principalmente ao
 longo do círculo (tangente) e um pouco em direção ao centro, sumindo até zero em
 `VortexRadius`. Todo chute que cruza o meio faz curva; o redemoinho de pontos desenhado por
 `TableDrawing.DrawVortex` gira no mesmo sentido da força.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-082306.png" alt="Mesa com vórtice"><br><sub>Mesa com vórtice</sub></td>
+</tr>
+</table>
 
 ## Eventos e reações
 
@@ -159,5 +183,11 @@ fliperama ou estrelas), o placar, a mesa (`TableDrawing.DrawTable`: bordas, supe
 furos de ar, marcações, aberturas dos gols), o vórtice, os rastros e os discos, os tacos
 e, por fim, as mensagens. Tudo é desenhado numa tela virtual de 1280x720 que
 `Renderer.EndFrame` estica até a janela, com faixas pretas.
+
+<table>
+<tr>
+<td align="center"><img src="../media/images/screenshot-20261221-081140.png" alt="Disco com rastro"><br><sub>Disco com rastro</sub></td>
+</tr>
+</table>
 
 Anterior: [1. Arquitetura](../01-architecture/README.pt-BR.md) · Próximo: [3. Receitas](../03-how-to/README.pt-BR.md)
