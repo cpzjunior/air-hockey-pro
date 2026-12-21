@@ -91,6 +91,8 @@ builds the fonts.
 | Menus | Hover, click, wheel | Arrows, Enter, Esc | D-pad, A, B |
 | Pause | — | Esc or P | Start |
 | Fullscreen | — | F11 or Alt+Enter | — |
+| Screenshot | — | F2 | — |
+| Record video (needs ffmpeg) | — | F3 | — |
 
 The mouse is the default and the most natural control; change it in **Options**. Hit the
 puck while your mallet is moving to shoot hard, and use the side walls for bank shots.

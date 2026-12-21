@@ -184,7 +184,7 @@ PowerShell 7 (Windows, Linux o macOS):
 2. Ejecuta `./scripts/publish.ps1` en la raíz del repositorio. Ejecuta las pruebas, publica un
    build Release autocontenido por sistema (el jugador no necesita .NET) y comprime cada uno en
    `artifacts/release/<versión>/`.
-3. Crea la etiqueta `v<versión>` en GitHub y adjunta los zips a la release.
+3. Crea la etiqueta `<versión>` (por ejemplo `1.1.0`, sin "v") en GitHub y adjunta los zips a la release.
 
 Los sistemas por defecto son `win-x64` y `linux-x64`; elige otros con
 `-Runtimes win-x64, linux-x64, osx-arm64`. Los builds Release no incluyen las teclas de debug

@@ -93,6 +93,8 @@ La primera compilación restaura las herramientas de contenido de MonoGame
 | Menús | Pasar el ratón, clic, rueda | Flechas, Enter, Esc | Cruceta, A, B |
 | Pausa | — | Esc o P | Start |
 | Pantalla completa | — | F11 o Alt+Enter | — |
+| Captura de pantalla | — | F2 | — |
+| Grabar vídeo (requiere ffmpeg) | — | F3 | — |
 
 El ratón es el control por defecto y el más natural; cámbialo en **Opciones**. Golpea el
 disco con el mazo en movimiento para tirar fuerte y usa las bandas laterales para tiros de

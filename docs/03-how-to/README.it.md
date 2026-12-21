@@ -184,7 +184,7 @@ che li codifica. Da sapere:
 2. Esegui `./scripts/publish.ps1` dalla radice del repository. Esegue i test, pubblica una
    build Release autonoma per ogni sistema (il giocatore non ha bisogno di .NET) e comprime
    ciascuna in `artifacts/release/<versione>/`.
-3. Crea il tag `v<versione>` su GitHub e allega gli zip alla release.
+3. Crea il tag `<versione>` (per esempio `1.1.0`, senza "v") su GitHub e allega gli zip alla release.
 
 I sistemi predefiniti sono `win-x64` e `linux-x64`; scegline altri con
 `-Runtimes win-x64, linux-x64, osx-arm64`. Le build Release non includono i tasti di debug

@@ -94,6 +94,8 @@ La prima compilazione ripristina gli strumenti di contenuto di MonoGame
 | Menu | Passaggio del mouse, clic, rotella | Frecce, Invio, Esc | Croce, A, B |
 | Pausa | — | Esc o P | Start |
 | Schermo intero | — | F11 o Alt+Invio | — |
+| Screenshot | — | F2 | — |
+| Registrare un video (serve ffmpeg) | — | F3 | — |
 
 Il mouse è il controllo predefinito e il più naturale; cambialo in **Opzioni**. Colpisci il
 disco con la racchetta in movimento per tirare forte e usa le sponde laterali per i tiri di

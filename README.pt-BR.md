@@ -90,6 +90,8 @@ e gera as fontes.
 | Menus | Passar o mouse, clique, rodinha | Setas, Enter, Esc | Direcional, A, B |
 | Pausa | — | Esc ou P | Start |
 | Tela cheia | — | F11 ou Alt+Enter | — |
+| Screenshot | — | F2 | — |
+| Gravar vídeo (precisa do ffmpeg) | — | F3 | — |
 
 O mouse é o controle padrão e o mais natural; troque em **Opções**. Acerte o disco com o
 taco em movimento para chutar forte e use as tabelas laterais para chutes de tabela.
