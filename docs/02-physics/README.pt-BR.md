@@ -77,12 +77,6 @@ uma exponencial (em vez de subtrair um valor fixo) dá o mesmo resultado com o s
 dividido em 60 passos ou em 240 sub-passos. Abaixo de 3 unidades por segundo o disco
 simplesmente para, para evitar um deslizamento invisível sem fim.
 
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082224.png" alt="Rival alienígena com mesa escorregadia"><br><sub>Rival alienígena com mesa escorregadia</sub></td>
-</tr>
-</table>
-
 ## Tabelas e gols
 
 Cada parede reflete a componente da velocidade que aponta para ela e mantém
@@ -128,7 +122,7 @@ taco armado brilha e toca um som diferente, então ninguém é pego de surpresa.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081147.png" alt="Disco com boost (dourado)"><br><sub>Disco com boost (dourado)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215904.png" alt="Disco com boost (dourado)"><br><sub>Disco com boost (dourado)</sub></td>
 </tr>
 </table>
 
@@ -141,7 +135,7 @@ também garante que um disco parado onde ninguém alcança nunca congela a parti
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081135.png" alt="Aviso da regra de posse (últimos 3 segundos)"><br><sub>Aviso da regra de posse (últimos 3 segundos)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-220000.png" alt="Aviso da regra de posse (últimos 3 segundos)"><br><sub>Aviso da regra de posse (últimos 3 segundos)</sub></td>
 </tr>
 </table>
 
@@ -151,12 +145,6 @@ O modificador vórtice soma uma aceleração em volta do centro da mesa, princip
 longo do círculo (tangente) e um pouco em direção ao centro, sumindo até zero em
 `VortexRadius`. Todo chute que cruza o meio faz curva; o redemoinho de pontos desenhado por
 `TableDrawing.DrawVortex` gira no mesmo sentido da força.
-
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082306.png" alt="Mesa com vórtice"><br><sub>Mesa com vórtice</sub></td>
-</tr>
-</table>
 
 ## Eventos e reações
 
@@ -186,7 +174,7 @@ e, por fim, as mensagens. Tudo é desenhado numa tela virtual de 1280x720 que
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081140.png" alt="Disco com rastro"><br><sub>Disco com rastro</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-214926.png" alt="Disco com rastro"><br><sub>Disco com rastro</sub></td>
 </tr>
 </table>
 

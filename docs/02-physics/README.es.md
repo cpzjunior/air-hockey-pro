@@ -79,12 +79,6 @@ Usar una exponencial (en lugar de restar una cantidad fija) da el mismo resultad
 segundo se divide en 60 pasos o en 240 subpasos. Por debajo de 3 unidades por segundo el
 disco simplemente se detiene, para evitar un deslizamiento invisible sin fin.
 
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082224.png" alt="Rival alienígena con mesa resbaladiza"><br><sub>Rival alienígena con mesa resbaladiza</sub></td>
-</tr>
-</table>
-
 ## Bandas y porterías
 
 Cada pared refleja la componente de la velocidad que apunta hacia ella y conserva
@@ -130,7 +124,7 @@ dorado, el mazo armado brilla y suena un sonido distinto, así nadie se lleva un
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081147.png" alt="Disco con boost (dorado)"><br><sub>Disco con boost (dorado)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215904.png" alt="Disco con boost (dorado)"><br><sub>Disco con boost (dorado)</sub></td>
 </tr>
 </table>
 
@@ -143,7 +137,7 @@ además garantiza que un disco quieto donde nadie llega nunca congele la partida
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081135.png" alt="Aviso de la regla de posesión (últimos 3 segundos)"><br><sub>Aviso de la regla de posesión (últimos 3 segundos)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-220000.png" alt="Aviso de la regla de posesión (últimos 3 segundos)"><br><sub>Aviso de la regla de posesión (últimos 3 segundos)</sub></td>
 </tr>
 </table>
 
@@ -153,12 +147,6 @@ El modificador vórtice añade una aceleración alrededor del centro de la mesa,
 lo largo del círculo (tangente) y un poco hacia el centro, que se desvanece hasta cero en
 `VortexRadius`. Todo tiro que cruza el centro se curva; el remolino de puntos que dibuja
 `TableDrawing.DrawVortex` gira en el mismo sentido que la fuerza.
-
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082306.png" alt="Mesa con vórtice"><br><sub>Mesa con vórtice</sub></td>
-</tr>
-</table>
 
 ## Eventos y reacciones
 
@@ -189,7 +177,7 @@ de 1280x720 que `Renderer.EndFrame` escala a la ventana con franjas negras.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081140.png" alt="Disco con su estela"><br><sub>Disco con su estela</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-214926.png" alt="Disco con su estela"><br><sub>Disco con su estela</sub></td>
 </tr>
 </table>
 

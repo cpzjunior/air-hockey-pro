@@ -8,4 +8,4 @@ Brackets have 8 entrants, single elimination, with the player seeded first; CPU-
 
 Debug builds enable F9 (win) and F10 (lose) through the normal match events, so bracket, reputation and trophy behave as in real matches; Release builds exclude them (`GameInfo.IsDebugBuild`). Reset career erases reputation, titles, chapters and the run while keeping the profile.
 
-Illustrations in `docs/media/images/`: chapter screens screenshot-20261221-081423.png, 082010, 082051, 082131, 082216; career and reputation 081417, 081954, 082338; versus, wins and champions 081434, 082203, 081959, 082043, 082127, 082208, 082330; brackets and a career match 081429, 082258, 081443.
+Illustrations in `docs/media/images/`: chapter 1 screen screenshot-20261221-215309.png; career and reputation 215306, 215400; versus and Playcenter champion 215332, 215428; Playcenter bracket 215313; career match screenshot-20261221-220305.png.

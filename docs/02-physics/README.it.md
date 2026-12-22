@@ -78,12 +78,6 @@ Usare un esponenziale (invece di sottrarre una quantità fissa) dà lo stesso ri
 che il secondo sia diviso in 60 passi sia in 240 sotto-passi. Sotto le 3 unità al secondo
 il disco semplicemente si ferma, per evitare uno scivolamento invisibile senza fine.
 
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082224.png" alt="Rivale alieno con tavolo scivoloso"><br><sub>Rivale alieno con tavolo scivoloso</sub></td>
-</tr>
-</table>
-
 ## Sponde e porte
 
 Ogni parete riflette la componente della velocità che punta verso di essa e ne conserva
@@ -131,7 +125,7 @@ così nessuno viene colto di sorpresa.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081147.png" alt="Disco con boost (dorato)"><br><sub>Disco con boost (dorato)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215904.png" alt="Disco con boost (dorato)"><br><sub>Disco con boost (dorato)</sub></td>
 </tr>
 </table>
 
@@ -144,7 +138,7 @@ e garantisce anche che un disco fermo dove nessuno arriva non blocchi mai la par
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081135.png" alt="Avviso della regola del possesso (ultimi 3 secondi)"><br><sub>Avviso della regola del possesso (ultimi 3 secondi)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-220000.png" alt="Avviso della regola del possesso (ultimi 3 secondi)"><br><sub>Avviso della regola del possesso (ultimi 3 secondi)</sub></td>
 </tr>
 </table>
 
@@ -154,12 +148,6 @@ Il modificatore vortice aggiunge un'accelerazione attorno al centro del tavolo, 
 lungo il cerchio (tangente) e un po' verso il centro, che svanisce fino a zero a
 `VortexRadius`. Ogni tiro che attraversa il centro si curva; il mulinello di puntini
 disegnato da `TableDrawing.DrawVortex` gira nello stesso verso della forza.
-
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082306.png" alt="Tavolo con vortice"><br><sub>Tavolo con vortice</sub></td>
-</tr>
-</table>
 
 ## Eventi e reazioni
 
@@ -190,7 +178,7 @@ dischi, le racchette e infine i messaggi. Tutto è disegnato su uno schermo virt
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081140.png" alt="Disco con la scia"><br><sub>Disco con la scia</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-214926.png" alt="Disco con la scia"><br><sub>Disco con la scia</sub></td>
 </tr>
 </table>
 

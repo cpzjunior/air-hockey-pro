@@ -25,13 +25,7 @@ round brings a different physics, ending with the champion's chaos.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081423.png" alt="Chapter 1: the Playcenter"><br><sub>Chapter 1: the Playcenter</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082010.png" alt="Chapter 2: the Underground"><br><sub>Chapter 2: the Underground</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082051.png" alt="Chapter 3: the Pro Circuit"><br><sub>Chapter 3: the Pro Circuit</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082131.png" alt="Chapter 4: the World stage"><br><sub>Chapter 4: the World stage</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082216.png" alt="Chapter 5: beyond the stars"><br><sub>Chapter 5: beyond the stars</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215309.png" alt="Chapter 1: the Playcenter"><br><sub>Chapter 1: the Playcenter</sub></td>
 </tr>
 </table>
 
@@ -62,9 +56,8 @@ bracket, the reputation, the titles and the saved run in one call.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081417.png" alt="Career screen"><br><sub>Career screen</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-081954.png" alt="Win with reputation and a new rank"><br><sub>Win with reputation and a new rank</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082338.png" alt="Completed career (Legend rank)"><br><sub>Completed career (Legend rank)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215306.png" alt="Career screen"><br><sub>Career screen</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215400.png" alt="Win with reputation and a new rank"><br><sub>Win with reputation and a new rank</sub></td>
 </tr>
 </table>
 
@@ -92,17 +85,8 @@ the plot.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081434.png" alt="Rival introduction"><br><sub>Rival introduction</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082203.png" alt="World Championship win"><br><sub>World Championship win</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-081959.png" alt="Playcenter champion"><br><sub>Playcenter champion</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082043.png" alt="Underground champion"><br><sub>Underground champion</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082127.png" alt="Pro Circuit champion"><br><sub>Pro Circuit champion</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082208.png" alt="World Championship champion"><br><sub>World Championship champion</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082330.png" alt="Secret Tournament champion"><br><sub>Secret Tournament champion</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215332.png" alt="Rival introduction"><br><sub>Rival introduction</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215428.png" alt="Playcenter champion"><br><sub>Playcenter champion</sub></td>
 </tr>
 </table>
 
@@ -115,9 +99,8 @@ seed, matches won" and `Bracket.Restore` rebuilds the exact same bracket.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081429.png" alt="Playcenter bracket"><br><sub>Playcenter bracket</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082258.png" alt="Secret Tournament bracket"><br><sub>Secret Tournament bracket</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-081443.png" alt="Career match"><br><sub>Career match</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215313.png" alt="Playcenter bracket"><br><sub>Playcenter bracket</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-220305.png" alt="Career match"><br><sub>Career match</sub></td>
 </tr>
 </table>
 

@@ -36,23 +36,17 @@ costruito così.
 
 ## Screenshot
 
-> Le catture mostrano il gioco in portoghese; cambia la lingua in **Opzioni**.
+> Le catture mostrano il gioco in inglese; cambia la lingua in **Opzioni**.
 
 <table>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081045.png" alt="Menu principale"><br><sub>Menu principale</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081140.png" alt="Disco con la scia"><br><sub>Disco con la scia</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081147.png" alt="Disco con boost (dorato)"><br><sub>Disco con boost (dorato)</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-214916.png" alt="Menu principale"><br><sub>Menu principale</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-214926.png" alt="Disco con la scia"><br><sub>Disco con la scia</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-215904.png" alt="Disco con boost (dorato)"><br><sub>Disco con boost (dorato)</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-082306.png" alt="Tavolo con vortice"><br><sub>Tavolo con vortice</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081337.png" alt="Fine di un set"><br><sub>Fine di un set</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081352.png" alt="Risultato della partita"><br><sub>Risultato della partita</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081417.png" alt="Schermata della carriera"><br><sub>Schermata della carriera</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-082338.png" alt="Carriera completata (titolo Leggenda)"><br><sub>Carriera completata (titolo Leggenda)</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-082330.png" alt="Campione del Torneo Segreto"><br><sub>Campione del Torneo Segreto</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-215400.png" alt="Risultato della partita"><br><sub>Risultato della partita</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-215306.png" alt="Schermata della carriera"><br><sub>Schermata della carriera</sub></td>
 </tr>
 </table>
 
@@ -64,9 +58,9 @@ Clicca su un'immagine per aprire il video.
 
 <table>
 <tr>
-<td align="center"><a href="docs/media/videos/video-20261221-081849.mp4"><img src="docs/media/images/screenshot-20261221-081443.png" alt="Finale del Playcenter contro Token Kid"></a><br><sub>▶ Finale del Playcenter contro Token Kid</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-082356.mp4"><img src="docs/media/images/screenshot-20261221-082224.png" alt="Tavolo scivoloso: quarti del Torneo Segreto"></a><br><sub>▶ Tavolo scivoloso: quarti del Torneo Segreto</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-082443.mp4"><img src="docs/media/images/screenshot-20261221-082306.png" alt="Vortice: semifinale del Torneo Segreto"></a><br><sub>▶ Vortice: semifinale del Torneo Segreto</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-220248.mp4"><img src="docs/media/images/screenshot-20261221-220305.png" alt="Carriera: quarti del Playcenter contro Bruno Campos"></a><br><sub>▶ Carriera: quarti del Playcenter contro Bruno Campos</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-215929.mp4"><img src="docs/media/images/screenshot-20261221-220000.png" alt="Partita rapida con due dischi"></a><br><sub>▶ Partita rapida con due dischi</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-215844.mp4"><img src="docs/media/images/screenshot-20261221-215904.png" alt="Partita rapida con boost"></a><br><sub>▶ Partita rapida con boost</sub></td>
 </tr>
 </table>
 

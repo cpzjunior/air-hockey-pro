@@ -35,12 +35,6 @@ public sealed class MyScene : Scene
 }
 ```
 
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081827.png" alt="Menu de pausa"><br><sub>Menu de pausa</sub></td>
-</tr>
-</table>
-
 ## Adicionar um texto traduzido
 
 1. Adicione a chave em **todos** os arquivos de `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -68,7 +62,7 @@ public sealed class MyScene : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081103.png" alt="Opções"><br><sub>Opções</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-214919.png" alt="Opções"><br><sub>Opções</sub></td>
 </tr>
 </table>
 
@@ -85,7 +79,7 @@ public sealed class MyScene : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081128.png" alt="Partida rápida configurável"><br><sub>Partida rápida configurável</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-214921.png" alt="Partida rápida configurável"><br><sub>Partida rápida configurável</sub></td>
 </tr>
 </table>
 
@@ -167,8 +161,8 @@ codifica. Pontos importantes:
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081045.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
-<td align="center"><a href="../media/videos/video-20261221-081849.mp4"><img src="../media/images/screenshot-20261221-081443.png" alt="Final do Playcenter contra Token Kid"></a><br><sub>▶ Final do Playcenter contra Token Kid</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-214916.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
+<td align="center"><a href="../media/videos/video-20261221-220248.mp4"><img src="../media/images/screenshot-20261221-220305.png" alt="Carreira: quartas do Playcenter contra Bruno Campos"></a><br><sub>▶ Carreira: quartas do Playcenter contra Bruno Campos</sub></td>
 </tr>
 </table>
 

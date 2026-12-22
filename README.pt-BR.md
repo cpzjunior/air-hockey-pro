@@ -34,21 +34,17 @@ construído assim.
 
 ## Screenshots
 
+> As capturas mostram o jogo em inglês; troque o idioma em **Opções**.
+
 <table>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081045.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081140.png" alt="Disco com rastro"><br><sub>Disco com rastro</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081147.png" alt="Disco com boost (dourado)"><br><sub>Disco com boost (dourado)</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-214916.png" alt="Menu principal"><br><sub>Menu principal</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-214926.png" alt="Disco com rastro"><br><sub>Disco com rastro</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-215904.png" alt="Disco com boost (dourado)"><br><sub>Disco com boost (dourado)</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-082306.png" alt="Mesa com vórtice"><br><sub>Mesa com vórtice</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081337.png" alt="Fim de set"><br><sub>Fim de set</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081352.png" alt="Resultado da partida"><br><sub>Resultado da partida</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081417.png" alt="Tela da carreira"><br><sub>Tela da carreira</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-082338.png" alt="Carreira completa (título Lenda)"><br><sub>Carreira completa (título Lenda)</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-082330.png" alt="Campeão do Torneio Secreto"><br><sub>Campeão do Torneio Secreto</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-215400.png" alt="Resultado da partida"><br><sub>Resultado da partida</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-215306.png" alt="Tela da carreira"><br><sub>Tela da carreira</sub></td>
 </tr>
 </table>
 
@@ -60,9 +56,9 @@ Clique numa imagem para abrir o vídeo.
 
 <table>
 <tr>
-<td align="center"><a href="docs/media/videos/video-20261221-081849.mp4"><img src="docs/media/images/screenshot-20261221-081443.png" alt="Final do Playcenter contra Token Kid"></a><br><sub>▶ Final do Playcenter contra Token Kid</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-082356.mp4"><img src="docs/media/images/screenshot-20261221-082224.png" alt="Mesa escorregadia: quartas do Torneio Secreto"></a><br><sub>▶ Mesa escorregadia: quartas do Torneio Secreto</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-082443.mp4"><img src="docs/media/images/screenshot-20261221-082306.png" alt="Vórtice: semifinal do Torneio Secreto"></a><br><sub>▶ Vórtice: semifinal do Torneio Secreto</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-220248.mp4"><img src="docs/media/images/screenshot-20261221-220305.png" alt="Carreira: quartas do Playcenter contra Bruno Campos"></a><br><sub>▶ Carreira: quartas do Playcenter contra Bruno Campos</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-215929.mp4"><img src="docs/media/images/screenshot-20261221-220000.png" alt="Partida rápida com dois discos"></a><br><sub>▶ Partida rápida com dois discos</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-215844.mp4"><img src="docs/media/images/screenshot-20261221-215904.png" alt="Partida rápida com boost"></a><br><sub>▶ Partida rápida com boost</sub></td>
 </tr>
 </table>
 

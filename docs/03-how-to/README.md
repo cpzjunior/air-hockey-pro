@@ -35,12 +35,6 @@ public sealed class MyScene : Scene
 }
 ```
 
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081827.png" alt="Pause menu"><br><sub>Pause menu</sub></td>
-</tr>
-</table>
-
 ## Add a translated text
 
 1. Add the key to **every** file in `Content/Lang/` (`en`, `pt-BR`, `es`, `it`, `de`).
@@ -67,7 +61,7 @@ public sealed class MyScene : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081103.png" alt="Options"><br><sub>Options</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-214919.png" alt="Options"><br><sub>Options</sub></td>
 </tr>
 </table>
 
@@ -84,7 +78,7 @@ public sealed class MyScene : Scene
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081128.png" alt="Customizable quick match"><br><sub>Customizable quick match</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-214921.png" alt="Customizable quick match"><br><sub>Customizable quick match</sub></td>
 </tr>
 </table>
 
@@ -164,8 +158,8 @@ process, which encodes them. Things to know:
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081045.png" alt="Main menu"><br><sub>Main menu</sub></td>
-<td align="center"><a href="../media/videos/video-20261221-081849.mp4"><img src="../media/images/screenshot-20261221-081443.png" alt="Playcenter final against Token Kid"></a><br><sub>▶ Playcenter final against Token Kid</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-214916.png" alt="Main menu"><br><sub>Main menu</sub></td>
+<td align="center"><a href="../media/videos/video-20261221-220248.mp4"><img src="../media/images/screenshot-20261221-220305.png" alt="Career: Playcenter quarterfinal against Bruno Campos"></a><br><sub>▶ Career: Playcenter quarterfinal against Bruno Campos</sub></td>
 </tr>
 </table>
 

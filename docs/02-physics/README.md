@@ -76,12 +76,6 @@ an exponential (instead of subtracting a fixed amount) gives the same result whe
 second is split into 60 steps or 240 sub-steps. Below 3 units per second the puck simply
 stops, to avoid endless invisible drift.
 
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082224.png" alt="Alien rival with a slippery table"><br><sub>Alien rival with a slippery table</sub></td>
-</tr>
-</table>
-
 ## Walls and goals
 
 Each wall reflects the velocity component that points into it and keeps
@@ -126,7 +120,7 @@ gold, the armed mallet glows and a different sound plays, so nobody is caught by
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081147.png" alt="Boosted puck (gold)"><br><sub>Boosted puck (gold)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215904.png" alt="Boosted puck (gold)"><br><sub>Boosted puck (gold)</sub></td>
 </tr>
 </table>
 
@@ -139,7 +133,7 @@ freezes the match. `Match.Warning` exposes the countdown, shown for the last 3 s
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081135.png" alt="Possession rule warning (last 3 seconds)"><br><sub>Possession rule warning (last 3 seconds)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-220000.png" alt="Possession rule warning (last 3 seconds)"><br><sub>Possession rule warning (last 3 seconds)</sub></td>
 </tr>
 </table>
 
@@ -149,12 +143,6 @@ The vortex modifier adds an acceleration around the center of the table, mostly 
 circle (tangent) and a little toward the center, fading to zero at `VortexRadius`. Every
 shot that crosses the middle is bent; the swirl of dots drawn by `TableDrawing.DrawVortex`
 turns the same way as the force.
-
-<table>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082306.png" alt="Vortex table"><br><sub>Vortex table</sub></td>
-</tr>
-</table>
 
 ## Events and feedback
 
@@ -183,7 +171,7 @@ vortex, puck trails and pucks, mallets, and finally messages. Everything is draw
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081140.png" alt="Puck with its trail"><br><sub>Puck with its trail</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-214926.png" alt="Puck with its trail"><br><sub>Puck with its trail</sub></td>
 </tr>
 </table>
 

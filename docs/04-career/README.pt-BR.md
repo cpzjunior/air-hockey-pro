@@ -26,13 +26,7 @@ final, então cada rodada traz uma física diferente, terminando no caos do camp
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081423.png" alt="Capítulo 1: o Playcenter"><br><sub>Capítulo 1: o Playcenter</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082010.png" alt="Capítulo 2: o Underground"><br><sub>Capítulo 2: o Underground</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082051.png" alt="Capítulo 3: o Circuito"><br><sub>Capítulo 3: o Circuito</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082131.png" alt="Capítulo 4: o Palco Mundial"><br><sub>Capítulo 4: o Palco Mundial</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082216.png" alt="Capítulo 5: além das estrelas"><br><sub>Capítulo 5: além das estrelas</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215309.png" alt="Capítulo 1: o Playcenter"><br><sub>Capítulo 1: o Playcenter</sub></td>
 </tr>
 </table>
 
@@ -63,9 +57,8 @@ chaveamento, a reputação, os títulos e a etapa salva em uma única chamada.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081417.png" alt="Tela da carreira"><br><sub>Tela da carreira</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-081954.png" alt="Vitória com reputação e novo título"><br><sub>Vitória com reputação e novo título</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082338.png" alt="Carreira completa (título Lenda)"><br><sub>Carreira completa (título Lenda)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215306.png" alt="Tela da carreira"><br><sub>Tela da carreira</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215400.png" alt="Vitória com reputação e novo título"><br><sub>Vitória com reputação e novo título</sub></td>
 </tr>
 </table>
 
@@ -94,17 +87,8 @@ enredo.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081434.png" alt="Apresentação do rival"><br><sub>Apresentação do rival</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082203.png" alt="Vitória no Campeonato Mundial"><br><sub>Vitória no Campeonato Mundial</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-081959.png" alt="Campeão do Playcenter"><br><sub>Campeão do Playcenter</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082043.png" alt="Campeão do Underground"><br><sub>Campeão do Underground</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082127.png" alt="Campeão do Circuito Profissional"><br><sub>Campeão do Circuito Profissional</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082208.png" alt="Campeão do Campeonato Mundial"><br><sub>Campeão do Campeonato Mundial</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082330.png" alt="Campeão do Torneio Secreto"><br><sub>Campeão do Torneio Secreto</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215332.png" alt="Apresentação do rival"><br><sub>Apresentação do rival</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215428.png" alt="Campeão do Playcenter"><br><sub>Campeão do Playcenter</sub></td>
 </tr>
 </table>
 
@@ -117,9 +101,8 @@ semente, partidas vencidas" e `Bracket.Restore` reconstrói exatamente o mesmo c
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081429.png" alt="Chaveamento do Playcenter"><br><sub>Chaveamento do Playcenter</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082258.png" alt="Chaveamento do Torneio Secreto"><br><sub>Chaveamento do Torneio Secreto</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-081443.png" alt="Partida da carreira"><br><sub>Partida da carreira</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215313.png" alt="Chaveamento do Playcenter"><br><sub>Chaveamento do Playcenter</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-220305.png" alt="Partida da carreira"><br><sub>Partida da carreira</sub></td>
 </tr>
 </table>
 

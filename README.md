@@ -33,23 +33,15 @@ this way.
 
 ## Screenshots
 
-> The captures show the game in Portuguese; switch the language in **Options**.
-
 <table>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081045.png" alt="Main menu"><br><sub>Main menu</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081140.png" alt="Puck with its trail"><br><sub>Puck with its trail</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081147.png" alt="Boosted puck (gold)"><br><sub>Boosted puck (gold)</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-214916.png" alt="Main menu"><br><sub>Main menu</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-214926.png" alt="Puck with its trail"><br><sub>Puck with its trail</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-215904.png" alt="Boosted puck (gold)"><br><sub>Boosted puck (gold)</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-082306.png" alt="Vortex table"><br><sub>Vortex table</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081337.png" alt="End of a set"><br><sub>End of a set</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081352.png" alt="Match result"><br><sub>Match result</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/media/images/screenshot-20261221-081417.png" alt="Career screen"><br><sub>Career screen</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-082338.png" alt="Completed career (Legend rank)"><br><sub>Completed career (Legend rank)</sub></td>
-<td align="center"><img src="docs/media/images/screenshot-20261221-082330.png" alt="Secret Tournament champion"><br><sub>Secret Tournament champion</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-215400.png" alt="Match result"><br><sub>Match result</sub></td>
+<td align="center"><img src="docs/media/images/screenshot-20261221-215306.png" alt="Career screen"><br><sub>Career screen</sub></td>
 </tr>
 </table>
 
@@ -61,9 +53,9 @@ Click an image to open the video.
 
 <table>
 <tr>
-<td align="center"><a href="docs/media/videos/video-20261221-081849.mp4"><img src="docs/media/images/screenshot-20261221-081443.png" alt="Playcenter final against Token Kid"></a><br><sub>▶ Playcenter final against Token Kid</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-082356.mp4"><img src="docs/media/images/screenshot-20261221-082224.png" alt="Slippery table: Secret Tournament quarterfinal"></a><br><sub>▶ Slippery table: Secret Tournament quarterfinal</sub></td>
-<td align="center"><a href="docs/media/videos/video-20261221-082443.mp4"><img src="docs/media/images/screenshot-20261221-082306.png" alt="Vortex: Secret Tournament semifinal"></a><br><sub>▶ Vortex: Secret Tournament semifinal</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-220248.mp4"><img src="docs/media/images/screenshot-20261221-220305.png" alt="Career: Playcenter quarterfinal against Bruno Campos"></a><br><sub>▶ Career: Playcenter quarterfinal against Bruno Campos</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-215929.mp4"><img src="docs/media/images/screenshot-20261221-220000.png" alt="Quick match with two pucks"></a><br><sub>▶ Quick match with two pucks</sub></td>
+<td align="center"><a href="docs/media/videos/video-20261221-215844.mp4"><img src="docs/media/images/screenshot-20261221-215904.png" alt="Quick match with boost"></a><br><sub>▶ Quick match with boost</sub></td>
 </tr>
 </table>
 

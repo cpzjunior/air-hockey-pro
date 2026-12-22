@@ -27,13 +27,7 @@ con el caos del campeón.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081423.png" alt="Capítulo 1: el Playcenter"><br><sub>Capítulo 1: el Playcenter</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082010.png" alt="Capítulo 2: el Underground"><br><sub>Capítulo 2: el Underground</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082051.png" alt="Capítulo 3: el Circuito"><br><sub>Capítulo 3: el Circuito</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082131.png" alt="Capítulo 4: el escenario mundial"><br><sub>Capítulo 4: el escenario mundial</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082216.png" alt="Capítulo 5: más allá de las estrellas"><br><sub>Capítulo 5: más allá de las estrellas</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215309.png" alt="Capítulo 1: el Playcenter"><br><sub>Capítulo 1: el Playcenter</sub></td>
 </tr>
 </table>
 
@@ -64,9 +58,8 @@ cuadro, la reputación, los títulos y la etapa guardada en una sola llamada.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081417.png" alt="Pantalla de la carrera"><br><sub>Pantalla de la carrera</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-081954.png" alt="Victoria con reputación y nuevo título"><br><sub>Victoria con reputación y nuevo título</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082338.png" alt="Carrera completa (título Leyenda)"><br><sub>Carrera completa (título Leyenda)</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215306.png" alt="Pantalla de la carrera"><br><sub>Pantalla de la carrera</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215400.png" alt="Victoria con reputación y nuevo título"><br><sub>Victoria con reputación y nuevo título</sub></td>
 </tr>
 </table>
 
@@ -95,17 +88,8 @@ conservan sus frases fijas: forman parte de la trama.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081434.png" alt="Presentación del rival"><br><sub>Presentación del rival</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082203.png" alt="Victoria en el Campeonato Mundial"><br><sub>Victoria en el Campeonato Mundial</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-081959.png" alt="Campeón del Playcenter"><br><sub>Campeón del Playcenter</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082043.png" alt="Campeón del Underground"><br><sub>Campeón del Underground</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082127.png" alt="Campeón del Circuito Profesional"><br><sub>Campeón del Circuito Profesional</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082208.png" alt="Campeón del Campeonato Mundial"><br><sub>Campeón del Campeonato Mundial</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../media/images/screenshot-20261221-082330.png" alt="Campeón del Torneo Secreto"><br><sub>Campeón del Torneo Secreto</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215332.png" alt="Presentación del rival"><br><sub>Presentación del rival</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215428.png" alt="Campeón del Playcenter"><br><sub>Campeón del Playcenter</sub></td>
 </tr>
 </table>
 
@@ -119,9 +103,8 @@ exactamente el mismo cuadro.
 
 <table>
 <tr>
-<td align="center"><img src="../media/images/screenshot-20261221-081429.png" alt="Cuadro del Playcenter"><br><sub>Cuadro del Playcenter</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-082258.png" alt="Cuadro del Torneo Secreto"><br><sub>Cuadro del Torneo Secreto</sub></td>
-<td align="center"><img src="../media/images/screenshot-20261221-081443.png" alt="Partido de la carrera"><br><sub>Partido de la carrera</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-215313.png" alt="Cuadro del Playcenter"><br><sub>Cuadro del Playcenter</sub></td>
+<td align="center"><img src="../media/images/screenshot-20261221-220305.png" alt="Partido de la carrera"><br><sub>Partido de la carrera</sub></td>
 </tr>
 </table>
 
