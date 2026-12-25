@@ -276,5 +276,6 @@
   "capture.recordingStarted": "Grabando... F3 para detener",
   "capture.videoSaved": "Vídeo guardado",
   "capture.ffmpegMissing": "ffmpeg no encontrado: instálalo para grabar",
-  "capture.failed": "Error en la captura"
+  "capture.failed": "Error en la captura",
+  "saves.temporary": "Las partidas están en una carpeta temporal y pueden perderse"
 }

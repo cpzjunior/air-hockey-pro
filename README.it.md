@@ -1,7 +1,7 @@
 | 🇺🇸 [en](README.md) | 🇪🇸 [es](README.es.md) | 🇮🇹 [it](README.it.md) | 🇧🇷 [pt-BR](README.pt-BR.md) | 🤖 [ai](README.ai.md) |
 |---|---|---|---|---|
 
-# Air Hockey Pro
+# Air Hockey Pro: The Path to Glory
 
 Un gioco arcade di air hockey realizzato con MonoGame (C#/.NET). Parti dalla sala giochi
 del centro commerciale e arriva al circuito professionistico, al palco mondiale e a un
@@ -116,7 +116,7 @@ nullable reference types e **documentazione XML obbligatoria** per ogni membro p
 
 ## Release
 
-`scripts/publish.ps1` esegue i test e genera uno zip autonomo per sistema in
+`scripts/publish.ps1` esegue i test e genera un pacchetto autonomo per sistema in
 `artifacts/release/<versione>/` ([dettagli](docs/03-how-to/README.it.md#pubblicare-una-release)).
 
 ## Contributi e licenza

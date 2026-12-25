@@ -276,5 +276,6 @@
   "capture.recordingStarted": "Aufnahme... F3 zum Beenden",
   "capture.videoSaved": "Video gespeichert",
   "capture.ffmpegMissing": "ffmpeg nicht gefunden: zum Aufnehmen installieren",
-  "capture.failed": "Aufnahme fehlgeschlagen"
+  "capture.failed": "Aufnahme fehlgeschlagen",
+  "saves.temporary": "Spielstände liegen in einem temporären Ordner und können verloren gehen"
 }

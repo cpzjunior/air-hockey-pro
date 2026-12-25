@@ -170,19 +170,25 @@ che li codifica. Da sapere:
 
 ## Pubblicare una release
 
-`scripts/publish.ps1` crea i pacchetti che i giocatori scaricano. Funziona con PowerShell 7
+`scripts/publish.ps1` crea i pacchetti che i giocatori scaricano. Funziona con PowerShell 7.4+
 (Windows, Linux o macOS):
 
 1. Cambia la versione in **due** punti: `<Version>` in `AirHockeyPro.csproj` e
    `GameInfo.Version` (mostrata nel menu). Lo script si ferma se non coincidono.
 2. Esegui `./scripts/publish.ps1` dalla radice del repository. Esegue i test, pubblica una
-   build Release autonoma per ogni sistema (il giocatore non ha bisogno di .NET) e comprime
-   ciascuna in `artifacts/release/<versione>/`.
-3. Crea il tag `<versione>` (per esempio `1.1.0`, senza "v") su GitHub e allega gli zip alla release.
+   build Release autonoma per ogni sistema (il giocatore non ha bisogno di .NET) e crea
+   un pacchetto per ciascuna in `artifacts/release/<versione>/`.
+3. Crea il tag `v<versione>` (per esempio `v1.2.0`) su GitHub e allega i pacchetti alla release.
 
-I sistemi predefiniti sono `win-x64` e `linux-x64`; scegline altri con
-`-Runtimes win-x64, linux-x64, osx-arm64`. Le build Release non includono i tasti di debug
-(F9/F10). Gli zip creati su Windows perdono il permesso di esecuzione Unix, quindi su Linux
-si esegue `chmod +x AirHockeyPro` una volta.
+Per impostazione predefinita si pubblicano tutti i sistemi desktop supportati da MonoGame:
+Windows, Linux e macOS, ciascuno in x64 e ARM64. Scegline meno con
+`-Runtimes win-x64, linux-x64`. Le build Release non includono i tasti di debug (F9/F10). I
+pacchetti per Windows sono `.zip`; quelli per Linux e macOS sono `.tar.gz`, che conserva il
+permesso di eseguire il gioco. La build per macOS non è autenticata da Apple, quindi al primo
+avvio il giocatore deve autorizzarla nelle impostazioni di privacy e sicurezza del sistema.
+
+Lo script viene dalla skill e trova da solo il progetto, il nome e la versione. Le opzioni
+`-Web` e `-Android` richiedono un progetto per quella piattaforma, che questo gioco non ha
+ancora.
 
 Precedente: [2. La vita di un frame e la fisica](../02-physics/README.it.md) · Successivo: [4. Design della carriera](../04-career/README.it.md)

@@ -276,5 +276,6 @@
   "capture.recordingStarted": "Registrazione... F3 per fermare",
   "capture.videoSaved": "Video salvato",
   "capture.ffmpegMissing": "ffmpeg non trovato: installalo per registrare",
-  "capture.failed": "Cattura non riuscita"
+  "capture.failed": "Cattura non riuscita",
+  "saves.temporary": "I salvataggi sono in una cartella temporanea e possono andare persi"
 }
