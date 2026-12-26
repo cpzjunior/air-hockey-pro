@@ -120,12 +120,13 @@ public sealed class MatchScene : Scene
             return;
         }
 
-        if (Input.Pause && _match.Phase != MatchPhase.Finished)
+        if (Input.Pause || PauseButtonTapped())
         {
-            _paused = true;
-            _pauseMenu.Select(0);
-            Services.Audio.Play(SoundCue.MenuBack);
-            return;
+            Pause();
+            if (_paused)
+            {
+                return;
+            }
         }
 
         if (GameInfo.IsDebugBuild && _match.Phase != MatchPhase.Finished && (Input.DebugForceWin || Input.DebugForceLoss))
@@ -173,6 +174,7 @@ public sealed class MatchScene : Scene
         TableDrawing.DrawMallet(renderer, _match.GetMallet(Side.Right), renderer.Theme.Opponent, _rightFlash, shake);
         DrawPossessionWarning(renderer);
         DrawPhaseMessages(renderer);
+        DrawTouchControls(renderer);
 
         if (GameInfo.IsDebugBuild)
         {
@@ -259,6 +261,61 @@ public sealed class MatchScene : Scene
         {
             _shake = MathF.Max(_shake, strength);
         }
+    }
+
+    /// <summary>Opens the pause menu, unless the match is over or already paused.</summary>
+    public void Pause()
+    {
+        if (_paused || _match.Phase == MatchPhase.Finished)
+        {
+            return;
+        }
+
+        _paused = true;
+        _pauseMenu.Select(0);
+        Services.Audio.Play(SoundCue.MenuBack);
+    }
+
+    /// <summary>True if the touch controls are on the screen.</summary>
+    private bool ShowsTouchControls => Services.Settings.Control == ControlScheme.Touch || Input.UsingTouch;
+
+    /// <summary>True on the frame a finger taps the pause button.</summary>
+    private bool PauseButtonTapped()
+    {
+        foreach (var touch in Input.Touches)
+        {
+            if (touch.Started && TouchLayout.IsOnPause(touch.Position))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>The pause button and, when the finger drives the mallet, the boost button.</summary>
+    private void DrawTouchControls(Renderer renderer)
+    {
+        if (!ShowsTouchControls)
+        {
+            return;
+        }
+
+        var theme = renderer.Theme;
+        renderer.FillCircle(TouchLayout.Pause, TouchLayout.PauseRadius, theme.Panel);
+        renderer.FillRect(TouchLayout.Pause.X - 8f, TouchLayout.Pause.Y - 9f, 6f, 18f, theme.Text);
+        renderer.FillRect(TouchLayout.Pause.X + 2f, TouchLayout.Pause.Y - 9f, 6f, 18f, theme.Text);
+
+        if (!_match.Rules.BoostEnabled || Services.Settings.Control != ControlScheme.Touch)
+        {
+            return;
+        }
+
+        // Faint while charging, bright when it can be used: it sits over the table.
+        var ready = _match.BoostMeter(Side.Left) >= 1f || _match.IsBoostArmed(Side.Left);
+        var strength = ready ? 0.75f + 0.15f * MathF.Sin(_time * 10f) : 0.18f;
+        renderer.FillCircle(TouchLayout.Boost, TouchLayout.BoostRadius, theme.Accent * strength);
+        renderer.DrawTextCentered(renderer.UiFont, Text.Get("match.boostArmed"), TouchLayout.Boost, ready ? theme.Background : theme.TextDim, 0.6f);
     }
 
     /// <summary>Leaves the pause menu.</summary>
@@ -352,6 +409,7 @@ public sealed class MatchScene : Scene
     {
         ControlScheme.Keyboard => "boost.key.keyboard",
         ControlScheme.Gamepad => "boost.key.gamepad",
+        ControlScheme.Touch => "boost.key.touch",
         _ => "boost.key.mouse",
     };
 
@@ -491,7 +549,7 @@ public sealed class MatchScene : Scene
             : Text.Format("match.setLost", last.Number, _setup.OpponentName);
         renderer.DrawText(renderer.UiFont, title, new Vector2(640f, 280f), playerWon ? Services.PlayerColor : theme.Opponent, TextAlign.Center);
         renderer.DrawText(renderer.TitleFont, $"{last.LeftPoints} - {last.RightPoints}", new Vector2(640f, 330f), theme.Text, TextAlign.Center);
-        renderer.DrawText(renderer.UiFont, Text.Get("match.continue"), new Vector2(640f, 450f), theme.TextDim, TextAlign.Center, 0.75f);
+        renderer.DrawText(renderer.UiFont, Services.Hint("match.continue"), new Vector2(640f, 450f), theme.TextDim, TextAlign.Center, 0.75f);
     }
 
     /// <summary>Decoration of the arena, drawn behind everything else.</summary>

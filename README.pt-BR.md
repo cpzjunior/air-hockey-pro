@@ -64,8 +64,16 @@ Clique numa imagem para abrir o vídeo.
 
 ## Requisitos
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Windows, Linux ou macOS (MonoGame DesktopGL)
+O jogo de desktop só precisa do [.NET 10 SDK](https://dotnet.microsoft.com/download). As outras
+versões são opcionais:
+
+| Versão | Projeto | MonoGame | O que instalar além do .NET |
+|---|---|---|---|
+| Desktop (Windows, Linux, macOS) | `src/AirHockeyPro` | DesktopGL 3.8.6.1 | Nada |
+| Navegador | `src/AirHockeyPro.Web` | WebGL2 3.8.7-preview.1 (uma prévia) | Workload `wasm-tools` |
+| Android 9 ou mais novo | `src/AirHockeyPro.Android` | Android 3.8.6.1 | Workload `android`, Android SDK e um JDK |
+
+Os comandos estão em [Gerar as versões de navegador e Android](docs/03-how-to/README.pt-BR.md#gerar-as-versões-de-navegador-e-android).
 
 ## Executar
 
@@ -79,15 +87,15 @@ e gera as fontes.
 
 ## Como jogar
 
-| | Mouse | Teclado | Gamepad |
-|---|---|---|---|
-| Mover o taco | Mova o mouse | WASD ou setas | Analógico esquerdo ou direcional |
-| Boost (com a barra cheia) | Clique esquerdo | Espaço | A ou X |
-| Menus | Passar o mouse, clique, rodinha | Setas, Enter, Esc | Direcional, A, B |
-| Pausa | — | Esc ou P | Start |
-| Tela cheia | — | F11 ou Alt+Enter | — |
-| Screenshot | — | F2 | — |
-| Gravar vídeo (precisa do ffmpeg) | — | F3 | — |
+| | Mouse | Teclado | Gamepad | Toque |
+|---|---|---|---|---|
+| Mover o taco | Mova o mouse | WASD ou setas | Analógico esquerdo ou direcional | Arraste o dedo |
+| Boost (com a barra cheia) | Clique esquerdo | Espaço | A ou X | Botão BOOST |
+| Menus | Passar o mouse, clique, rodinha | Setas, Enter, Esc | Direcional, A, B | Botões na tela, ou dois toques na linha |
+| Pausa | — | Esc ou P | Start | Botão no canto |
+| Tela cheia | — | F11 ou Alt+Enter | — | — |
+| Screenshot | — | F2 | — | — |
+| Gravar vídeo (precisa do ffmpeg) | — | F3 | — | — |
 
 O mouse é o controle padrão e o mais natural; troque em **Opções**. Acerte o disco com o
 taco em movimento para chutar forte e use as tabelas laterais para chutes de tabela.

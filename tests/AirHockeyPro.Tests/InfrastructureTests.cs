@@ -171,8 +171,10 @@ public class JsonFileStoreTests : IDisposable
 
     private string FilePath(string name) => Path.Combine(_directory, name);
 
+    private FileSaves Storage() => new(new SaveFolder(_directory, IsTemporary: false));
+
     private JsonFileStore<GameSettings> SettingsStore() =>
-        new(FilePath("settings.json"), settings => settings.Sanitize(LanguageCatalog.Codes));
+        new(Storage(), "settings.json", settings => settings.Sanitize(LanguageCatalog.Codes));
 
     public void Dispose()
     {
@@ -252,7 +254,7 @@ public class JsonFileStoreTests : IDisposable
     [Fact]
     public void Career_round_trip_keeps_profile_reputation_titles_chapters_and_run()
     {
-        var store = new JsonFileStore<CareerProgress>(FilePath("career.json"));
+        var store = new JsonFileStore<CareerProgress>(Storage(), "career.json");
         var career = new CareerProgress { Profile = new PlayerProfile("Ana", "BR"), Reputation = 95 };
         career.Titles.Add(CareerStage.Playcenter);
         career.SeenChapters.Add(CareerStage.Underground);
@@ -267,6 +269,36 @@ public class JsonFileStoreTests : IDisposable
         Assert.Equal(new[] { CareerStage.Underground }, loaded.SeenChapters);
         Assert.Equal(42, loaded.CurrentRun!.Seed);
         Assert.Equal(1, loaded.CurrentRun.RoundsWon);
+    }
+
+    [Fact]
+    public void Saves_of_version_1_2_still_load()
+    {
+        Directory.CreateDirectory(_directory);
+        File.WriteAllText(FilePath("settings.json"), """
+            {
+              "Language": "pt-BR", "MasterVolume": 80, "MusicVolume": 60, "SfxVolume": 80,
+              "Control": "Keyboard", "Fullscreen": true, "Theme": "Sunset", "MalletColor": "Lime",
+              "VisualEffects": true, "QuickMatch": { "PointsPerSet": 7, "Modifier": "Vortex" }
+            }
+            """);
+        File.WriteAllText(FilePath("career.json"), """
+            {
+              "Profile": { "Name": "Ana", "CountryCode": "BR" }, "Reputation": 40,
+              "Titles": [ "Playcenter" ], "SeenChapters": [ "Playcenter", "Underground" ],
+              "CurrentRun": { "Stage": "Underground", "Seed": 1840211, "RoundsWon": 1 }
+            }
+            """);
+
+        var settings = SettingsStore().Load();
+        var career = new JsonFileStore<CareerProgress>(Storage(), "career.json").Load();
+
+        Assert.Equal(ControlScheme.Keyboard, settings.Control);
+        Assert.Equal(ThemeId.Sunset, settings.Theme);
+        Assert.Equal(TableModifier.Vortex, settings.QuickMatch.Modifier);
+        Assert.Equal(new PlayerProfile("Ana", "BR"), career.Profile);
+        Assert.Equal(new[] { CareerStage.Playcenter }, career.Titles);
+        Assert.Equal(1840211, career.CurrentRun!.Seed);
     }
 
     [Fact]
@@ -331,7 +363,7 @@ public class SaveFolderTests : IDisposable
     public void Without_any_place_saves_are_temporary_but_still_work()
     {
         var folder = SaveFolder.Choose(new[] { () => string.Empty }, Place("temporary"));
-        var store = new JsonFileStore<GameSettings>(folder.PathOf("settings.json"));
+        var store = new JsonFileStore<GameSettings>(new FileSaves(folder), "settings.json");
 
         store.Save(new GameSettings { MusicVolume = 10 });
 

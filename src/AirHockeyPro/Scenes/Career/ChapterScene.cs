@@ -78,7 +78,7 @@ public sealed class ChapterScene : Scene
 
         if (VisibleLetters() >= Text.Get($"chapter.{_stage}.text").Length)
         {
-            ScreenDrawing.DrawFooter(renderer, Text.Get("chapter.continue"), 620f);
+            ScreenDrawing.DrawFooter(renderer, Services.Hint("chapter.continue"), 620f);
         }
     }
 

@@ -57,7 +57,8 @@ Why it matters:
 | `Scenes/Career/` | Career hub, chapters, face-off, bracket, trophy, profile | Application |
 | `UI/` | The `Menu` widget used by every screen | UI components |
 | `Rendering/` | Drawing primitives and text, color themes, table position | Infrastructure (output) |
-| `Input/` | Keyboard, mouse, gamepad and typed text | Infrastructure (input) |
+| `Input/` | Keyboard, mouse, gamepad, touch and typed text | Infrastructure (input) |
+| `Platform/` | What changes between desktop, browser and Android | Adapters (ports) |
 | `Audio/`, `Audio/Music/` | Sound effects and music synthesized in code | Infrastructure |
 | `Localization/` | Translations loaded from `Content/Lang/*.json` | Infrastructure |
 | `Settings/` | Preferences and career saved as JSON | Infrastructure (persistence) |
@@ -65,6 +66,21 @@ Why it matters:
 
 There is a single game project: layers are separated by folder and namespace, not by
 assembly. That is enough for a game this size and keeps the build simple.
+
+## One game, several platforms
+
+`Platform/IGamePlatform.cs` lists everything that changes between systems: where the saves go,
+whether the game can quit, which controls exist, how a name is typed. Scenes ask it questions
+("can I quit?") and never check which system they run on.
+
+| Project | Platform class | Saves | Left out |
+|---|---|---|---|
+| `src/AirHockeyPro` | `DesktopPlatform` | Files | — |
+| `src/AirHockeyPro.Web` | `WebPlatform` | The browser's `localStorage` | Captures, "Quit" |
+| `src/AirHockeyPro.Android` | `AndroidPlatform` | Files of the app | Captures, window options |
+
+The web and Android projects include the source files of the desktop project, instead of
+referencing a library, because each one compiles against a different MonoGame package.
 
 ## Two coordinate systems
 

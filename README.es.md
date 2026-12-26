@@ -65,8 +65,16 @@ Haz clic en una imagen para abrir el vídeo.
 
 ## Requisitos
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Windows, Linux o macOS (MonoGame DesktopGL)
+El juego de escritorio solo necesita el [.NET 10 SDK](https://dotnet.microsoft.com/download). Las
+otras versiones son opcionales:
+
+| Versión | Proyecto | MonoGame | Qué instalar además de .NET |
+|---|---|---|---|
+| Escritorio (Windows, Linux, macOS) | `src/AirHockeyPro` | DesktopGL 3.8.6.1 | Nada |
+| Navegador | `src/AirHockeyPro.Web` | WebGL2 3.8.7-preview.1 (versión preliminar) | Workload `wasm-tools` |
+| Android 9 o posterior | `src/AirHockeyPro.Android` | Android 3.8.6.1 | Workload `android`, Android SDK y un JDK |
+
+Los comandos están en [Generar las versiones de navegador y Android](docs/03-how-to/README.es.md#generar-las-versiones-de-navegador-y-android).
 
 ## Ejecutar
 
@@ -80,15 +88,15 @@ La primera compilación restaura las herramientas de contenido de MonoGame
 
 ## Cómo jugar
 
-| | Ratón | Teclado | Mando |
-|---|---|---|---|
-| Mover el mazo | Mueve el ratón | WASD o flechas | Stick izquierdo o cruceta |
-| Boost (con la barra llena) | Clic izquierdo | Espacio | A o X |
-| Menús | Pasar el ratón, clic, rueda | Flechas, Enter, Esc | Cruceta, A, B |
-| Pausa | — | Esc o P | Start |
-| Pantalla completa | — | F11 o Alt+Enter | — |
-| Captura de pantalla | — | F2 | — |
-| Grabar vídeo (requiere ffmpeg) | — | F3 | — |
+| | Ratón | Teclado | Mando | Táctil |
+|---|---|---|---|---|
+| Mover el mazo | Mueve el ratón | WASD o flechas | Stick izquierdo o cruceta | Arrastra un dedo |
+| Boost (con la barra llena) | Clic izquierdo | Espacio | A o X | Botón BOOST |
+| Menús | Pasar el ratón, clic, rueda | Flechas, Enter, Esc | Cruceta, A, B | Botones en la pantalla, o dos toques en la fila |
+| Pausa | — | Esc o P | Start | Botón de la esquina |
+| Pantalla completa | — | F11 o Alt+Enter | — | — |
+| Captura de pantalla | — | F2 | — | — |
+| Grabar vídeo (requiere ffmpeg) | — | F3 | — | — |
 
 El ratón es el control por defecto y el más natural; cámbialo en **Opciones**. Golpea el
 disco con el mazo en movimiento para tirar fuerte y usa las bandas laterales para tiros de

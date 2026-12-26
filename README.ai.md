@@ -25,7 +25,8 @@ The game implements the concept "Air Hockey Pro: The Path to Glory" from the pro
 * Debug builds enable F9 (win match) and F10 (lose match) for testing the career.
 * F2 saves a PNG screenshot and F3 starts and stops an MP4 recording (needs ffmpeg on the PATH), in Debug and Release builds; see `docs/03-how-to`.
 * Media: in-game screenshots (PNG, 1280x720, F2) in `docs/media/images/` and gameplay videos (MP4, H.264, 1280x720, 60 fps, F3) in `docs/media/videos/`, shown in the README and chapters 2 to 4. The UI in them is in English. Screenshots 215904, 220000 and 220305 are stills extracted from the videos. The videos have no audio track: MonoGame does not expose the mixed audio output, so the recorder captures only frames.
-* Releases: `scripts/publish.ps1` (PowerShell 7) checks that the csproj `<Version>` matches `GameInfo.Version`, runs the tests and writes self-contained Release zips per runtime to `artifacts/release/<version>/`.
+* Platforms: desktop (`src/AirHockeyPro`), browser (`src/AirHockeyPro.Web`) and Android (`src/AirHockeyPro.Android`) share the source files; differences are behind `Platform/IGamePlatform.cs`. The last two are not in the solution and need .NET workloads. With touch, menus draw a directional pad, a confirm and a back button (`Rendering/TouchLayout.cs`, `UI/Menu.cs`) and a tap only selects a row; a second tap activates it. `IGamePlatform.Quit` closes the game (Android asks first and ends its process, because MonoGame's `Exit` only sends it to the background).
+* Releases: `scripts/publish.ps1` (PowerShell 7.4+) checks that the csproj `<Version>` matches `GameInfo.Version`, runs the tests and writes one self-contained package per runtime (Windows `.zip`, Linux and macOS `.tar.gz`, each x64 and ARM64) to `artifacts/release/<version>/`.
 * License: MIT (`LICENSE`). Contribution rules for agents: `CONTRIBUTING.ai.md`; for humans: `CONTRIBUTING.md` and its locales.
 
 ## Content Index

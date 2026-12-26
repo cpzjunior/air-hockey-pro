@@ -86,7 +86,7 @@ public sealed class CareerScene : Scene
             renderer.DrawWrapped(renderer.UiFont, description, 640f, 588f, 1160f, renderer.Theme.TextDim, 0.7f);
         }
 
-        ScreenDrawing.DrawFooter(renderer, Text.Get("menu.hint"));
+        ScreenDrawing.DrawFooter(renderer, Services.Hint("menu.hint"));
 
         if (_confirmingReset)
         {

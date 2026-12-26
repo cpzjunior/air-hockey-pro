@@ -61,8 +61,16 @@ Click an image to open the video.
 
 ## Requirements
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Windows, Linux or macOS (MonoGame DesktopGL)
+The desktop game only needs the [.NET 10 SDK](https://dotnet.microsoft.com/download). The other
+versions are optional:
+
+| Version | Project | MonoGame | Install besides .NET |
+|---|---|---|---|
+| Desktop (Windows, Linux, macOS) | `src/AirHockeyPro` | DesktopGL 3.8.6.1 | Nothing |
+| Browser | `src/AirHockeyPro.Web` | WebGL2 3.8.7-preview.1 (a preview) | `wasm-tools` workload |
+| Android 9 or newer | `src/AirHockeyPro.Android` | Android 3.8.6.1 | `android` workload, Android SDK and a JDK |
+
+The commands are in [Build the browser and Android versions](docs/03-how-to/README.md#build-the-browser-and-android-versions).
 
 ## Run
 
@@ -76,15 +84,15 @@ builds the fonts.
 
 ## How to play
 
-| | Mouse | Keyboard | Gamepad |
-|---|---|---|---|
-| Move the mallet | Move the mouse | WASD or arrows | Left stick or D-pad |
-| Boost (when the bar is full) | Left click | Space | A or X |
-| Menus | Hover, click, wheel | Arrows, Enter, Esc | D-pad, A, B |
-| Pause | — | Esc or P | Start |
-| Fullscreen | — | F11 or Alt+Enter | — |
-| Screenshot | — | F2 | — |
-| Record video (needs ffmpeg) | — | F3 | — |
+| | Mouse | Keyboard | Gamepad | Touch |
+|---|---|---|---|---|
+| Move the mallet | Move the mouse | WASD or arrows | Left stick or D-pad | Drag a finger |
+| Boost (when the bar is full) | Left click | Space | A or X | BOOST button |
+| Menus | Hover, click, wheel | Arrows, Enter, Esc | D-pad, A, B | Buttons on the screen, or tap a row twice |
+| Pause | — | Esc or P | Start | Button in the corner |
+| Fullscreen | — | F11 or Alt+Enter | — | — |
+| Screenshot | — | F2 | — | — |
+| Record video (needs ffmpeg) | — | F3 | — | — |
 
 The mouse is the default and the most natural control; change it in **Options**. Hit the
 puck while your mallet is moving to shoot hard, and use the side walls for bank shots.

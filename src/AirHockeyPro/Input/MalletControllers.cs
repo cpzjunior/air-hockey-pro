@@ -18,6 +18,7 @@ public static class MalletControllerFactory
     {
         ControlScheme.Keyboard => new KeyboardMalletController(input),
         ControlScheme.Gamepad => new GamePadMalletController(input),
+        ControlScheme.Touch => new TouchMalletController(input),
         _ => new MouseMalletController(input),
     };
 }
@@ -40,6 +41,23 @@ public sealed class MouseMalletController : IMalletController
     /// <inheritdoc />
     public MalletCommand GetCommand(IMatchView match, Side side, float deltaSeconds) =>
         MalletCommand.MoveTo(TableLayout.ToTable(_input.MousePosition)) with { UseBoost = _input.LeftClicked };
+}
+
+/// <summary>The mallet follows a finger, a little ahead of it; the boost is a button (see <see cref="TouchMallet"/>).</summary>
+public sealed class TouchMalletController : IMalletController
+{
+    private readonly InputState _input;
+    private readonly TouchMallet _mallet = new();
+
+    /// <summary>Creates the controller.</summary>
+    /// <param name="input">Shared input snapshot.</param>
+    public TouchMalletController(InputState input)
+    {
+        _input = input;
+    }
+
+    /// <inheritdoc />
+    public MalletCommand GetCommand(IMatchView match, Side side, float deltaSeconds) => _mallet.Read(_input.Touches);
 }
 
 /// <summary>

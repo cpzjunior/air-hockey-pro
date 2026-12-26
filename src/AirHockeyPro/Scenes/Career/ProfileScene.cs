@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.Xna.Framework;
 using AirHockeyPro.Core.Career;
 using AirHockeyPro.Rendering;
@@ -17,6 +18,7 @@ public sealed class ProfileScene : Scene
     private readonly Menu _menu;
     private Country _country;
     private float _blinkTimer;
+    private Task<string?>? _nameQuestion;
 
     /// <summary>Builds the form, prefilled with the current profile (if any).</summary>
     /// <param name="services">Shared game services.</param>
@@ -35,7 +37,7 @@ public sealed class ProfileScene : Scene
         var countries = CountryCatalog.All.OrderBy(c => CareerText.CountryName(Text, c.Code), StringComparer.CurrentCulture).ToArray();
 
         _nameItem = new TextInputItem(() => Text.Get("profile.name"), profile?.Name ?? string.Empty, PlayerProfile.MaxNameLength, IsAllowed);
-        _menu = new Menu { Top = 240f, Width = 760f, OnBack = () => Services.Scenes.Switch(_back) }
+        _menu = new Menu { Top = 240f, Width = 760f, OnBack = () => Services.Scenes.Switch(_back), OnTextFieldTapped = AskName }
             .Add(_nameItem)
             .Add(new ChoiceItem<Country>(
                 () => Text.Get("profile.country"),
@@ -50,6 +52,14 @@ public sealed class ProfileScene : Scene
     public override void Update(float deltaSeconds)
     {
         Services.Backdrop.Update(deltaSeconds);
+
+        if (_nameQuestion is not null)
+        {
+            // The on-screen keyboard covers the game: wait for its answer.
+            ReadNameAnswer();
+            return;
+        }
+
         _menu.Update(Input, Services.Audio);
 
         _blinkTimer += deltaSeconds;
@@ -62,8 +72,29 @@ public sealed class ProfileScene : Scene
         Services.Backdrop.Draw(renderer);
         ScreenDrawing.DrawTitle(renderer, Text.Get("profile.title"), 100f);
         _menu.Draw(renderer);
-        renderer.DrawText(renderer.UiFont, Text.Get("profile.help"), new Vector2(640f, 450f), renderer.Theme.TextDim, TextAlign.Center, 0.8f);
-        ScreenDrawing.DrawFooter(renderer, Text.Get("menu.hint"));
+        renderer.DrawText(renderer.UiFont, Services.Hint("profile.help"), new Vector2(640f, 450f), renderer.Theme.TextDim, TextAlign.Center, 0.8f);
+        ScreenDrawing.DrawFooter(renderer, Services.Hint("menu.hint"));
+    }
+
+    /// <summary>Opens the on-screen keyboard, on systems that have one.</summary>
+    private void AskName() =>
+        _nameQuestion = Services.Platform.AskTextAsync(Text.Get("profile.name"), _nameItem.Text);
+
+    /// <summary>Takes the answer of the on-screen keyboard once it arrives.</summary>
+    private void ReadNameAnswer()
+    {
+        if (_nameQuestion is not { IsCompleted: true } question)
+        {
+            return;
+        }
+
+        _nameQuestion = null;
+
+        // Null: cancelled. A failed question changes nothing either.
+        if (question.IsCompletedSuccessfully && question.Result is { } name)
+        {
+            _nameItem.Replace(name);
+        }
     }
 
     /// <summary>Only characters the font can draw (Latin-1), and no leading spaces.</summary>

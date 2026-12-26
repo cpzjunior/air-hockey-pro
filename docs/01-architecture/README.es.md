@@ -58,7 +58,8 @@ Por qué importa:
 | `Scenes/Career/` | Centro de la carrera, capítulos, presentación, cuadro, trofeo, perfil | Aplicación |
 | `UI/` | El componente `Menu` que usan todas las pantallas | Componentes de UI |
 | `Rendering/` | Primitivas de dibujo y texto, temas de color, posición de la mesa | Infraestructura (salida) |
-| `Input/` | Teclado, ratón, mando y texto escrito | Infraestructura (entrada) |
+| `Input/` | Teclado, ratón, mando, pantalla táctil y texto escrito | Infraestructura (entrada) |
+| `Platform/` | Lo que cambia entre escritorio, navegador y Android | Adaptadores (puertos) |
 | `Audio/`, `Audio/Music/` | Efectos de sonido y música sintetizados en el código | Infraestructura |
 | `Localization/` | Traducciones leídas de `Content/Lang/*.json` | Infraestructura |
 | `Settings/` | Preferencias y carrera guardadas en JSON | Infraestructura (persistencia) |
@@ -66,6 +67,21 @@ Por qué importa:
 
 Hay un único proyecto del juego: las capas se separan por carpeta y namespace, no por
 assembly. Es suficiente para un juego de este tamaño y mantiene la compilación simple.
+
+## Un juego, varias plataformas
+
+`Platform/IGamePlatform.cs` enumera todo lo que cambia entre sistemas: dónde se guardan las
+partidas, si el juego puede cerrarse, qué controles existen, cómo se escribe un nombre. Las
+escenas hacen preguntas ("¿puedo salir?") y nunca comprueban en qué sistema están.
+
+| Proyecto | Clase de plataforma | Partidas | Queda fuera |
+|---|---|---|---|
+| `src/AirHockeyPro` | `DesktopPlatform` | Archivos | — |
+| `src/AirHockeyPro.Web` | `WebPlatform` | `localStorage` del navegador | Capturas, "Salir" |
+| `src/AirHockeyPro.Android` | `AndroidPlatform` | Archivos de la aplicación | Capturas, opciones de ventana |
+
+Los proyectos web y Android incluyen los archivos del proyecto de escritorio, en lugar de
+referenciar una biblioteca, porque cada uno compila con un paquete distinto de MonoGame.
 
 ## Dos sistemas de coordenadas
 

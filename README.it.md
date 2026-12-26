@@ -66,8 +66,16 @@ Clicca su un'immagine per aprire il video.
 
 ## Requisiti
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Windows, Linux o macOS (MonoGame DesktopGL)
+Il gioco desktop richiede solo il [.NET 10 SDK](https://dotnet.microsoft.com/download). Le altre
+versioni sono facoltative:
+
+| Versione | Progetto | MonoGame | Cosa installare oltre a .NET |
+|---|---|---|---|
+| Desktop (Windows, Linux, macOS) | `src/AirHockeyPro` | DesktopGL 3.8.6.1 | Niente |
+| Browser | `src/AirHockeyPro.Web` | WebGL2 3.8.7-preview.1 (un'anteprima) | Workload `wasm-tools` |
+| Android 9 o successivo | `src/AirHockeyPro.Android` | Android 3.8.6.1 | Workload `android`, Android SDK e un JDK |
+
+I comandi sono in [Generare le versioni browser e Android](docs/03-how-to/README.it.md#generare-le-versioni-browser-e-android).
 
 ## Esecuzione
 
@@ -81,15 +89,15 @@ La prima compilazione ripristina gli strumenti di contenuto di MonoGame
 
 ## Come si gioca
 
-| | Mouse | Tastiera | Gamepad |
-|---|---|---|---|
-| Muovere la racchetta | Muovi il mouse | WASD o frecce | Levetta sinistra o croce direzionale |
-| Boost (con la barra piena) | Clic sinistro | Spazio | A o X |
-| Menu | Passaggio del mouse, clic, rotella | Frecce, Invio, Esc | Croce, A, B |
-| Pausa | — | Esc o P | Start |
-| Schermo intero | — | F11 o Alt+Invio | — |
-| Screenshot | — | F2 | — |
-| Registrare un video (serve ffmpeg) | — | F3 | — |
+| | Mouse | Tastiera | Gamepad | Tocco |
+|---|---|---|---|---|
+| Muovere la racchetta | Muovi il mouse | WASD o frecce | Levetta sinistra o croce direzionale | Trascina un dito |
+| Boost (con la barra piena) | Clic sinistro | Spazio | A o X | Pulsante BOOST |
+| Menu | Passaggio del mouse, clic, rotella | Frecce, Invio, Esc | Croce, A, B | Pulsanti sullo schermo, o due tocchi sulla riga |
+| Pausa | — | Esc o P | Start | Pulsante nell'angolo |
+| Schermo intero | — | F11 o Alt+Invio | — | — |
+| Screenshot | — | F2 | — | — |
+| Registrare un video (serve ffmpeg) | — | F3 | — | — |
 
 Il mouse è il controllo predefinito e il più naturale; cambialo in **Opzioni**. Colpisci il
 disco con la racchetta in movimento per tirare forte e usa le sponde laterali per i tiri di
